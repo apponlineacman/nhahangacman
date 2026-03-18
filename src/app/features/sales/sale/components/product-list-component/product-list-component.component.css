@@ -1,0 +1,6 @@
+::ng-deep .custom-drawer .p-drawer-header .p-drawer-title{
+  font-size: 17px;
+}
+::ng-deep .custom-drawer .p-drawer-header {
+ padding-bottom: 3px;
+}

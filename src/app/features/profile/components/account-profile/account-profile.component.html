@@ -1,0 +1,596 @@
+<ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+    <app-am-dialog [headerTitle]="headerTitle" [dialogStyle]="dialogStyle" [visible]="isVisible" [isDraggble]="false"
+        (visibleChange)="onHide($event)">
+
+
+        <p-tabs value="0" class="tabs">
+            <p-tablist>
+                <p-tab value="0">
+                    <span>Đơn vị</span>
+                </p-tab>
+                <p-tab value="1">Người đại diện pháp luật</p-tab>
+            </p-tablist>
+            <p-tabpanels>
+                <p-tabpanel value="0">
+                    <div class="wrap">
+                        <form [formGroup]="profileForm" id="form_add_customer" (ngSubmit)="onSubmit()">
+                            <div class="wrap-inner">
+                                <div class="">
+
+                                    <div class="content-form">
+                                        <div class="">
+                                            <div class="flex gap-2  md:flex-row">
+                                                <!-- <app-am-input-control label="roleName" formControlName="id"
+                                                    style="display: none;"></app-am-input-control> -->
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="tenKh" class="label-input">Mã số thuế <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+                                                        <p-iconfield>
+                                                            <app-am-input-control label="mst" type="text"
+                                                                formControlName="mst"></app-am-input-control>
+                                                            <p-inputicon styleClass="pi pi-search cursor-pointer"
+                                                                (click)="onSearch('mst')" />
+                                                        </p-iconfield>
+
+                                                        <small *ngIf="hasErrorInput('mst', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập mã số thuế
+                                                            </span>
+                                                        </small>
+                                                        <small *ngIf="hasErrorInput('mst', 'pattern')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Mã số thuế không đúng định dạng
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row md:flex-1 align-items-center mb-2">
+                                                    <label for="tenKh" class="text-[15px] label-input-right">Năm tài
+                                                        chính<span class="text-red-400 text-[12px]"> (*)</span></label>
+                                                    <div class="flex-1 md:ml-2 mt-[5px] md:mt-0">
+                                                        <p-select [options]="years" class="w-full"
+                                                            formControlName="namTc" appendTo="body" optionLabel="name"
+                                                            size="small" placeholder="Chọn năm" optionValue="value">
+                                                        </p-select>
+
+                                                        <small *ngIf="hasErrorInput('namTc', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa chọn năm
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="tenDv" class="label-input">Tên đơn vị <span
+                                                            class="text-red-400 text-[12px]"> (*)</span></label>
+                                                    <div class="flex-1">
+                                                        <!-- <app-am-input-control label="tenDv" type="text"
+                                                formControlName="tenDv"></app-am-input-control> -->
+
+                                                        <app-am-textarea-control label="tenDv" [autoResize]="true" classNames="w-full"
+                                                            formControlName="tenDv"></app-am-textarea-control>
+                                                        <small *ngIf="hasErrorInput('tenDv', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập tên người nộp thuế
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="diachi" class="label-input">Địa chỉ <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+                                                        <!-- <app-am-input-control label="diachi" formControlName="diaChi"
+                                                isAutoComplete="on"></app-am-input-control> -->
+
+                                                        <app-am-textarea-control label="diaChi" classNames="w-full" [autoResize]="true"
+                                                            formControlName="diaChi"></app-am-textarea-control>
+
+                                                        <small *ngIf="hasErrorInput('diaChi', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập địa chỉ
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="quanHuyen" class="label-input">Phường xã</label>
+                                                    <div class="flex-1">
+                                                        <span class="text-sm text-blue-500">
+                                                            <app-am-input-control classNames="w-full"
+                                                                formControlName="quanHuyen"></app-am-input-control>
+                                                        </span>
+
+
+                                                    </div>
+                                                </div>
+
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="city" class="label-input-right">Tỉnh/TP</label>
+                                                    <div class="flex-1">
+                                                        <span class="text-sm text-blue-500">
+
+                                                            <p-select [options]="provinces" [filter]="true"
+                                                                formControlName="city" appendTo="body"
+                                                                [editable]="true"
+                                                                optionLabel="name" size="small" styleClass="w-full"
+                                                                placeholder="Chọn tỉnh" optionValue="name">
+
+                                                            </p-select>
+                                                        </span>
+
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="dienthoai" class="label-input">Điện thoại <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control classNames="w-full"
+                                                            formControlName="dienthoai"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInput('dienthoai', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập điện thoại
+                                                            </span>
+                                                        </small>
+                                                        <small *ngIf="hasErrorInput('dienthoai', 'pattern')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Số điện thoại không đúng định dạng.
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="email" class="label-input-right">Email<span
+                                                            class="text-red-400 text-[12px]"> (*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control classNames="w-full"
+                                                            formControlName="email"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInput('email', 'pattern')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Email không đúng định dạng.
+                                                            </span>
+                                                        </small>
+                                                         <small *ngIf="hasErrorInput('email', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập email.
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="giamdoc" class="label-input">Người ký <span
+                                                            class="text-red-400 text-[12px]"> (*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control classNames="w-full"
+                                                            formControlName="giamdoc"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInput('giamdoc', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập người ký báo cáo
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="website" class="label-input-right">Website</label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control classNames="w-full"
+                                                            formControlName="website"></app-am-input-control>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="macqtql" class="label-input">Mã cơ quan thuế <span
+                                                            class="text-red-400 text-[12px]"> (*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control classNames="w-full"
+                                                            formControlName="macqtql"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInput('macqtql', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập mã số thuế
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="tencqt" class="label-input-right">Tên cơ quan thuế<span
+                                                            class="text-red-400 text-[12px]"> (*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control classNames="w-full"
+                                                            formControlName="tencqt"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInput('tencqt', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập tên cơ quan thuế
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 flex justify-end">
+                                    <div class="flex gap-2">
+                                        <div style="width: 5rem;">
+                                            <app-am-button label="Lưu" icon="pi pi-check" class="my-button"
+                                                type="button" (onClick)="openModal()" classNames="w-full"
+                                                serverity="primary" />
+                                        </div>
+                                        <div style="width: 5rem;">
+                                            <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                                (onClick)="closeModal(false)" type="button" classNames="w-full"
+                                                [outline]="true" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </p-tabpanel>
+                <p-tabpanel value="1">
+                    <div class="wrap border border-gray-200 p-2">
+                        <form [formGroup]="daiDienForm" id="form_add_customer1" (ngSubmit)="onSubmit()">
+                            <div class="wrap-inner">
+                                <div class="">
+
+                                    <div class="content-form">
+                                        <div class="">
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="tenDaiDien" class="label-input-daidien ">Họ tên <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control label="tenDaiDien" type="text"
+                                                            classNames="w-full"
+                                                            formControlName="tenDaiDien"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInputDaiDien('tenDaiDien', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập họ tên
+                                                            </span>
+                                                        </small>
+                                                    </div>
+
+                                                </div>
+
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="sdtDaiDien" class="label-input-daidien ">Điện thoại<span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control label="sdtDaiDien" type="text"
+                                                            classNames="w-full"
+                                                            formControlName="sdtDaiDien"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInputDaiDien('sdtDaiDien', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập số điện thoại
+                                                            </span>
+                                                        </small>
+                                                        <small *ngIf="hasErrorInputDaiDien('sdtDaiDien', 'pattern')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Số điện thoại không hợp lệ.
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="cccdDaiDien" class="label-input-daidien ">Số CCCD <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control label="cccdDaiDien" type="text"
+                                                            classNames="w-full"
+                                                            formControlName="cccdDaiDien"></app-am-input-control>
+
+                                                        <small *ngIf="hasErrorInputDaiDien('cccdDaiDien', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập số cccd
+                                                            </span>
+                                                        </small>
+                                                        <small *ngIf="hasErrorInputDaiDien('cccdDaiDien', 'pattern')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                CCCD không đúng định dạng
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="ngaySinh" class="label-input-daidien ">Ngày sinh <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+
+                                                        <p-datepicker formControlName="ngaySinh" dateFormat="dd/mm/yy"
+                                                            class="w-full birthDate" size="small" />
+
+                                                        <small *ngIf="hasErrorInput('ngaySinh', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="   mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập ngày sinh
+                                                            </span>
+                                                        </small>
+
+                                                    </div>
+                                                </div>
+
+
+
+                                            </div>
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="hochieuDaiDien" class="label-input-daidien ">Số hộ chiếu
+                                                    </label>
+                                                    <div class="flex-1">
+
+                                                        <app-am-input-control label="hochieuDaiDien" type="text"
+                                                            classNames="w-full"
+                                                            formControlName="hochieuDaiDien"></app-am-input-control>
+
+
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="quoctich" class="label-input-daidien ">Quốc tịch</label>
+                                                    <div class="flex-1">
+
+                                                        <app-am-input-control label="quoctich" type="text"
+                                                            classNames="w-full"
+                                                            formControlName="quoctich"></app-am-input-control>
+
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="flex gap-2 flex-col md:flex-row">
+
+
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="" class="label-input-daidien  ">Giới tính <span
+                                                            class="text-red-400 text-[12px]">(*)</span></label>
+                                                    <div class="flex-1">
+
+                                                        <div class="flex flex-wrap gap-4">
+                                                            <div class="flex items-center">
+                                                                <p-radiobutton name="sexDaiDien"
+                                                                    formControlName="sexDaiDien" value="0"
+                                                                    inputId="male" />
+                                                                <label for="male" class="ml-2">Nam</label>
+                                                            </div>
+
+                                                            <div class="flex items-center">
+                                                                <p-radiobutton name="sexDaiDien"
+                                                                    formControlName="sexDaiDien" value="1"
+                                                                    inputId="femail" />
+                                                                <label for="femail" class="ml-2">Nữ</label>
+                                                            </div>
+                                                        </div>
+
+                                                        <small *ngIf="hasErrorInput('sexDaiDien', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="   mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập giới tính
+                                                            </span>
+                                                        </small>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="flex gap-2 flex-col md:flex-row">
+                                                <div
+                                                    class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                    <label for="" class="mr-3 text-sm italic text-red-500">Ghi chú:
+                                                        Số hộ chiếu chỉ nhập nếu không có CCCD hoặc người nước ngoài làm
+                                                        đại diện pháp luật</label>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="wrap border border-gray-200 p-2 mt-4 relative">
+                        <span class="text-sm absolute top-[-10px] bg-white pl-[2px] pr-[2px]">Thông tin QRCode ngân
+                            hàng</span>
+                        <form [formGroup]="daiDienForm" id="form_add_customer" class="mt-4 pl-[2px]"
+                            (ngSubmit)="onSubmit()">
+                            <div class="wrap-inner">
+                                <div class="flex gap-2 flex-col md:flex-row">
+
+                                    <div class="content-form basis-[70%]">
+                                        <div class="flex  gap-2 flex-col md:flex-row">
+                                            <div
+                                                class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                <label for="" class="label-input">Tên ngân hàng</label>
+                                                <div class="flex-1 flex">
+                                                    <!-- md:w-[474px] -->
+                                                    <p-select [options]="banksList" #option filterBy="shortName"
+                                                        class="md:w-[474px] flex-1 " [filter]="true" size="small"
+                                                        optionLabel="name" formControlName="tenNh"
+                                                        appendTo="body"
+                                                        (onChange)="onChangeBank($event)">
+
+                                                        <ng-template pTemplate="selectedItem" let-selectedOption>
+                                                            <div
+                                                                class="flex items-center gap-2 max-w-[120px] w-full  md:w-full! md:max-w-full!">
+                                                                <span *ngIf="selectedOption" >
+                                                                    {{ selectedOption.bin }} - {{selectedOption.shortName}} ({{
+                                                                    selectedOption.name }})
+                                                                </span>
+                                                            </div>
+
+                                                        </ng-template>
+
+                                                        <ng-template let-option pTemplate="item">
+                                                            <div
+                                                                class="flex items-center justify-between px-[2px] group max-w-[120px] md:w-full">
+                                                                <span>{{option.bin}} - {{option.shortName}} ({{ option.name}})</span>
+                                                            </div>
+                                                        </ng-template>
+                                                    </p-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-2 flex-col md:flex-row">
+                                            <div
+                                                class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                <label for="soTk" class="label-input">Số tài khoản</label>
+                                                <div class="flex-1 relative">
+                                                    <app-am-input-control label="soTk" type="text"
+                                                        formControlName="soTk"></app-am-input-control>
+                                                    <i (click)="generateQr($event)"
+                                                        class="pi pi-qrcode absolute right-[5px] top-[8px] cursor-pointer"
+                                                        title="Tạo qrcode"></i>
+
+                                                    <!-- <app-am-textarea-control label="soTk" classNames="w-full"
+                                                        formControlName="soTk"></app-am-textarea-control> -->
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-2 flex-col md:flex-row">
+                                            <div
+                                                class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                <label for="tenchuTk" class="label-input">Tên chủ tài khoản</label>
+                                                <div class="flex-1 relative">
+                                                    <app-am-input-control label="tenchuTk" type="text"
+                                                        formControlName="tenchuTk"></app-am-input-control>
+                                                    <i (click)="generateQr($event)"
+                                                        class="pi pi-qrcode absolute right-[5px] top-[8px] cursor-pointer"
+                                                        title="Tạo qrcode"></i>
+
+                                                    <!-- <app-am-textarea-control label="soTk" classNames="w-full"
+                                                        formControlName="soTk"></app-am-textarea-control> -->
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-[100px] md:w-full basis-[30%]">
+                                        <img class="" [src]="imageUrl" />
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                        </form>
+
+                    </div>
+                    <div class="pt-3 flex justify-end">
+                        <div class="flex gap-2">
+                            <div style="width: 5rem;">
+                                <app-am-button label="Lưu" icon="pi pi-check" class="my-button" type="button"
+                                    (onClick)="openModalTab()" classNames="w-full" serverity="primary" />
+                            </div>
+                            <div style="width: 5rem;">
+                                <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                    (onClick)="closeModal(false)" type="button" classNames="w-full"
+                                    [outline]="true" />
+                            </div>
+                        </div>
+                    </div>
+                </p-tabpanel>
+
+            </p-tabpanels>
+        </p-tabs>
+    </app-am-dialog>
+</ng-container>
+
+<p-toast></p-toast>
+
+<app-confirm-modal #confirmModal headerTitle="Thông tin đơn vị sử dụng" (onSubmit)="onSubmit()" [content]="content" />
+<app-confirm-modal #confirm headerTitle="Thông tin người đại diện pháp luật" (onSubmit)="onSb()"
+    [content]="contentTab" />
+
+<!-- <app-modal-search-mst [isVisibleV1]="isVisibleV1" (onClose)="close($event)"></app-modal-search-mst> -->

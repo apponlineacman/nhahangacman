@@ -1,0 +1,67 @@
+<ng-container *ngIf="dataVm$| async as roleVm">
+    <app-breadcrumb icon="bi bi-receipt" title="Quản lý vai trò">
+    </app-breadcrumb>
+    <div class="h-[100dvh]">
+        <div class="flex flex-col h-[50px]">
+            <div class="flex gap-1 items-center h-[50px] py-3 mb-1 mt-[10px]">
+                <div class="flex-1 ">
+                    <app-am-input inputType="text" placeholder="Tìm theo tên vai trò..." [inputValue]="searchText"
+                        (modelChange)="onChangeSearch($event)" classNames="w-full">
+                    </app-am-input>
+                </div>
+                <div>
+                    <app-am-button icon="pi pi-plus" (onClick)="showModal()" classNames="h-btn" serverity="info"
+                        pTooltip="Thêm mới" tooltipPosition="bottom" placeholder="Bottom" />
+                </div>
+            </div>
+        </div>
+        <div class="mt-[10px] py-3 mb-3" style="-webkit-overflow-scrolling: touch;">
+            <cdk-virtual-scroll-viewport [itemSize]="itemSize" class="h-[calc(100dvh_-_44px_-_50px_-_50px)]"
+                *ngIf="roleVm.roleList?.length " appInfinityScroll [isLoading]="roleVm.isLoading"
+                [scrollThreshold]="200" (scrolled)="onScrollFn($event)" #scrollContainer>
+                <div *cdkVirtualFor="let item of roleVm?.roleList;let i = index" [attr.data-id]="item.ID" class="item">
+
+                    <div class="flex gap-2 mb-2 py-1" (click)="handleClick()"
+                        [ngClass]="item.isSelectedOnCart?'bg-[#EDEDFf]':''">
+                        <div class="w-[40px]">
+                            <img [src]="item?.IMAGE" class="bg-transparent" (error)="onImageError($event)"
+                                class="w-full" />
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <h2 class="font-bold text-[14px] mr-1">{{item?.ROLE_NAME}}</h2>
+                                <i class="pi pi-file-edit text-[14px!] text-blue-700 mr-2"
+                                    (click)="showInfor(item)"></i>
+                            </div>
+                            <div>
+                                <span class="text-[9px] p-[5px] py-[3px] bg-blue-500 inline-block text-white rounded-full" *ngIf="item?.IS_ACTIVE">
+                                    Hoạt động
+                                </span>
+                                <span class="text-[9px] p-[5px] py-[3px] bg-red-500 inline-block text-white rounded-full" *ngIf="!item?.IS_ACTIVE">
+                                    Không Hoạt động
+                                </span>
+                                <br/>
+                                <span class="text-[12px] text-gray-700 line-clamp-3">{{item?.DESCRIPTION}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </cdk-virtual-scroll-viewport>
+            <!-- <ng-container  *ngIf="productOrder.productList?.length <=0">
+              <div class="not-found text-center h-[60px] flex justify-center items-center shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)]"
+               >
+                Không tìm thấy kết quả nào hợp lý</div>
+          </ng-container> -->
+
+        </div>
+
+    </div>
+
+</ng-container>
+
+<app-role-create-modal [isVisible]="isVisible" (onClose)="onHide($event)" [headerTitle]="headerTitleDialog"
+    (onSearchData)="getList()" [fns]="fns" [isDelete]="isDelete">
+
+</app-role-create-modal>
+
+<p-toast></p-toast>

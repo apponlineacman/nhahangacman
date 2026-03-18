@@ -1,0 +1,33 @@
+
+    <div
+        class="wrap-form flex items-center justify-start max-[1211px]:flex-col max-[1211px]:items-start max-[1211px]:gap-[3px]">
+        <div class="flex gap-1 items-center">
+            <div class="flex gap-1">
+                <div class="flex flex-col">
+                    <span class="mr-1 text-[14px]">Năm</span>
+                    <app-am-select [options]="years" [modelValue]="defaultYear" (onChange)="onChange($event, 'year')"
+                        optionLabel="name" size="small" classNames="w-25" />
+                </div>
+
+             
+            <div class="mr-1 flex items-end gap-1">
+
+                <div class="flex flex-col">
+                    <span class="ml-1 text-[14px]">Tìm theo</span>
+                    <app-am-select [options]="filterBy" [modelValue]="defaultFilterBy"
+                        (onChange)="onChange($event, 'filterBy')" optionLabel="name" size="small" />
+                </div>
+
+                <app-am-input inputType="text" placeholder="Tìm kiếm ..." [inputValue]="searchText"
+                        (modelChange)="changeTextSearch($event)">
+                        <ng-template #icon>
+                            <p-inputIcon styleClass="pi pi-search" />
+                        </ng-template>
+                    </app-am-input>
+
+                <app-am-button label="Lọc" [outline]="true" (onClick)="doFilter()" size="small" />
+
+            </div>
+
+        </div>
+    </div>

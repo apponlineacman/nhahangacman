@@ -1,0 +1,28 @@
+<ng-container *ngIf="showRouterOutlet">
+    <ng-container *ngIf="layoutVm$| async as layoutVm">
+         <!-- [attr.data-simplebar]="isMobile && this.shouldRemoveScrollBar(currentRouter)? null : ''" -->
+        <div  data-simplebar style="height:100vh"
+            class="layout-wrapper min-h-screen max-w-[3000px] md:bg-[var(--acm-background-background)]"
+            (click)="doLayoutClick($event)"
+            [ngClass]="{'layout-mobile-active': layoutVm.isActiveMenuMobile, 'layout-static-inactive': layoutVm.isInactiveMenuDesktop && !layoutVm.isHoverSidebar , 'layout-static': !layoutVm.isInactiveMenuDesktop , 'layout-hover-static':  layoutVm.isInactiveMenuDesktop && layoutVm.isHoverSidebar}">
+
+            <app-sidebar [items]="layoutVm.menu"></app-sidebar>
+
+            <div class="layout-content-container">
+                <app-top-bar></app-top-bar>
+                <!-- h-screen md:h-[calc(100vh-var(--acm-topbar-height)-var(--acm-footer-height))] -->
+                <div class="layout-content mt-4 px-3 py-4 mt-[calc(var(--acm-topbar-height)+max(env(safe-area-inset-top),0px))]" >
+                    <router-outlet></router-outlet>
+
+                </div>
+                <app-footerbar *ngIf="currentRouter=='/dashboard'"></app-footerbar>
+            </div>
+            <div class="layout-mask"></div>
+        </div>
+
+    </ng-container>
+</ng-container>
+
+<router-outlet *ngIf="!showRouterOutlet"></router-outlet>
+
+<app-loading [isLoading]="(loading$ | async) || false"></app-loading>

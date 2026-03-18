@@ -1,0 +1,29 @@
+ .small-input-number {
+   width: 100%;
+   font-size: 15px;
+ }
+
+ ::ng-deep .p-inputnumber-input {
+   width: 100%;
+ }
+
+ .cell-change-price {
+   width: 7.2rem;
+   min-width: 7.2rem;
+   max-width: 7.2rem;
+ }
+
+
+ .cell-thanhtien {
+   width: 8.2rem;
+   min-width: 8.2rem;
+   max-width: 8.2rem;
+ }
+
+ ::ng-deep .p-select-option {
+  font-size: 15px;
+ }
+
+ ::ng-deep .p-select-sm .p-select-label {
+  font-size: 15px;
+ }

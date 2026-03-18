@@ -1,0 +1,72 @@
+<ng-container *ngIf="dataUser$ | async as dataUser">
+    <app-am-dialog headerTitle="Lọc dữ liệu" [isDraggble]="false" [dialogStyle]="dialogStyle" position="top"
+        [visible]="isVisible" (visibleChange)="onHide($event)">
+        <div class="wrap">
+            <div
+                class="wrap-form flex items-center flex-row justify-start max-[1211px]:flex-col max-[1211px]:items-start max-[1211px]:gap-[3px]">
+                <div class="flex gap-1 items-start flex-col w-full">
+                    <div class="flex gap-1 flex-col w-full">
+                        <div class="flex gap-2 flex-1 flex-col">
+                            <div class="flex flex-col flex-1">
+                                <span class="mr-1 text-[14px]">Năm</span>
+                                <app-am-select [options]="years" [modelValue]="defaultYear"
+                                    (onChange)="onChange($event, 'year')" optionLabel="name" size="small"
+                                    classNames="w-full" />
+                            </div>
+
+                            <div class="flex flex-col flex-1">
+                                <span class="ml-1 mr-1 text-[14px]">Tháng</span>
+                                <app-am-select [options]="months" [modelValue]="defaultMonth"
+                                    (onChange)="onChange($event, 'month')" optionLabel="name" size="small"
+                                    classNames="w-full" />
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 flex-col flex-1">
+                            <div class="flex flex-col flex-1">
+                                <span class="ml-1 mr-1 text-[14px]">Từ ngày</span>
+                                <span class="text-sm! text-blue-500">
+                                    <app-am-datepicker [isShowButtonBar]="true" (onChange)="startDateChange($event)"
+                                        [modelValue]="defaultStartDate" classNames="w-full"></app-am-datepicker>
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col flex-1">
+                                <span class="ml-1 mr-1 text-[14px]">Đến ngày</span>
+                                <span class="text-sm! text-blue-500">
+                                    <app-am-datepicker [isShowButtonBar]="true" (onChange)="endDateChange($event)"
+                                        [modelValue]="defaultEndDate" classNames="w-full"></app-am-datepicker>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mr-1 flex items-start gap-1 flex-col w-full flex-1">
+                        <div class="flex flex-col flex-1 w-full">
+                            <span class="ml-1 text-[14px]">Tìm theo</span>
+                            <app-am-select [options]="filterBy" [modelValue]="defaultFilterBy" appendTo="body"
+                                (onChange)="onChange($event, 'filterBy')" classNames="w-full" optionLabel="name" size="small" />
+                        </div>
+                        <ng-container *ngIf="isChangeDropdown; else normalInput">
+                            <app-am-select-level [options]="dataUser?.userList" [modelValue]="dataUser?.userList[0]"
+                                (onChange)="onChange($event, 'userId')" optionLabel="FULLNAME" size="small">
+                            </app-am-select-level>
+                        </ng-container>
+                        <ng-template #normalInput>
+                            <app-am-input inputType="text" placeholder="Tìm kiếm ..." [inputValue]="searchText" class="w-full" classNames="w-full mt-1"
+                                (modelChange)="changeTextSearch($event)">
+                                <ng-template #icon>
+                                    <p-inputIcon styleClass="pi pi-search" />
+                                </ng-template>
+                            </app-am-input>
+
+                        </ng-template>
+                    </div>
+                    <div class="w-full text-right mt-2">
+                        <app-am-button label="Lọc" [outline]="true" (onClick)="doFilter()" size="small" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </app-am-dialog>
+</ng-container>

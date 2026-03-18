@@ -1,0 +1,11 @@
+<li class="nav-item">
+  <!-- [style.color]="'neutral-700' | cssVar : '500'" -->
+  <div class="menu-item-title py-[5px] uppercase font-medium text-[13px]  text-[var(--acm-sidenav-sidenav-subheading-color)]" *ngIf="menuItem.isShow">
+    {{menuItem.title}}
+  </div>
+
+  <ul class="menu-content">
+    <app-nav-item-inner  [idActive]="idActive" [idMenuItemActive]="idMenuItemActive" [menuItem]="menuItem.childrenLi" (toggle)="onToggle($event)"/>
+  </ul>
+
+</li>

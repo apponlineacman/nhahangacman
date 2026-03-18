@@ -1,0 +1,54 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-gray-100">
+  <div
+    class="bg-slate-800/60 border border-white/10 rounded-2xl shadow-2xl p-10 max-w-4xl w-[90%] grid md:grid-cols-2 gap-10 items-center backdrop-blur-md">
+    
+    <!-- Text section -->
+    <div>
+      <div class="flex items-center gap-4 mb-4">
+        <div class="text-4xl font-extrabold bg-gradient-to-r from-rose-400 to-indigo-400 bg-clip-text text-transparent">404</div>
+        <h1 class="text-2xl font-bold">Không tìm thấy trang</h1>
+      </div>
+
+      <p class="text-gray-400 mb-6 leading-relaxed">
+        Trang bạn đang cố gắng truy cập không tồn tại, đã bị xóa hoặc địa chỉ không chính xác.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <!-- <button
+          routerLink="/"
+          class="px-5 py-2 rounded-xl font-semibold bg-gradient-to-r from-rose-500 to-indigo-500 hover:opacity-90 transition cursor-pointer">
+          🏠 Về trang chủ
+        </button> -->
+
+        <button
+          (click)="goBack()"
+          class="px-5 py-2 rounded-xl font-semibold border border-white/10 hover:bg-white/10 transition cursor-pointer">
+          ↩️ Quay lại
+        </button>
+      </div>
+
+      <div class="mt-6 text-sm text-gray-500">
+        Mã trạng thái: <code class="text-rose-400">404 Not Found</code>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="flex justify-center">
+      <div
+        class="relative w-48 h-48 md:w-56 md:h-56 rounded-full bg-gradient-to-tr from-rose-500/30 to-indigo-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(0,0,0,0.4)] rotate-[-10deg] hover:rotate-0 hover:scale-105 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-28 h-28 drop-shadow-lg">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ff9b9b" />
+              <stop offset="1" stop-color="#6366f1" />
+            </linearGradient>
+          </defs>
+          <!-- Broken link chain icon -->
+          <path d="M18 22a6 6 0 0 1 8.5 0l3 3a6 6 0 0 1 0 8.5L26 37" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M46 42a6 6 0 0 1-8.5 0l-3-3a6 6 0 0 1 0-8.5L36 27" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>

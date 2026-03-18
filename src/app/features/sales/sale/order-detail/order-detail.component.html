@@ -1,0 +1,182 @@
+<ng-container *ngIf="!isMobile">
+    <ng-container *ngIf="dataVm$ | async as orderVm">
+        <ng-container *ngIf="dataKeyGaimVm$ | async as keyGaimVm">
+            <!-- h-[calc(100vh-var(--acm-topbar-height)-var(--acm-footer-height))] -->
+            <div class="wrapper">
+                <div class="flex justify-end mb-2 gap-1">
+                    <app-am-button icon="pi pi-arrow-left" label="Quay lại" routerLink="/sale" classNames=""
+                        serverity="primary" />
+
+                    <app-am-button icon="pi pi-print" *ngIf="fns['isSeePdfHddt']" label="Xem pdf"
+                        (onClick)="handlePdf()" classNames="" serverity="help" />
+
+                    <app-am-button icon="pi pi-print" *ngIf="fns['isPrintBill']" label="In"
+                        (onClick)="handlePrinter()" classNames="" serverity="help" />
+
+
+           
+                    <!-- <app-am-button icon="pi pi-print" label="In HĐ bill PDF" (onClick)="handlePrintBill()" classNames="mr-2"
+                serverity="help" /> -->
+                    <!-- <app-am-button icon="pi pi-print" label="In HĐĐT PDF" (onClick)="handlePrintInvoicePdf()"
+                classNames="mr-2" serverity="help" />
+
+            <app-am-button icon="pi pi-print" label="Thanh toán" routerLink="detail/1" classNames="mr-2"
+                serverity="success" />
+
+            <app-am-button icon="pi pi-file-export" label="Xuất file" routerLink="detail/1" classNames="mr-2"
+                serverity="info" /> -->
+
+
+
+                </div>
+                <div class="card-info">
+                    <p-card styleClass=" width: 100%">
+                        <h4 class="font-bold mb-2">Thông tin đơn hàng</h4>
+
+                        <div class="flex-col md:flex-row flex">
+                            <div class="flex-[1_1_0%]">
+                                <p class="mb-1">Mẫu,ký hiệu: <span>{{orderVm.getOrder?.MAUFULLHD}}</span>
+                                    <span>{{orderVm.getOrder?.KYHIEU_HD}}</span>
+                                </p>
+                                <p class="mb-1">Số hóa đơn: <span>{{appendPadZero(orderVm.getOrder?.SO_HD)}}</span> </p>
+                                <p class="mb-1">Ngày hóa đơn: <span>{{orderVm.getOrder?.NGAY |
+                                        date:'dd/MM/yyyy'}}</span>
+
+                            </div>
+                            <!-- <div class="flex-[1_1_0%]">
+                        <p class="mb-1">Ngày đặt hàng: <span>{{orderVm.getOrder?.NGAY | date:'dd/MM/yyyy'}}</span>
+                        </p>
+                    </div> -->
+
+                            <div class="flex-[2_2_0%]">
+                                <p class="mb-1">Tên khách hàng: <span>{{orderVm.getOrder?.TEN_VT}}</span>
+                                </p>
+                                <p class="mb-1">MST: <span> {{isCheckEmpty(orderVm.getOrder?.MST)}}</span> - TEL: <span>
+                                        {{isCheckEmpty(orderVm.getOrder?.TEL)}}</span> - CCCD: <span>
+                                        {{isCheckEmpty(orderVm.getOrder?.SO_CCCD)}} </span>
+                                </p>
+                                <p class="mb-1">Địa chỉ: <span>{{isCheckEmpty(orderVm.getOrder?.DIA_CHI)}}</span></p>
+
+                            </div>
+                        </div>
+                    </p-card>
+                </div>
+                <div class="card-info mt-3">
+                    <p-card styleClass="overflow-x: auto; width: 100%">
+                        <h4 class="font-bold mb-2">Chi tiết hàng hóa <span class="text-sm font-bold text-blue-500">
+                                ({{totalProduct}})</span></h4>
+                        <!-- formatCurrency -->
+                        <app-table [data]="orderVm.getOrder?.Products" id="SHOP_ID" [tableConfig]="tableConfig">
+                        </app-table>
+
+                        <div *ngIf="orderVm.getOrder?.GIAM_VAT==true" class="mt-1 text-sm text-red-500">
+                            Đã giảm {{orderVm.getOrder?.THUE_VAT.toLocaleString("en-US")}} đồng tương ứng 20% mức tỷ lệ
+                            % để
+                            tính thuế giá trị gia tăng theo Nghị quyết số 204/2025/QH15
+                        </div>
+                    </p-card>
+                </div>
+                <div class="card-info mt-3">
+                    <p-card styleClass="overflow-x: auto;">
+                        <h4 class="font-bold mb-2">Thông tin thanh toán</h4>
+                        <div class="flex-col md:flex-row flex justify-between gap-3">
+
+                            <div class="mt-2 relative">
+
+                                <div class="relative">
+                                    <div class="flex justify-between">
+                                        <span class="inline-block min-w-[120px]">Tiền mặt: </span>
+                                        <span class="text-right">
+                                            <b>{{(orderVm.getOrder?.TIEN_MAT==null?0:orderVm.getOrder?.TIEN_MAT) |
+                                                formatCurrency}}</b>
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="inline-block min-w-[120px]">Ngân hàng: </span>
+                                        <span class="text-right">
+                                            <b>{{(orderVm.getOrder?.TIEN_CARD==null?0:orderVm.getOrder?.TIEN_CARD) |
+                                                formatCurrency}}</b>
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="inline-block min-w-[120px]">Công nợ: </span>
+                                        <span class="text-right">
+                                            <b>{{orderVm.getOrder?.TIEN_CNO | formatCurrency}}</b>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="space-y-1 max-w-lg">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600 inline-block min-w-[165px]">Tổng tiền hàng:</span>
+                                        <span class="font-bold">{{ orderVm.getOrder?.TIEN_HANG | formatCurrency
+                                            }}</span>
+                                    </div>
+
+                                    <ng-container *ngIf="keyGaimVm?.tt == '133' || keyGaimVm?.tt == '200'">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600 inline-block min-w-[165px]">Giảm giá:</span>
+                                            <span class="font-bold">{{orderVm.getOrder?.TIEN_GGIA |
+                                                formatCurrency}}</span>
+                                        </div>
+                                    </ng-container>
+
+
+                                    <div class="flex justify-between" *ngIf="orderVm.getOrder?.CHIET_KHAU != 0">
+                                        <span class="text-gray-600 inline-block min-w-[165px]">Chiết khấu : </span>
+                                        <span class="font-bold">
+                                            {{ orderVm.getOrder?.CHIET_KHAU | formatCurrency }}
+                                        </span>
+                                    </div>
+
+                                    <ng-container
+                                        *ngIf="(keyGaimVm?.tt == '133' || keyGaimVm?.tt == '200') && orderVm.getOrder?.MAUFULLHD == '1';else hkd">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600 inline-block min-w-[165px]">Tiền thuế:</span>
+                                            <span class="font-bold">{{orderVm.getOrder?.THUE_VAT |
+                                                formatCurrency}}</span>
+                                        </div>
+                                    </ng-container>
+
+                                    <ng-template #hkd>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600 inline-block min-w-[165px]">Tiền giảm
+                                                thuế:</span>
+                                            <span class="font-bold">{{orderVm.getOrder?.THUE_VAT |
+                                                formatCurrency}}</span>
+                                        </div>
+                                    </ng-template>
+
+                                    <!-- <div class="flex justify-between" *ngIf="orderVm.getOrder?.MAUFULLHD == '1'">
+                                    <span class="text-gray-600 inline-block min-w-[165px]">Thuế suất ({{
+                                        orderVm.getOrder?.TILE_VAT
+                                        }}%): </span>
+                                    <span class="font-bold">
+                                        {{ orderVm.getOrder?.THUE_VAT | formatCurrency }}
+                                    </span>
+                                </div> -->
+
+                                    <div class="flex justify-between pt-2 mt-2 font-bold">
+                                        <span class="inline-block min-w-[165px]"> Thanh toán:</span>
+                                        <span>{{ orderVm.getOrder?.TONG_TIEN | formatCurrency }}</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </p-card>
+
+                </div>
+                <div class="h-[100px] md:hidden"></div>
+
+            </div>
+        </ng-container>
+    </ng-container>
+
+    <p-toast></p-toast>
+</ng-container>
+<ng-container *ngIf="isMobile">
+    <app-order-detail-mobile />
+</ng-container>

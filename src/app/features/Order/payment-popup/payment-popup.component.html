@@ -1,0 +1,239 @@
+<div class="payment-overlay" *ngIf="isVisible" (click)="onOverlayClick($event)">
+  <div class="payment-modal" (click)="$event.stopPropagation()">
+
+    <!-- ===== HEADER ===== -->
+    <div class="pay-header">
+      <div class="pay-header-left">
+        <div class="pay-title-block">
+          <i class="fa-solid fa-receipt"></i>
+          <div>
+            <div class="pay-title">Thanh toán</div>
+           <!-- Thay thế đoạn pay-subtitle hiện tại -->
+<div class="pay-subtitle">
+  <span class="pay-table">{{data?.tableName}} / {{data?.area}}</span>
+  <span class="pay-sep">·</span>
+  <span class="pay-order">{{data?.orderCode}}</span>
+  <ng-container *ngIf="data?.customerName">
+    <span class="pay-sep">·</span>
+    <span class="pay-customer">
+      <i class="fa-solid fa-user"></i> {{data?.customerName}}
+    </span>
+  </ng-container>
+  <ng-container *ngIf="data?.customerPhone">
+    <span class="pay-sep">·</span>
+    <span class="pay-customer">
+      <i class="fa-solid fa-phone"></i> {{data?.customerPhone}}
+    </span>
+  </ng-container>
+</div>
+          </div>
+        </div>
+      </div>
+      <div class="pay-header-right">
+        <div class="pay-time" *ngIf="data?.openTime">
+          <i class="fa-regular fa-clock"></i>
+          {{data?.openTime | date:'HH:mm'}} · {{data?.openTime | date:'dd/MM/yyyy'}}
+        </div>
+        <button class="pay-close-btn" (click)="close()" title="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== BODY ===== -->
+    <div class="pay-body">
+
+      <!-- LEFT: Chi tiết đơn hàng -->
+      <div class="pay-left">
+        <div class="pay-section-title">
+          <i class="fa-solid fa-list-ul"></i>
+          Chi tiết món
+          <span class="item-badge">{{data?.items?.length || 0}} món</span>
+        </div>
+<div class="pay-items-header">
+  <div class="pay-item-index">#</div>
+  <div class="pay-item-info">Tên món</div>
+  <div class="pay-item-qty">SL</div>
+  <div class="pay-item-price">Đơn giá</div>
+  <div class="pay-item-total">Thành tiền</div>
+</div>
+        <div class="pay-items-list">
+          <div class="pay-item" *ngFor="let item of data?.items; let i = index">
+            <div class="pay-item-index">{{i + 1}}</div>
+            <div class="pay-item-info">
+              <div class="pay-item-name">{{item.name}}</div>
+              <div class="pay-item-meta">
+                <span *ngIf="item.unitType">{{item.unitType}}</span>
+                <span *ngIf="item.note" class="pay-item-note">
+                  <i class="fa-solid fa-note-sticky"></i> {{item.note}}
+                </span>
+              </div>
+            </div>
+            <div class="pay-item-qty">×{{item.qty}}</div>
+            <div class="pay-item-price">{{item.price | number:'1.0-0'}}</div>
+            <div class="pay-item-total">{{item.qty * item.price | number:'1.0-0'}}</div>
+          </div>
+        </div>
+
+        <!-- Tổng kết -->
+        <div class="pay-summary">
+          <div class="pay-sum-row">
+            <span>Tiền hàng</span>
+            <span>{{data?.subTotal | number:'1.0-0'}}</span>
+          </div>
+          <div class="pay-sum-row discount" *ngIf="data?.discountAmount && data?.discountAmount !== 0">
+            <span>Giảm giá, chiết khấu</span>
+            <span class="red">-{{data?.discountAmount | number:'1.0-0'}}</span>
+          </div>
+          <div class="pay-sum-row discount" *ngIf="data?.taxReductionAmount && data?.taxReductionAmount !== 0">
+            <span>Giảm 20% VAT <strong>(NQ:204/2025/QH15)</strong></span>
+            <span class="red">-{{data?.taxReductionAmount | number:'1.0-0'}}</span>
+          </div>
+          <div class="pay-sum-divider"></div>
+          <div class="pay-sum-row total">
+            <span>Tổng cộng</span>
+            <span class="total-num">{{data?.totalAmount | number:'1.0-0'}}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Thanh toán -->
+      <div class="pay-right">
+  <div class="pay-right-scroll">
+        <!-- Phương thức thanh toán -->
+        <div class="pay-section-title">
+          <i class="fa-solid fa-wallet"></i>
+          Phương thức thanh toán
+        </div>
+
+        <div class="pay-methods">
+          <button class="pay-method-btn"
+            *ngFor="let method of paymentMethods"
+            [class.active]="selectedMethod === method.key"
+            (click)="selectMethod(method.key)">
+            <i [class]="method.icon"></i>
+            <span>{{method.label}}</span>
+           
+          </button>
+        </div>
+
+        <!-- QR chuyển khoản -->
+        <div class="pay-qr-section" *ngIf="selectedMethod === 'transfer'">
+          <div class="qr-placeholder">
+            <div class="qr-box">
+              <i class="fa-solid fa-qrcode"></i>
+              <div class="qr-label">QR Chuyển khoản</div>
+              <div class="qr-amount">{{data?.totalAmount | number:'1.0-0'}} đ</div>
+            </div>
+          </div>
+          <div class="bank-info">
+            <div class="bank-info-row">
+              <span class="bank-label">Ngân hàng</span>
+              <span class="bank-value">{{bankName || 'Chưa cấu hình'}}</span>
+            </div>
+            <div class="bank-info-row">
+              <span class="bank-label">Số tài khoản</span>
+              <span class="bank-value">{{bankAccount || '---'}}</span>
+            </div>
+            <div class="bank-info-row">
+              <span class="bank-label">Chủ tài khoản</span>
+              <span class="bank-value">{{bankHolder || '---'}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tiền mặt: nhập tiền khách đưa -->
+        <div class="pay-cash-section" *ngIf="selectedMethod === 'cash'">
+          <div class="pay-section-title" style="margin-top: 16px;">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            Tiền khách đưa
+          </div>
+
+      <div class="cash-input-wrapper">
+  <app-am-input
+    inputType="number"
+    [inputValue]="customerPaid"
+    classNames="text-right"
+    (modelChange)="onCashChange($event)"
+    placeholder="0">
+  </app-am-input>
+</div>
+
+          <!-- Gợi ý mệnh giá -->
+          <div class="cash-suggestions">
+            <button class="cash-suggest-btn"
+              *ngFor="let s of cashSuggestions"
+              (click)="setCash(s)">
+              {{s | number:'1.0-0'}}
+            </button>
+          </div>
+
+          <!-- Tiền thừa -->
+          <div class="change-display" [class.positive]="changeAmount >= 0" [class.negative]="changeAmount < 0">
+            <div class="change-label">
+              <i class="fa-solid fa-coins"></i>
+              {{changeAmount >= 0 ? 'Tiền thừa trả khách' : 'Còn thiếu'}}
+            </div>
+            <div class="change-amount">
+              {{(changeAmount < 0 ? -changeAmount : changeAmount) | number:'1.0-0'}}
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ -->
+        <div class="pay-card-section" *ngIf="selectedMethod === 'card'">
+          <div class="card-notice">
+            <i class="fa-solid fa-credit-card"></i>
+            <p>Đưa thẻ cho khách quẹt qua máy POS</p>
+            <div class="card-amount">{{data?.totalAmount | number:'1.0-0'}} đ</div>
+          </div>
+        </div>
+
+        <!-- Ghi chú thanh toán -->
+        <div class="pay-note-section">
+          <div class="pay-section-title" style="margin-top: 16px;">
+            <i class="fa-solid fa-pen-to-square"></i>
+            Ghi chú
+          </div>
+          <textarea
+            class="pay-note-input"
+            [(ngModel)]="payNote"
+            placeholder="Ghi chú thanh toán..."
+            rows="2">
+          </textarea>
+        </div>
+        </div>
+        <div class="pay-right-bottom">
+        <!-- Tổng tiền lớn -->
+        <div class="pay-total-block">
+          <div class="pay-total-label">Tổng thanh toán</div>
+          <div class="pay-total-value">{{data?.totalAmount | number:'1.0-0'}} <span>đ</span></div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="pay-actions">
+          <button class="pay-btn pay-btn-pdf" (click)="onViewPDF()">
+            <i class="fa-regular fa-file-pdf"></i>
+            Xem PDF
+          </button>
+          <button class="pay-btn pay-btn-print" (click)="onPrint()">
+            <i class="fa-solid fa-print"></i>
+            In hóa đơn
+          </button>
+          <button class="pay-btn pay-btn-confirm" (click)="onConfirm()" [disabled]="isProcessing">
+            <span *ngIf="!isProcessing">
+              <i class="fa-solid fa-check-circle"></i>
+              Xác nhận thanh toán
+            </span>
+            <span *ngIf="isProcessing" class="processing-spin">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Đang xử lý...
+            </span>
+          </button>
+        </div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div>

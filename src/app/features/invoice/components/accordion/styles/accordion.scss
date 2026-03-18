@@ -1,0 +1,37 @@
+.app-accordioncontent {
+    display: block;
+    margin-bottom: 5px;
+}
+
+
+.p-accordionpanel {
+    &.p-accordionpanel-active {
+        >.p-accordionheader {
+
+            border: 1px solid #003eff !important;
+            background-color: #007fff !important;
+            color: white;
+        }
+    }
+
+    .p-accordionheader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 7px;
+        outline-color: transparent;
+    }
+
+
+    &:not(.p-accordionpanel-active):not(.p-disabled) {
+        >.p-accordionheader {
+            &:hover {
+                font-weight: normal !important;
+                color: black;
+                background-color: #f6f6f6 !important;
+                transition: background-color 1s ease;
+                transition: color .2s ease;
+            }
+        }
+    }
+}

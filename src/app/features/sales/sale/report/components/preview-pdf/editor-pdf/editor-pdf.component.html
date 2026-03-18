@@ -1,0 +1,93 @@
+<ng-container *ngIf="dataReportVm$ | async as dataReport">
+    <div class="relative flex-1 h-[calc(100vh-40px-var(--acm-topbar-height))] overflow-hidden">
+        <div *ngIf="dataReport.getReportLoading"
+            class="loading absolute inset-0 bg-black/50 z-3 flex items-center justify-center">
+            <p-progress-spinner strokeWidth="8" fill="transparent" animationDuration=".5s"
+                [style]="{ width: '40px', height: '40px' }" />
+        </div>
+        <div class="main-content" id="reportViewer">
+            <div class="inner-content bg-gray-300">
+                <div class="nav bg-[#437ddd]">
+                    <ul class="text-center">
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white" (click)="onLoad()">
+                                <i class="pi pi-sync" title="Làm mới"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white text-red-300" [ngClass]="{
+                                'cursor-not-allowed opacity-60 pointer-events-none': pageNumber == 1,
+                                }" (click)="changePage('first')">
+                                <i class="pi pi-fast-backward" title="Trang đầu"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white" [ngClass]="{
+                                'cursor-not-allowed opacity-60 pointer-events-none': pageNumber == 1,
+                                }" (click)="changePage('prev')">
+                                <i class="pi pi-step-backward" title="Trang trước"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white">
+                                <input [value]="dataReport.getTotalPage==0?0:1" id="input_page" autocomplete="false"
+                                    class="w-[30px] bg-white text-black! text-center text-sm"
+                                    (keydown)="onKeyDown($event)" />
+                                <span class="text-sm"> / </span>
+                                <span class="text-sm text-white">
+                                    {{dataReport.getTotalPage}}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white" [ngClass]="{
+                                'cursor-not-allowed opacity-60 pointer-events-none': pageNumber == dataReport.getTotalPage,
+                            }" (click)="changePage('next', dataReport.getTotalPage)">
+                                <i class="pi pi-step-forward" title="Trang sau"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white" [ngClass]="{
+                                'cursor-not-allowed opacity-60 pointer-events-none': pageNumber == dataReport.getTotalPage,
+                            }" (click)="changePage('last',dataReport.getTotalPage)">
+                                <i class="pi pi-fast-forward" title="Trang cuối"></i>
+                            </a>
+                        </li>
+
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white" (click)="printPdf(dataReport.getBaseDocumentId)">
+                                <i class="pi pi-print" title="In"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2">
+                            <a class="text-white" (click)="downloadPdf(dataReport.getBaseDocumentId)">
+                                <i class="pi pi-file-pdf" title="Tải pdf"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2" (click)="zoomIn()">
+                            <a class="text-white">
+                                <i class="fa-solid fa-magnifying-glass-plus" title="Phóng to"></i>
+                            </a>
+                        </li>
+                        <li class="inline-block px-3 cursor-pointer py-2" (click)="zoomOut()">
+                            <a class="text-white">
+                                <i class="fa-solid fa-magnifying-glass-minus" title="Thu nhỏ"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="html-inner mt-1 overflow-auto px-5 h-[calc(100vh-67px)]">
+                    <div class="text-center bg-gray-400 mb-[15px] relative mx-auto bg-white wrapp-iframe" [ngStyle]="{
+                                        width: width +'px',
+                                        height: height + 'px'
+                                     
+                                    }">
+                        <iframe id="frameDoc" srcdoc="" style="width: 100%; height: 100%;border: none; overflow: auto;"
+                            class=" "></iframe>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>

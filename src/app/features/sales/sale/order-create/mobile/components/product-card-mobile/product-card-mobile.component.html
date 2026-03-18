@@ -1,0 +1,15 @@
+<div class="flex gap-2 mb-1 py-1" (click)="handleClick()" [ngClass]="item.isSelectedOnCart?'bg-[#EDEDFf]':''" >
+    <div class="w-[40px]">
+        <img [src]="item?.IMAGE" class="bg-transparent" (error)="onImageError($event)"
+            class="w-full" />
+    </div>
+    <div>
+        <h2 class="font-bold text-[14px]">{{productName}}</h2>
+        <div>
+            <span class="text-sm">{{productCode}}</span>
+            <span class="text-sm"><span class="ml-[3px] mr-[3px]">-</span>Đvt: {{productDvt}}</span>
+            <span class="text-sm text-red-500" *ngIf="isTonKho"><span class="ml-[3px] mr-[3px]">-</span>Tồn: {{tonKho}}</span>
+            <div class="text-[18px] font-semibold text-blue-500 mt-[4px]">{{productPrice | formatCurrency}}</div>
+        </div>
+    </div>
+</div>

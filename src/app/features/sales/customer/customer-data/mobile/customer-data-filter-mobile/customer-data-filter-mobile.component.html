@@ -1,0 +1,128 @@
+<ng-container *ngIf="dataCategoryVm$ | async as categoryVm">
+    <app-am-dialog headerTitle="Lọc dữ liệu" [isDraggble]="false" [dialogStyle]="dialogStyle" position="top"
+        [visible]="isVisiblePopup" (visibleChange)="onHide($event)">
+        <div class="wrap">
+            <div
+                class="wrap-form flex items-center justify-start max-[1211px]:flex-col max-[1211px]:items-start max-[1211px]:gap-[3px]">
+                <div class="flex gap-1 items-start flex-col flex-1 w-full">
+                    <div class="flex gap-1 flex-col w-full">
+                        <div class="flex flex-col flex-1">
+                            <span class="mr-1 text-[14px]">Năm</span>
+                            <app-am-select [options]="years" [modelValue]="defaultYear" appendTo="body"
+                                (onChange)="onChange($event, 'year')" optionLabel="name" size="small"
+                                classNames="w-full" />
+                        </div>
+                        <ng-container *ngIf="fns['isSearch']">
+                            <div class="flex flex-col">
+                                <span class="ml-1 mr-1 text-[14px] flex justify-between items-center">
+                                    <span>Nhóm</span>
+
+                                </span>
+                                <span class="text-sm text-blue-500">
+                                    <!-- <app-am-select classNames=" min-w-[150px]" [options]="categoryList"
+                            (onChange)="onChange($event, 'group')" class="cus_group_select" [isFilter]="true"
+                            filterBy="TEN_NHOM" size="small" optionValue="MA_NHOM" optionLabel="TEN_NHOM"
+                            [modelValue]="categoryList[0]" /> -->
+
+                                    <p-select [options]="categoryList" #option class="min-w-[210px]" appendTo="body"
+                                        styleClass="w-full" filterBy="TEN_NHOM" [filter]="true" size="small"
+                                        optionLabel="LABEL" optionValue="MA_NHOM" [(ngModel)]="defaultFilterGroup"
+                                        (ngModelChange)="onChange($event,'group')">
+
+                                        <ng-template pTemplate="dropdownicon">
+                                            <div class="flex items-center justify-between w-full mr-3 text-black">
+                                                <i class="pi pi-plus-circle cursor-pointer ml-2"
+                                                    (click)="openCategoryModal('add'); $event.stopPropagation()">
+                                                </i>
+                                            </div>
+                                        </ng-template>
+
+                                        <ng-template pTemplate="selectedItem" let-selectedOption>
+                                            <div class="flex items-center justify-between w-full pr-0">
+                                                <div class="flex items-center gap-2">
+                                                    <span *ngIf="selectedOption">
+                                                        {{ selectedOption.LABEL }}
+                                                    </span>
+                                                </div>
+
+                                                <i class="pi pi-angle-down cursor-pointer"
+                                                    (click)="showDropdown($event)"></i>
+                                            </div>
+                                        </ng-template>
+
+                                        <!-- [ngClass]="{
+                                    'hover:bg-gray-100': defaultFilterGroup != option.MA_NHOM
+                                }" -->
+                                        <ng-template let-option pTemplate="item">
+                                            <div class="flex items-center justify-between px-[2px] group w-full">
+                                                <span [ngStyle]="{'padding-left.px': option.CAP * 4}">{{ option.LABEL
+                                                    }}</span>
+                                                <span class="ml-auto flex items-center">
+                                                    <i *ngIf="defaultFilterGroup==option.MA_NHOM"
+                                                        class="text-[13px] pi pi-check text-green-500" [ngClass]="{
+                                        'group-hover:hidden!': defaultFilterGroup != 'ALL'
+                                    }"></i>
+                                                    <ng-container *ngIf="isMobile">
+                                                        <i class="cursor-pointer text-[13px] inline-block transition-all duration-200"
+                                                            [ngClass]="{
+                                    'text-gray-500': defaultFilterGroup !== option.MA_NHOM,
+                                    'text-green-500': defaultFilterGroup == option.MA_NHOM,
+                                'pi pi-pencil': option.MA_NHOM !=  'ALL'
+                                }" (click)="openCategoryModal('edit', option)"></i>
+                                                    </ng-container>
+
+                                                    <ng-container *ngIf="!isMobile">
+                                                        <i class="cursor-pointer text-[13px] hidden! group-hover:inline-block! transition-all duration-200"
+                                                            [ngClass]="{
+                                    'text-gray-500': defaultFilterGroup !== option.MA_NHOM,
+                                    'text-green-500': defaultFilterGroup == option.MA_NHOM,
+                                'pi pi-pencil': option.MA_NHOM !=  'ALL'
+                                }" (click)="openCategoryModal('edit', option)"></i>
+                                                    </ng-container>
+                                                </span>
+
+                                            </div>
+                                        </ng-template>
+
+                                    </p-select>
+
+                                </span>
+
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <div class="mr-1 flex items-start flex-col w-full gap-1">
+                        <div class="flex flex-col flex-1 w-full">
+                            <span class="ml-1 text-[14px]">Tìm theo</span>
+                            <span class="text-sm text-blue-500">
+                                <app-am-select [options]="filterBy" appendTo="body" classNames="w-full"
+                                    [modelValue]="defaultFilterBy" (onChange)="onChange($event, 'filterBy')"
+                                    optionLabel="name" size="small" />
+                            </span>
+                        </div>
+
+                        <app-am-input class="w-full mt-1" classNames="w-full" inputType="text"
+                            placeholder="Tìm kiếm ..." [inputValue]="searchText"
+                            (modelChange)="changeTextSearch($event)">
+                            <ng-template #icon>
+                                <p-inputIcon styleClass="pi pi-search" />
+                            </ng-template>
+                        </app-am-input>
+
+                        <div class="w-full text-right">
+                            <app-am-button label="Lọc" [outline]="true" (onClick)="doFilter()" size="small" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </app-am-dialog>
+</ng-container>
+
+
+
+<app-customer-category-modal [isVisible]="isVisible" (onClose)="onCloseCustomerCategory($event)"
+    [headerTitle]="headerTitleDialog" [fns]="fns">
+
+</app-customer-category-modal>

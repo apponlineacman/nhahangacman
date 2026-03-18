@@ -1,0 +1,257 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+    <ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+        <ng-container *ngIf="dataCreateOrderVm$ | async as createOrder">
+            <div class="bg-gray-200 flex gap-2 flex-col h-[100dvh] no-select">
+                <div class="sticky top-[env(safe-area-inset-top)] h-[48px] w-full px-3 py-3 bg-white flex items-center gap-1">
+                    <span><i class="pi pi-chevron-left"
+                            (click)="searchOrder?.getIsErrorIntrust?handleShowModal():handleBack()"></i></span>
+                    <h2 class="font-bold">Thanh toán</h2>
+                </div>
+
+                <div class="h-[calc(100dvh_-_95px_-_50px)] relative flex gap-3 flex-col mt-[5px] mb-[100px] bg-white py-3 px-2 overflow-y-auto rounded-[5%]"
+                    [ngClass]="{'pointer-events-none': searchOrder?.getIsErrorIntrust}">
+                    <div class="sale-common flex p-[5px] justify-between leading-[20px]">
+                        <div class="flex flex-1">
+                            <span>Tiền hàng</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-right">
+                                {{ totalPrice + totalCk | formatCurrency }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sale-common flex p-[5px] justify-between leading-[20px]">
+                        <div class="flex flex-1">
+                            <span>Giảm giá, chiết khấu</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-right">
+                                {{ (totalCk + totalSalePrice | formatCurrency) }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sale-common sale-block flex p-[5px] justify-between" *ngIf="isGTGTAttr">
+                        <ng-container
+                            *ngIf="(keyGaim?.tt == '133' || keyGaim?.tt == '200') && keyGaim?.tsHd?.TSHD == '0';">
+                            <div class="flex items-center gap-2">
+                                <span class="w-[120px] leading-[20px]">Thuế suất</span>
+                                <div>
+                                    <app-am-select [options]="saleTax" (onChange)="selectTax($event)" optionLabel="name"
+                                        [modelValue]="saleTaxDefault">
+                                    </app-am-select>
+                                </div>
+                            </div>
+                            <div>
+                                <div>{{ moneyTax | formatCurrency }}</div>
+                            </div>
+                        </ng-container>
+
+                        <ng-container
+                            *ngIf="(keyGaim?.tt == '133' || keyGaim?.tt == '200') && keyGaim?.tsHd?.TSHD == '1'">
+                            <div class="flex items-center gap-2">
+                                <span class="w-[120px] leading-[20px]">Tiền thuế</span>
+                            </div>
+                            <div>
+                                <div>{{ thueSuatAmount | formatCurrency }}</div>
+                            </div>
+                        </ng-container>
+
+
+                    </div>
+
+                    <div class="sale-common sale-block flex p-[5px] justify-between"
+                        *ngIf="!isGTGTAttr&&(keyGaim?.tt != '133' && keyGaim?.tt != '200')">
+                        <div class="flex flex-1 items-center flex-col items-start gap-2">
+                            <div>
+                                <app-am-checkbox [inputValue]="isDiscountTwentyPercent"
+                                    (valueChange)="onChangeDiscount($event)">
+                                </app-am-checkbox>
+                                <span class="ml-1">Giảm 20% NQ: 204/2025/QH15</span>
+                            </div>
+                            <div class="text-right w-full">
+                                {{(taxSaleAmount | formatCurrency) }}
+                                <!-- {{(taxSaleAmount | currency:'VND':'symbol':'1.0-0')?.replace('₫','') }} -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="sale-common sale-total flex p-[5px] justify-between">
+                        <div>
+                            <span class="font-bold">Tổng cộng</span>
+                        </div>
+                        <div class="w-[200px] break-words max-h-[100px] text-right">
+                            <div>
+                                <span class="font-bold text-blue-600 text-lg">{{viewTotalPrice | formatCurrency}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between p-[5px] mt-2">
+
+                        <div>
+                            <span class="leading-[20px]">Hình thức thanh toán</span>
+                        </div>
+                        <div>
+                            <div>
+
+                                <app-am-select [options]="methodPayment" size="small" classNames="w-[160px]"
+                                    appendTo="body" (onChange)="changePaymentMethod($event)" optionLabel="name"
+                                    [modelValue]="selectedMethod">
+
+                                </app-am-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sale-common sale-total flex p-[5px] justify-between">
+                        <div>
+                            <span class="leading-[20px]">Loại hóa đơn</span>
+                        </div>
+                        <div>
+                            <div>
+                                <app-am-select [options]="invoiceTypes" size="small" classNames="w-[160px]"
+                                    appendTo="body" (onChange)="changeInvoiceTypesMobile($event)" optionLabel="name"
+                                    [modelValue]="selectedInvoiceTypes">
+                                </app-am-select>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="this.selectedMethod?.value=='4'">
+                        <div class="sale-common sale-total flex p-[5px] justify-between">
+                            <div>
+                                <span class="leading-[20px]">Tiền khách trả</span>
+                            </div>
+                            <div class="w-[160px]">
+                                <div>
+                                    <app-am-input inputType="number" size="small" [inputValue]="paidMoney"
+                                        [inputStyle]="inputStyles" inputId="price" class="input-amount"
+                                        [disabled]="this.selectedMethod?.value=='6'?true:false"
+                                        (modelChange)="changePaymentAmount($event)" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sale-common sale-total flex p-[5px] justify-between">
+                            <div>
+                                <span class="leading-[20px]">Tiền trả khách</span>
+                            </div>
+                            <div>
+                                <div class="w-[160px]">
+                                    <app-am-input inputType="number" size="small" classNames="text-right"
+                                        [inputStyle]="inputStyles" [inputValue]="paymentAmount" id="price1"
+                                        [disabled]="false" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </ng-container>
+                    <ng-container
+                        *ngIf="keyGaim?.qrcodeInfo?.TK_QRCODE!=''&&keyGaim?.qrcodeInfo?.NH_QRCODE!=''&& this.selectedMethod.value=='5'">
+                        <div class="sale-common sale-total flex p-[5px] justify-between">
+                            <div>
+                                <span class="leading-[20px]">
+                                    <app-am-checkbox [inputValue]="isShowQrcode"
+                                        (valueChange)="changeQrcodeStatus($event)">
+                                    </app-am-checkbox>
+                                    Hiện QRcode</span>
+                            </div>
+                            <div class="w-[160px] flex justify-center" *ngIf="this.isShowQrcode==true">
+                                <img *ngIf="this.imageQrCode" [src]="this.imageQrCode" class="w-[120px] h-[120px]" />
+                            </div>
+                        </div>
+                    </ng-container>
+                    <span
+                        class="italic font-semibold text-[11px] text-red-800 sticky bottom-[1px]">{{createOrder?.getCurrentCart?.note}}</span>
+
+                </div>
+
+
+                <div
+                    class="h-[90px] fixed bottom-0 w-full px-3 py-3 rounded-tl-lg rounded-tr-lg bg-white shadow-md z-100">
+
+                    <div class="flex w-full gap-1">
+                        <ng-container *ngIf="keyGaim?.sudungMtt=='1'">
+                            <!-- <ng-container *ngIf="fn['isSeePdfHddt']"> -->
+                            <!-- <app-am-button serverity="help" label="Xem pdf" [isDisable]="searchOrder?.loadingBtn"
+                                (onClick)="searchOrder?.getIsErrorIntrust?savePdf():handlePdf()" size="small"
+                                class="flex-1 my-button" classNames="w-full" /> -->
+                                   <app-am-button serverity="help" label="Xem pdf" [disabled]="searchOrder?.loadingBtn"
+                        (onClick)="searchOrder?.getIsErrorIntrust?showPopupHandleSave():showPopupHandlePdf()" size="small"
+                        class="flex-1 my-button" classNames="w-full" />
+                            <!-- </ng-container> -->
+                        </ng-container>
+                        <app-am-button label="Lưu tạm"
+                            [disabled]="searchOrder?.loadingBtn || searchOrder?.getIsErrorIntrust"
+                            (onClick)="handleSave()" id="saveTemp" size="small" class="flex-1 my-button"
+                            classNames="w-full" />
+                        <!-- *ngIf="fn['isPrintBill']" -->
+                        <ng-container>
+                            <!-- <app-am-button serverity="info" [isDisable]="searchOrder?.loadingBtn" label="In"
+                                (onClick)="searchOrder?.getIsErrorIntrust?handlePrintBill():handlePrint()"
+                                size="small" class="flex-1 " classNames="w-full my-button" /> -->
+                                  <app-am-button serverity="info" label="In"
+                    (onClick)="searchOrder?.getIsErrorIntrust?showPopupHandlePrintBill():showPopupHandlePrint()"
+                    [disabled]="searchOrder?.loadingBtn" size="small" class="flex-1 " classNames="w-full my-button" />
+                        </ng-container>
+                    </div>
+                    <div class="mt-1 flex items-center gap-1">
+                        <app-am-button serverity="primary" [disabled]="searchOrder?.loadingBtn"
+                            [label]="keyGaim.sudungIntrust?.isSudung&&keyGaim?.sudungMtt=='1'? 'Phát hành MTT':'Thanh toán'"
+                            (onClick)="confirm('TT')" size="small" class="flex-1 my-button" classNames="w-full" />
+
+                        <app-am-button serverity="primary"
+                            [disabled]="searchOrder?.loadingBtn || searchOrder?.getIsErrorIntrust"
+                            [label]="keyGaim.sudungIntrust?.isSudung&&keyGaim?.sudungMtt=='1'? 'Phát hành & In':'Thanh toán & In'"
+                            label="" (onClick)="confirm('TTPRINT')" size="small" class="flex-1 my-button"
+                            classNames="w-full" />
+                    </div>
+                </div>
+            </div>
+            <app-confirm-modal #confirmModal
+                [headerTitle]="keyGaim.sudungIntrust?.isSudung&&keyGaim?.sudungMtt=='1'?'Phát hành':'Thanh toán'"
+                (onSubmit)="searchOrder?.getIsErrorIntrust?subPinCd():onSubmit(keyGaim.sudungIntrust?.isSudung,keyGaim?.sudungMtt)"
+                [content]="keyGaim.sudungIntrust?.isSudung?'Bạn có chắc chắn muốn phát hành hóa đơn này không?':'Bạn có chắc chắn muốn thanh toán hóa đơn này không?'" />
+
+            <!-- <app-confirm-modal [dialogStyle]="dialogStyle" #popupPincode headerTitle="Nhập mã pin"
+                (onSubmit)="searchOrder?.getIsErrorIntrust?subPinCd():subPincode()" (onShowPop)="focusInput()">
+                <div>
+                    <label>Mã pin</label>
+                    <app-am-input inputType="text" size="small" [valueInput]="pinCode" placeholder="Mã pin"
+                        classNames="text-left w-full" inputId="pincode" [inputStyle]="inputStyle"
+                        (modelChange)="changePinCode($event)" />
+                </div>
+
+            </app-confirm-modal> -->
+            <app-confirm-modal [dialogStyle]="dialogStyle" #popupPincode headerTitle="Nhập mã pin"
+                (onSubmit)="searchOrder?.getIsErrorIntrust?subPinCd():subPincode()" (onShowPop)="focusInput()">
+                <div>
+                    <label>Mã pin</label>
+                    <p-floatlabel variant="on">
+                        <p-iconfield>
+                            <input [type]="inputType" pInputText #input placeholder="Mã pin" [(ngModel)]="pinCode"
+                                [value]="pinCode" (ngModelChange)="changePinCode($event)"
+                                (keyup.enter)="searchOrder?.getIsErrorIntrust?subPinCd():subPincode()"
+                                class="text-left w-full" />
+                            <p-inputicon class="pi pi-eye" (click)="showHidePassword()"
+                                *ngIf="showPassword else hidePassword" />
+                            <ng-template #hidePassword>
+                                <p-inputicon class="pi pi-eye-slash !text-orange-500" (click)="showHidePassword()" />
+                            </ng-template>
+
+                        </p-iconfield>
+
+                    </p-floatlabel>
+                </div>
+            </app-confirm-modal>
+
+            <app-confirm-modal #confirmModalOut headerTitle="Xác nhận" (onSubmit)="submit()"
+                [content]="'Hóa đơn chưa được phát hành thành công bạn có chắc muốn thực hiện?'" />
+        </ng-container>
+    </ng-container>
+</ng-container>
+
+<p-toast></p-toast>
+
+<app-print-popup [isVisible]="isVisiblePrintPopup" (onClose)="onClosePrintPopup()"
+     ></app-print-popup>

@@ -1,0 +1,8 @@
+
+::ng-deep .search-customer .p-inputtext {
+    width: 100%;
+}
+
+::ng-deep .search-time .p-datepicker {
+    width: 100%;
+}

@@ -1,0 +1,55 @@
+<ng-container *ngIf="dataVm$| async as userVm">
+    <app-breadcrumb icon="pi pi-users" title="Quản lý người dùng" [totalData]="userVm?.totalUser">
+    </app-breadcrumb>
+    <div class="h-[100dvh]">
+        <div class="flex flex-col h-[50px]">
+            <div class="flex gap-1 items-center h-[50px] py-3 mb-1 mt-[10px]">
+                <div class="flex-1 ">
+                    <app-am-input inputType="text" placeholder="Tìm theo username, họ và tên, email ..." [inputValue]="searchText"
+                        (modelChange)="onChangeSearch($event)" classNames="w-full">
+                    </app-am-input>
+                </div>
+              <div *ngIf="fns['isCreate']">
+                  <app-am-button icon="pi pi-plus-circle" (onClick)="showModal()" classNames="h-btn" serverity="info" pTooltip="Thêm mới"
+                    tooltipPosition="bottom" placeholder="Bottom" />
+              </div>
+            </div>
+        </div>
+        <div class="mt-[10px] py-3 mb-3" style="-webkit-overflow-scrolling: touch;">
+            <cdk-virtual-scroll-viewport [itemSize]="itemSize" class="h-[calc(100dvh_-_44px_-_50px_-_50px)] scrollable"
+              *ngIf="userVm.userListSelect.length"  appInfinityScroll [isLoading]="userVm.getUserLoading"  [scrollThreshold]="200"
+                (scrolled)="onScrollFn($event)" #scrollContainer>
+                <div *cdkVirtualFor="let item of userVm.userListSelect;let i = index" 
+                    class="item">
+                    <div class="flex gap-2 mb-2" *ngIf="item?.USERNAME!=''">
+                        <div class="flex-shrink-0">
+                            <img src="/assets/images/mobile/customer/user.png" class="w-[40px] h-[40px] rounded-full" />
+                        </div>
+                        <div class="flex-1" >
+                            <div class="flex justify-between">
+                                <h2 class="font-bold text-[14px] mr-1">{{item?.USERNAME}} <span class="text-[10px] text-red-500" *ngIf="item?.Parent!=null">(cấp dưới của {{item.Parent?.USERNAME}})</span></h2>
+                                <i *ngIf="fns['isDetail']" class="bi bi-pencil-square  text-[18px]! text-blue-700 mr-2" (click)="showInfor(item)"></i>
+                            </div>
+                            <div class="mt-1 text-[12px]" (click)="handleClick()">
+                                <div>
+                                    <span class="">Tên đầy đủ: {{item?.FULLNAME}}</span>
+                                </div>
+                                <div>
+                                    <span class="">Số điện thoại: {{item?.DIEN_THOAI}}</span><span> - Email: {{item?.EMAIL}}</span>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </cdk-virtual-scroll-viewport>
+        </div>
+
+    </div>
+
+</ng-container>
+
+
+
+    <app-user-create [isVisible]="isVisible" (onClose)="onHide($event)" [headerTitle]="headerTitleDialog"
+        (onSearchData)="getListAfterCreate()" [fns]="fns"  [isDelete]="isDelete"></app-user-create>

@@ -1,0 +1,64 @@
+<app-am-table [data]="data" [selectItems]="selectedItems" [actionBtn]="actionBtn" id="ID" [tableConfig]="tableConfig">
+    <ng-template #bodyTemplate let-item let-rowIndex="rowIndex" let-tableConfig="tableConfig">
+        <tr [ngClass]="{ 'row-active': isSelected(item) }">
+            <td class="w-[50px] min-w-[35px]" *ngIf="tableConfig.isCheckbox">
+                <ng-container *ngIf="tableConfig.isShowIcon">
+                    <ng-container *ngTemplateOutlet="actionBtn;context: { item: item }"></ng-container>
+                </ng-container>
+                <ng-container *ngIf="!tableConfig.isShowIcon">
+                    <p-tableCheckbox [value]="item" size="small" />
+                </ng-container>
+            </td>
+            <ng-container *ngFor="let entry of tableConfig.columns; let i = index">
+                <td class="td_content" *ngIf="entry.isShow"
+                    [ngClass]="(entry.type == 'money' || entry.type=='number-sl' || (entry.type=='QD' && !entry.isText)) ? 'text-right' : ''">
+                    <ng-container [ngSwitch]="entry.type">
+                        <ng-container *ngSwitchCase="'image'">
+                            <img [src]="getDeepValue(item, entry.field)" (error)="onImageError($event)" width="70px" />
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'date'">
+                            {{ getDeepValue(item, entry.field) | date:'dd/MM/yyyy' }}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'money'">
+                            {{ ((getDeepValue(item, entry.field)!=null?getDeepValue(item, entry.field):0) |
+                            formatCurrency)!.replace('₫','') }}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'checkbox'">
+                            <div class="text-center">
+                                <app-am-checkbox [inputValue]="getDeepValue(item, entry.field)" />
+                            </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'fn'">
+                            <ng-container *ngTemplateOutlet="fnTemplate; context: { $implicit: item }">
+                            </ng-container>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'stt'">
+                            {{i + 1}}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'tinhchat'">
+                            {{getTinhChat(item, entry.field)}}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'KYHIEU_HD'">
+                            {{getDeepValue(item, entry.field)}}{{getDeepValue(item, 'KYHIEU_HD')}}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'soHd'">
+                            <ng-container *ngTemplateOutlet="soHdFn;context: { item: item }"></ng-container>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'QD'">
+                            {{ getQdData(item, entry.field, entry.fieldDVTQd) }}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'tthd'">
+                            {{ getTTHd(item, entry.field) }}
+                        </ng-container>
+
+                        <ng-container *ngSwitchDefault>
+                            {{ getDeepValue(item, entry.field) }}
+                        </ng-container>
+                    </ng-container>
+                </td>
+            </ng-container>
+        </tr>
+    </ng-template>
+
+    <ng-content/>
+</app-am-table>

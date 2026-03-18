@@ -1,0 +1,147 @@
+<ng-container *ngIf="!isMobile">
+    <ng-container *ngIf="dataVm$| async as searchOrder">
+        <div>
+            <div class="wrapper home-page flex flex-col h-screen overflow-x-auto">
+                <div class="page-header flex h-[3.3rem] items-center bg-[#1E6DFF]">
+                    <div class="header-left flex w-[90%] h-full min-w-0">
+                        <div class="flex items-center pl-2">
+                            <i (click)="searchOrder?.getIsErrorIntrust?handleBack():handleBackNormal()"
+                                class="pi pi-home text-lg text-white cursor-pointer"></i>
+                        </div>
+                        <div class="col-left-control flex p-[5px] items-center">
+                            <app-product-search-component></app-product-search-component>
+                        </div>
+                        <div class="cart-tabs flex pt-[5px] items-center w-[95%] mt-[1px]">
+                            <app-card-tabs-component></app-card-tabs-component>
+                            <i pTooltip="Thêm mới hóa đơn" tooltipPosition="bottom"
+                                class="pi pi-plus-circle icon-add text-[18px] text-[#fff] cursor-pointer ml-[5px] hover:text-[#DCDCDC]"
+                                (click)="searchOrder?.getIsErrorIntrust?handleShowModal():handleAddOrder()"></i>
+                        </div>
+                    </div>
+                    <!-- *ngIf="fns['isPrintBill']" -->
+                    <div class="menu-component mr-2 flex items-center justify-end relative w-[10%]" #dropdownContainer>
+                        <div pTooltip="Thiết lập mẫu in bill" (click)="op.toggle($event)" tooltipPosition="bottom"
+                            class="w-[35px] h-[35px] text-sm hover:bg-[#0057D9] transitions ease-in-out duration-400 flex items-center justify-center rounded-full">
+                            <i class="pi pi-print text-[#fff] cursor-pointer text-md"></i>
+                        </div>
+
+                        <div class="mr-3"></div>
+                        <!-- <i class="pi pi-bars text-[#fff] cursor-pointer" (click)="handleDropdow()"></i> -->
+
+                        <p-overlayPanel #op>
+                            <div class="w-[250px] px-2 py-2">
+                                <div>
+                                    <span>Chọn mẫu in</span>
+                                    <div class="mt-2 mb-2 min-h-[100px] max-h-[200px] overflow-y-auto">
+                                        <!-- <button class="cursor-pointer px-4 py-1 rounded-[10px] hover:bg-blue-400 bg-blue-500 transitions ease-in-out duration-100 text-sm text-white border-1 border-gray">A. Mẫu in hóa đơn 1</button> -->
+                                        <div class="flex flex-wrap gap-1 ">
+                                            <button *ngFor="let item of billsByUserId"
+                                                (click)="setDefaultTemplate(item.Id)"
+                                                class="cursor-pointer mt-2 px-4 py-1 block  transitions ease-in-out duration-200 rounded-[10px] border-1  text-sm border-gray"
+                                                [ngClass]="{'bg-blue-500 hover:bg-blue-400 text-white hover:bg-blue-400 ': item.Id == idClicked, 'hover:bg-gray-100 ': item.Id != idClicked}">{{item.Name}}</button>
+
+                                        </div>
+                                    </div>
+
+                                    <hr class="dashed-line" style="
+                                        border: none;
+                                        border-top: 1px dashed #0057D9;
+                                        margin: 20px 0;">
+
+                                    <div class="mt-1">
+                                        <app-am-button icon="pi pi-check" [label]="'Chấp nhận'" (click)="set();"
+                                            serverity="primary" class="mr-1" />
+
+                                        <app-am-button label="Đóng" icon="pi pi-times" (click)="op.toggle($event)"
+                                            type="button" [outline]="true" />
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </p-overlayPanel>
+
+                        <!-- <div *ngIf="isDropdown"
+                    class="absolute bg-[#fff] top-5 z-22 w-[300px] max-w-[38rem] rounded-[5px] drop-shadow-[0_0.4rem_1rem_0_rgba(0,0,0,0.2)]">
+                    <div class="px-4 py-4">
+                        <ul>
+                            <li class="hover:bg-[#f3f3f3] px-4 py-2">
+                                <a routerLink="/sale" class="text-gray-900">
+                                    Quản lý
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div> -->
+                    </div>
+                </div>
+
+                <div class="page-content flex py-[10px] bg-[#f0f1f3] w-full h-[calc(100%-3.3rem)]"
+                    [ngClass]="currentScreenMode==1?'flex-row-reverse':'flex-row'">
+                    <div class="col-left min-w-0 flex flex-col justify-between rounded-[10px] p-[5px] pt-0 ml-[5px] flex-1 "
+                        [ngClass]="{'pointer-events-none': searchOrder?.getIsErrorIntrust}">
+                        <div class="cart-container ">
+                            <app-products-cart-component
+                                [saleScreenMode]="currentScreenMode"></app-products-cart-component>
+                        </div>
+                        <div class="cart-footer mt-2 ml-2" *ngIf="currentScreenMode=='0'">
+                            <app-am-input inputType="text" [valueInput]="noteHd" (modelChange)="setNote($event)"
+                                placeholder="Ghi chú đơn hàng ..."
+                                classNames="px-2 w-full h-[40px] p-1! align-top italic text-[12px]" />
+                        </div>
+                        <div *ngIf="currentScreenMode=='1'"
+                            class="cart-footer mt-2 ml-2 flex items-center bg-white py-3 px-2 rounded-[10px] gap-5 justify-between">
+                            <div class="flex-1 max-w-[18rem]">
+                                <app-am-input inputType="text" [valueInput]="noteHd" (modelChange)="setNote($event)"
+                                    placeholder="Ghi chú đơn hàng ..."
+                                    classNames="px-2 w-full h-[40px] p-1! align-top" />
+                            </div>
+                            <div>
+                                <span>Tổng tiền hàng: </span>
+                                <span class="font-bold">
+                                    {{(totalPrice | currency:'VND':'symbol':'1.0-0')!.replace('₫','') }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-right flex"
+                        [ngClass]="[currentScreenMode=='0'?'w-[28.4rem]  max-w-[28.4rem] min-[3000px]:max-w-[39.8rem]':(currentScreenMode=='1'? 'w-[43.875rem] min-[1376px]:w-[45rem]':'w-[]')]">
+                        <app-infor-order [saleScreenMode]="currentScreenMode" class="flex flex-1"
+                            [fns]="fns"></app-infor-order>
+                    </div>
+                </div>
+                <!-- <div class="page-footer px-[10px] bg-[#FEF8F8]">
+            <div class="flex justify-between h-full">
+                <div class="left-footer flex items-center">
+                    <ul class="flex gap-1 items-center h-full">
+                        <ng-container *ngFor="let item of saleMode;let i = index">
+                            <li class="px-3 py-1" [id]="i" (click)="active(item)">
+                                <a class="cursor-pointer">
+                                    <span class="flex items-center gap-1"
+                                        [ngClass]="[currentScreenMode === item.id ? 'border-t-2 border-t-blue-500' : '']">
+                                        <i class="w-[2rem] h-[2rem] text-md bg-gray-100 flex! items-center justify-center rounded-full "
+                                            [ngClass]="[item.icon, currentScreenMode ===  item.id ? 'bg-blue-300 text-blue-800' : '']"></i>
+                                        <span class="text-gray-900 "
+                                            [ngClass]="[currentScreenMode ===  item.id ? '!text-blue-600 font-bold' : '']">{{item.name}}</span>
+                                    </span>
+                                </a>
+                            </li>
+                        </ng-container>
+                    </ul>
+                </div>
+               
+            </div>
+        </div> -->
+            </div>
+        </div>
+
+        <app-confirm-modal #confirmModal headerTitle="Xác nhận" (onSubmit)="onSubmit()"
+            [content]="'Hóa đơn chưa được phát hành thành công bạn có chắc muốn thực hiện?'" />
+    </ng-container>
+
+
+</ng-container>
+
+
+<router-outlet *ngIf="isMobile"></router-outlet>

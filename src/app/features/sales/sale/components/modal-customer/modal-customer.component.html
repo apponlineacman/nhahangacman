@@ -1,0 +1,351 @@
+<ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+    <ng-container *ngIf="dataCategoryVm$ | async as categoryVm">
+        <app-am-dialog [headerTitle]="headerTitle" [dialogStyle]="dialogStyle" [visible]="isVisible"
+            [isDraggble]="false" (visibleChange)="onHide($event)">
+
+            <div class="wrap">
+                <form [formGroup]="customerForm" id="form_add_customer" (ngSubmit)="onSubmit()">
+                    <div class="wrap-inner">
+                        <div class="">
+                            <!-- <div class="avatar-customer w-[9.9rem] float-left">
+                            <div class="wrap-avatar ">
+                                <i class="pi pi-user"></i>
+                            </div>
+                            <app-am-button label="Chọn ảnh" [outline]="true" classNames="w-full" />
+                        </div> -->
+                            <!-- ml-[10rem]  -->
+                            <div class="content-form">
+                                <div class="">
+                                    <div class="flex gap-2 flex-col md:flex-row" *ngIf="!customerForm.value.id">
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="madvqhns" class="label-input">Nhóm</label>
+                                            <div class="flex-1">
+                                                <span class="text-sm text-blue-500">
+
+                                                    <p-select [options]="categoryVm.categoryList" formControlName="nhom"
+                                                        filterBy="TEN_NHOM" [filter]="true" optionLabel="TEN_NHOM"
+                                                              class="cus_dropdown"
+                                                        size="small" styleClass="w-full" placeholder="Chọn nhóm"
+                                                        optionValue="MA_NHOM">
+
+                                                        <ng-template pTemplate="dropdownicon">
+                                                            <div class="flex items-center w-full mr-3 text-black">
+                                                                    <i class="pi pi-angle-down cursor-pointer"
+                                                                    (click)="showDropdown($event)"></i>
+                                                                <i class="pi pi-plus-circle cursor-pointer ml-[2px] mr-[2px]"
+                                                                    (click)="openCategoryModal('add'); $event.stopPropagation()">
+                                                                </i>
+                                                            </div>
+                                                        </ng-template>
+
+                                                        <ng-template let-option pTemplate="item">
+                                                           <div class="flex justify-between w-full group">
+                                                             <div [ngStyle]="{'padding-left.px': option.CAP * 5}">
+                                                                <ng-container *ngIf="option.MA_NHOM">
+                                                                    {{option.MA_NHOM}} - {{ option.TEN_NHOM }}
+                                                                </ng-container>
+                                                                <ng-container *ngIf="!option.MA_NHOM">
+                                                                    {{ option.TEN_NHOM }}
+                                                                </ng-container>
+                                                            </div>
+
+                                                              <ng-container *ngIf="isMobile">
+                                                                               
+                                                        <span class="ml-auto flex items-center">
+                                                                            <i class="cursor-pointer text-[13px] inline-block transition-all duration-200 bi bi-pencil-square text-gray-500"
+                                                                    (click)="openCategoryModal('edit', option)"></i>
+                                                                    </span>
+                                                                             </ng-container>
+                                                                               <ng-container *ngIf="!isMobile">
+                                   
+                
+                                                        <span class="ml-auto flex items-center">
+                                                                            <i class="cursor-pointer text-[13px]  hidden! group-hover:inline-block! transition-all duration-200 bi bi-pencil-square text-gray-500"
+                                                                    (click)="openCategoryModal('edit', option)"></i>
+                                                                    </span>
+                                                                             </ng-container>
+
+
+                                                           </div>
+                                                        </ng-template>
+                                                    </p-select>
+                                                </span>
+
+                                                <small *ngIf="hasErrorInput('nhom', 'required')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Bạn chưa nhóm
+                                                    </span>
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="maKh" class="label-input">Mã KH <span
+                                                    class="text-[10px] italic">
+                                                    ({{keyGaim?.suDungMa?.SuDungMa=='1'?'Tự sinh':'Tự gõ'}})</span></label>
+                                            <div class="flex-1">
+                                                <!-- <input type="text" pInputText class="w-full" pSize="small" /> -->
+                                                <!-- <app-am-input inputType="text" [valueInput]="currentCustomer?.MA_VT"
+                                        classNames="w-full" placeholder="" /> -->
+                                                <app-am-input-control size="small"
+                                                    [isDisabled]="keyGaim?.suDungMa?.SuDungMa=='1'?true:false"
+                                                    label="maKh" formControlName="maKh"></app-am-input-control>
+                                                <small *ngIf="hasErrorInput('maKh', 'required')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Bạn chưa nhập mã
+                                                    </span>
+                                                </small>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="flex gap-2 flex-col md:flex-row">
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="tenKh" class="label-input">{{isMobile?'Tên khách hàng': 'Tên KH'}}</label>
+                                            <div class="flex-1">
+                                                <!-- 
+                                                <app-am-input-control label="tenKh"
+                                                    formControlName="tenKh"></app-am-input-control> -->
+
+                                                <app-am-textarea-control classNames="w-full" [autoResize]="true"
+                                                    formControlName="tenKh"></app-am-textarea-control>
+
+                                                <small *ngIf="hasErrorInput('tenKh', 'required')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Bạn chưa nhập tên
+                                                    </span>
+                                                </small>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="flex gap-2 flex-col md:flex-row">
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="mstKh" class="label-input">Mã số thuế</label>
+                                            <div class="flex-1">
+                                                <p-iconfield>
+                                                    <!-- [isDisabled]="customerForm.value.id" -->
+                                                    <app-am-input-control label="mstKh" type="text"
+                                                        formControlName="mstKh"></app-am-input-control>
+                                                    <p-inputicon styleClass="pi pi-search cursor-pointer"
+                                                        (click)="onSearch('mstKh')" />
+                                                </p-iconfield>
+                                                <!-- <small *ngIf="error!=''?true:false" class="text-red-400">
+                                            <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                {{error}}
+                                            </span>
+                                        </small> -->
+                                                <small *ngIf="hasErrorInput('mstKh', 'required')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Bạn chưa nhập mã số thuế
+                                                    </span>
+                                                </small>
+                                                <small *ngIf="hasErrorInput('mstKh', 'pattern')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Mã số thuế không đúng định dạng
+                                                    </span>
+                                                </small>
+                                            </div>
+                                            <!-- <div class="flex-1">
+                                            <small *ngIf="hasErrorInput('mstKh', 'required')" class="text-red-400">
+                                                <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                    Bạn chưa nhập mã số thuế
+                                                </span>
+                                            </small>
+                                        </div> -->
+                                        </div>
+
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="cccdKh" class="label-input">Số CCCD</label>
+                                            <div class="flex-1">
+                                                <!-- <app-am-input-control type="text" label="cccdKh"
+                                                formControlName="cccdKh"></app-am-input-control> -->
+                                                <!-- *ngIf="!customerForm.value.id" -->
+                                                <p-iconfield>
+                                                    <app-am-input-control label="cccdKh" type="text"
+                                                        formControlName="cccdKh"></app-am-input-control>
+                                                    <p-inputicon styleClass="pi pi-search cursor-pointer"
+                                                        (click)="onSearch('cccdKh')" />
+                                                </p-iconfield>
+
+                                                <small *ngIf="hasErrorInput('cccdKh', 'pattern')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        CCCD không đúng định dạng
+                                                    </span>
+                                                </small>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex gap-2 flex-col md:flex-row">
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="phoneKh" class="label-input">Điện thoại</label>
+                                            <div class="flex-1">
+                                                <app-am-input-control label="phoneKh" type="text"
+                                                    formControlName="phoneKh"></app-am-input-control>
+                                                <small *ngIf="hasErrorInput('phoneKh', 'pattern')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Số điện thoại không đúng định dạng
+                                                    </span>
+                                                </small>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="representative" class="label-input">Tên người mua</label>
+                                            <div class="flex-1">
+                                                <app-am-input-control label="representative"
+                                                    formControlName="representative"></app-am-input-control>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="flex gap-2 flex-col md:flex-row">
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="emailKh" class="label-input">Email</label>
+                                            <div class="flex-1">
+                                                <app-am-input-control label="emailKh" formControlName="emailKh"
+                                                    isAutoComplete="on"></app-am-input-control>
+                                                <small *ngIf="hasErrorInput('emailKh', 'pattern')" class="text-red-400">
+                                                    <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                        Email không đúng định dạng
+                                                    </span>
+                                                </small>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="madvqhns" class="label-input">Mã đơn vị quan hệ ngân
+                                                sách</label>
+                                            <div class="flex-1">
+                                                <app-am-input-control label="madvqhns"
+                                                    formControlName="madvqhns"></app-am-input-control>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex gap-2 flex-col md:flex-row">
+
+                                        <div
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="addressKh" class="label-input">Địa chỉ</label>
+                                            <div class="flex-1">
+                                                <app-am-input-control label="addressKh"
+                                                    formControlName="addressKh"></app-am-input-control>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="flex gap-2 flex-col md:flex-row">
+
+                                        <div *ngIf="status!=''"
+                                            class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                            <label for="addressKh" class="label-input">Trạng thái</label>
+                                            <div class="flex-1 text-blue-500">
+                                                {{status}}
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ng-container *ngIf="!isCreateModule">
+                              <div class="pt-3 flex justify-end">
+                            <div class="flex gap-2">
+                                <div style="width: 5rem;" *ngIf="isDelete">
+                                  <ng-container *ngIf="fns['isDelete']">
+                                      <app-am-button label="Xóa" icon="pi pi-trash" class="my-button" type="button"
+                                        (onClick)="onShowModal()" classNames="w-full" serverity="danger" />
+                                  </ng-container>
+                                </div>
+                                     <ng-container *ngIf="customerForm.value.id&&fns['isUpdate']">
+                                    <div style="width: 5rem;">
+                                        <app-am-button label="Lưu" icon="pi pi-check" class="my-button" type="button"
+                                        (onClick)="openModal()" classNames="w-full" serverity="primary" />
+                                        </div>
+                                   </ng-container>
+                               
+                              
+                                     <ng-container *ngIf="!customerForm.value.id&&fns['isCreate']">
+                                          <div style="width: 5rem;">
+                                     <app-am-button label="Lưu" icon="pi pi-check" class="my-button" type="button"
+                                        (onClick)="openModal()" classNames="w-full" serverity="primary" />
+                                        </div>
+                                   </ng-container>
+
+                                <div style="width: 5rem;">
+                                    <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                        (onClick)="closeModal(false)" type="button" classNames="w-full"
+                                        [outline]="true" />
+                                </div>
+                                </div>
+
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf="isCreateModule">
+                              <div class="pt-3 flex justify-end">
+                            <div class="flex gap-2">
+                                     <ng-container *ngIf="customerForm.value.id&&fns['isUpdateCreateOrder']">
+                                    <div style="width: 5rem;">
+                                        <app-am-button label="Lưu" icon="pi pi-check" class="my-button" type="button"
+                                        (onClick)="openModal()" classNames="w-full" serverity="primary" />
+                                        </div>
+                                   </ng-container>
+                               
+                              
+                                     <ng-container *ngIf="!customerForm.value.id&&fns['isCreateOrder']">
+                                          <div style="width: 5rem;">
+                                     <app-am-button label="Lưu" icon="pi pi-check" class="my-button" type="button"
+                                        (onClick)="openModal()" classNames="w-full" serverity="primary" />
+                                        </div>
+                                   </ng-container>
+
+                                <div style="width: 5rem;">
+                                    <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                        (onClick)="closeModal(false)" type="button" classNames="w-full"
+                                        [outline]="true" />
+                                </div>
+                                </div>
+
+                            </div>
+                        </ng-container>
+                      
+                        </div>
+
+                </form>
+            </div>
+        </app-am-dialog>
+    </ng-container>
+
+
+    <app-confirm-modal #confirmModal [headerTitle]="headerTitle" (onSubmit)="onSubmit()" [content]="content" />
+    <app-confirm-modal #confirmModaDelete headerTitle="Xóa khách hàng" (onSubmit)="handleDelete()" content="<span class=''>Bạn có chắc chắn muốn xóa khách hàng: <br /><span
+            class='text-red-500'>{{currentCustomer?.TEN_VT}} </span> này không?</span>" />
+    <p-toast></p-toast>
+    <!-- <app-modal-search-mst [isVisibleV1]="isVisibleV1" (onClose)="close($event)"></app-modal-search-mst> -->
+
+    
+<app-customer-category-modal [isVisible]="isVisibleCategoryModal" (onSearchAfterDelete)="searchCategoryListAfterDelete()" (onSearchCategory)="searchCategoryList()" (onClose)="onHideCustomerCategory($event)" [headerTitle]="headerTitleDialogCategoryModal"
+    [fns]="fnsCategory">
+
+</app-customer-category-modal>

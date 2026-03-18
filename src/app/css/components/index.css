@@ -1,0 +1,71 @@
+@import "./variable.css";
+@import "./layout/index.css";
+@import "./sale/index.css";
+@import "../../core/services/features/index.css";
+
+body {
+  /* Inter, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif */
+  font-family: var(--acm-body-font-family);
+  font-size: var(--acm-body-font-size);
+  overflow: hidden;
+  /* md:bg-[var(--acm-background-background)]; */
+  /* background:var(--acm-background-background) */
+}
+
+body.print-modal {
+  /* overflow: auto !important; */
+}
+
+@media (max-width: 1024px) {
+  body:not(.not-login) {
+    /* min-width: 102.4rem; */
+  }
+}
+
+
+.cke_notifications_area {
+  display: none !important;
+}
+
+.common-shadow {
+  position: relative;
+  overflow: clip;
+  background-color: rgb(255, 255, 255);
+  /* box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 1px, rgba(0, 0, 0, 0.15) 0px 1px 2px 0px; */
+  /* box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 2px -1px; */
+  box-shadow: var(--acm-card-shadow);
+  outline: transparent solid 1px;
+  border-radius: 5px;
+}
+
+.simplebar-scrollbar::before {
+  background-color: #d5d6da !important;
+}
+
+/* Màu thumb khi hover */
+.simplebar-scrollbar:hover::before {
+  background: #ca012d;
+}
+
+.card-hover:hover {
+  transition: all 0.3s linear;
+  transform: scale(1.02);
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.no-select {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .p-toast {
+    width: 16rem;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "login": {
+    "mst": "Tax Code",
+    "password": "Password",
+    "button": "Login",
+    "username":"Username",
+    "language": "Language",
+    "error": {
+      "required": "Please enter {{value}}",
+      "invalid": "Invalid login information"
+    },
+    "description": "reliable, professional and quality.",
+    "solution": "solution"
+
+  }
+}

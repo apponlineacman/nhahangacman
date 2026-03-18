@@ -1,0 +1,27 @@
+ @media screen and (max-width: 767px) {
+     .header-section {
+         padding: 15px !important;
+     }
+
+     .content-section {
+         padding: 15px !important;
+     }
+
+     .content-template .content_block {
+         flex: none !important;
+         width: 100% !important;
+     }
+
+ }
+
+ @media screen and (max-width: 991px) {
+     .content-template .content_block {
+         flex: none !important;
+         width: 48.9%;
+
+     }
+
+     .footer-container {
+         flex-direction: column;
+     }
+ }

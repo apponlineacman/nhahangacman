@@ -1,0 +1,32 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+<ng-container *ngIf="dataKeyGaimVm$| async as keyGaimVm">
+    <div *ngIf="saleScreenMode=='0'"
+        class="col-right p-[5px] p-[10px] bg-white rounded-[10px] ml-[5px] mr-[6px] flex justify-between flex-col flex-1 overflow-y-auto h-full">
+        <div class="col-right-header mt-2">
+            <div class="col-right-title">
+                <div class="flex justify-start">
+                    <span class="text-sma">
+                        <span class="font-normal">Mẫu, kí hiệu: <span>{{keyGaimVm?.mauKiHieu?.SHOP_MAUSO}}</span><span>{{keyGaimVm?.mauKiHieu?.SHOP_KIHIEU}}</span> - Ngày: <span>{{currentDateTime}}</span> </span>
+                    </span>
+                    
+                </div>
+            </div>
+            <app-customer-search class="relative" />
+        </div>
+        <app-regular-payment-component  class="h-full flex-col flex" [isShowInforCustomer]="false" [fns]="fns" />
+    </div>
+    <div *ngIf="saleScreenMode=='1'"
+        class="col-right p-[5px] p-[10px] h-full bg-white rounded-[10px] ml-[5px] mr-[6px] flex justify-between flex-col flex-1">
+        <app-product-list-component class="h-full" />
+    </div>
+    </ng-container>
+</ng-container>
+
+<app-modal-customer
+[isVisible]="isVisible"
+(onClose)="onHide($event)"
+[headerTitle]="headerTitleDialog"
+  >
+</app-modal-customer>
+
+<p-toast></p-toast>

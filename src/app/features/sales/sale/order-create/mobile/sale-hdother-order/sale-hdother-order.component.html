@@ -1,0 +1,91 @@
+<ng-container *ngIf="dataVm$| async as invoiceVat">
+
+    <div class="bg-[#F5F5F5] h-[100dvh] flex flex-col gap-5">
+
+        <div class="flex flex-col h-[98px]">
+            <div class="h-[48px] fixed top-[env(safe-area-inset-top)] w-full px-3 py-3 bg-white flex items-center gap-2 mb-2">
+                <div class="flex justify-between w-full items-center">
+                    <div class="flex">
+                        <span><i class="pi pi-chevron-left" (click)="handleBack()"></i></span>
+                        <h2 class="font-bold ml-[2px]">Danh sách hóa đơn</h2>
+                    </div>
+
+                </div>
+            </div>
+            <div class="flex gap-1 items-end h-[50px] px-3 py-3 mb-1 mt-[calc(80px+max(env(safe-area-inset-top),0px))]">
+                <div class="flex flex-col">
+                    <span class="mr-1 text-[14px]">Năm</span>
+                    <app-am-select [options]="years" [modelValue]="defaultYear" appendTo="body"
+                        (onChange)="onChange($event, 'year')" optionLabel="name" size="small" classNames="w-20" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="ml-1 text-[14px]">Tìm theo</span>
+
+                    <app-am-select [options]="filterBy" [modelValue]="defaultFilterBy"
+                        (onChange)="onChange($event, 'filterBy')" optionLabel="name" size="small" />
+                </div>
+                <div class="flex-1 ">
+                    <app-am-input inputType="text" placeholder="Tìm kiếm ..." [inputValue]="searchText"
+                        (modelChange)="onChangeSearch($event)" classNames="w-full">
+                    </app-am-input>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-[15px] overflow-auto h-[calc(100dvh_-_48px_-_50px)] px-3 py-3 mb-3 pt-[env(safe-area-inset-top)]"
+            style="-webkit-overflow-scrolling: touch;">
+            <!-- invoiceVat.invoiceList  - isLoading -->
+            <cdk-virtual-scroll-viewport itemSize="100"
+                class="max-h-[calc(100dvh_-_48px_-_50px)] h-[calc(100dvh_-_48px_-_50px)]"
+                *ngIf="invoiceVat.invoiceList.length " appInfinityScroll [scrollThreshold]="200"
+                [isLoading]="invoiceVat.isLoading" (scrolled)="onSrcolldFn($event)" #scrollContainer>
+                <div *cdkVirtualFor="let order of invoiceVat.invoiceList;let i = index"
+                    class="flex gap-2 flex-col relative border border-1 border-[#DEDEDE] bg-white px-3 py-3 rounded-[5px]"
+                    [ngClass]="{'mt-3': i!=0}" (click)="selectInvoice(order)">
+                    <div class="flex gap-2">
+                        <div class="flex-shrink-0">
+                            <img src="../../../../../../../assets/images/invoice-svgrepo-com.svg" alt=""
+                                class="w-[30px]">
+                        </div>
+                        <div class="flex justify-between w-full items-start">
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-[14px] font-bold word-wrap">
+                                    {{i+1}}. {{order?.TEN_VT}}
+                                </h3>
+                                <div class="text-[12px] text-gray-500 font-semibold  line-clamp-1" *ngIf="order?.MST">
+                                    MST: {{order?.MST}}
+                                </div>
+                                <div class="text-[12px] text-gray-500 font-semibold line-clamp-1">
+                                    <span>Ký hiệu: {{order?.MAUFULLHD}}{{order?.KYHIEU_HD}}</span>
+                                    <span> - {{order?.SO_HD}}</span>
+                                    <span> - {{order?.NGAY | date:'dd/MM/yyyy'}}</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end">
+                        <div class="whitespace-nowrap text-gray-600 text-[10px] italic opacity-0">
+                            {{order?.NGAY | date:'dd/MM/yyyy'}}
+                        </div>
+                        <div class="whitespace-nowrap text-blue-600 font-bold text-[18px]">
+                            {{order?.TONG_TIEN | formatCurrency}}
+                        </div>
+                    </div>
+
+                </div>
+            </cdk-virtual-scroll-viewport>
+            <div *ngIf="invoiceVat.invoiceList?.length<=0">
+                <div
+                    class="flex gap-2 flex-col mt-3 justify-center text-center relative border border-1 border-[#DEDEDE] bg-white px-3 py-3 rounded-[5px]">
+                    Không có dữ liệu
+                </div>
+            </div>
+        </div>
+    </div>
+
+</ng-container>
+
+<app-confirm-modal #confirmModal headerTitle="Xác nhận" (onSubmit)="onSelectInvoice()" [content]="content" />

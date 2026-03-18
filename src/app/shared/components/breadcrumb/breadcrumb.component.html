@@ -1,0 +1,12 @@
+<div class="-mx-[12px] h-[30px] mb-[25px] -mt-[16px]">
+    <!-- <div class="bg-[var(--acm-breadcrumb-background)]">
+        <div class="flex gap-2 items-center pl-[12px] py-2">
+            <i class="text-[var(--acm-foreground-hint-text-rgb)]" [ngClass]="icon"></i>
+            <div class="flex gap-1 items-center">
+                <h2 class="title-module mb-0! bg-[var(--acm-breadcrumb-background)]">{{title}}</h2><span class="text-blue-500 text-[14px] font-bold mt-[5px]" *ngIf="totalData!=''">({{totalData}})</span>
+            </div>
+        </div>
+    </div> -->
+    <app-am-breadcrumb [title]="title" [totalData]="totalData" [icon]="icon" [classNames]="'border-b-[#eeeeee]'">
+    </app-am-breadcrumb>
+</div>

@@ -1,0 +1,17 @@
+.ui-state-hover{
+    font-weight: normal !important;
+    color: black;
+    background-color: #f6f6f6 !important;
+    transition: background-color 1s ease;
+    transition: color .2s ease;
+}
+.ui-accordion-header-active{
+    border: 1px solid #003eff !important;
+    background-color: #007fff !important;
+    color: white;
+}
+
+.ui-accordion-header-active i{
+  transform: rotate(-90deg);
+}
+

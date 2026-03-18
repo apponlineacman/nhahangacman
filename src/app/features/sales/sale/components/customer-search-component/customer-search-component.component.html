@@ -1,0 +1,127 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+     <div class="mr-1 mt-1 relative hidden " *ngIf="!searchOrder.getCustomer.MA_VT">
+        <app-am-input inputType="icon" placeholder="Khách hàng, tìm kiếm theo tên hoặc mst" classNames="w-full"
+            [inputValue]="searchOrder.searchParams['customer']" (modelChange)="onChangeSearch($event)">
+            <ng-template #icon>
+                <p-inputIcon styleClass="pi pi-search" />
+            </ng-template>
+        </app-am-input>
+
+        <i class="pi pi-plus-circle icon-plus" (click)="showDialog()"></i>
+        <i class="pi icon-down" [ngClass]="searchOrder.isDropdownCustomerSearch ? 'pi-chevron-up' : 'pi-chevron-down'"
+            (click)="dropdownCustomer(searchOrder.isDropdownCustomerSearch,searchOrder.getCustomer)"></i>
+    </div> 
+
+    <div class="active-customer mr-1 mt-1 relative flex p-[5px]  mb-[5px] rounded-[5px] bg-[#f1efef] "
+        *ngIf="searchOrder.getCustomer.MA_VT || searchOrder.getExtraCustomer.MA_VT" [ngClass]="{'pointer-events-none': searchOrder?.getIsErrorIntrust}">
+        <div class="flex items-center " [ngClass]="{
+            'mr-[65px]!': fns['isCreate'],
+            'mr-[55px]!': !fns['isCreate']
+        }">
+            <p-inputIcon styleClass="pi pi-user" />
+            <a class="ml-5 cursor-pointer text-blue-600 text-[14px] line-clamp-1 inline-block "
+                (click)="showInfor(searchOrder.getCustomer)">{{searchOrder.getExtraCustomer.TEN_VT}}</a>
+        </div>
+        <i class="pi icon-down " pTooltip="Tìm kiếm khách hàng" tooltipPosition="bottom"
+            [ngClass]="{
+                'pi-chevron-up': searchOrder.isDropdownCustomerSearch,
+                 'pi-chevron-down': !searchOrder.isDropdownCustomerSearch,
+                 'right-[25px]!': !fns['isCreate'],
+                 'right-[42px]!': fns['isCreate'],
+            }"
+            (click)="dropdownCustomer(searchOrder.isDropdownCustomerSearch,searchOrder.getCustomer)"></i>
+        <i class="pi pi-pencil icon-edit" (click)="editExtraInfo(searchOrder.getCustomer)"
+         [ngClass]="{
+                 'right-[5px]!': !fns['isCreate'],
+            }"
+        pTooltip="Sửa khách hàng trên hóa đơn"
+            tooltipPosition="bottom"></i>
+      <ng-container  *ngIf="fns['isCreate']">
+          <i class="pi pi-plus-circle icon-plus" (click)="showDialog()" pTooltip="Thêm mới khách hàng"
+            tooltipPosition="bottom"></i>
+      </ng-container>
+        <!-- <i class="pi pi-times icon-plus" (click)="removeCustomer()"></i> -->
+    </div>
+
+    <div>
+        <div class="mr-1 mt-1 relative"
+            *ngIf="!searchOrder.getCustomer.MA_VT || searchOrder.completing && searchOrder.type=='customer' || searchOrder.type=='customer-all' && searchOrder.isDropdownCustomerSearch">
+
+            <app-am-input inputType="icon" placeholder="Khách hàng, tìm kiếm theo tên hoặc mst" classNames="w-full"
+                [inputValue]="searchOrder.searchParams['customer']" (modelChange)="onChangeSearch($event)">
+                <ng-template #icon>
+                    <p-inputIcon styleClass="pi pi-search" />
+                </ng-template>
+            </app-am-input>
+            <ng-container *ngIf="!searchOrder.getCustomer.MA_VT">
+                <i class="pi pi-plus-circle icon-plus" (click)="showDialog()"></i>
+                <i class="pi icon-down"
+                    [ngClass]="searchOrder.isDropdownCustomerSearch ? 'pi-chevron-up' : 'pi-chevron-down'"
+                    (click)="dropdownCustomer(searchOrder.isDropdownCustomerSearch,searchOrder.getCustomer)"></i>
+            </ng-container>
+
+        </div>
+
+        <div *ngIf="searchOrder.completing && searchOrder.type=='customer'" @fadeInOut
+            class="wrap-result-search shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)] absolute z-4 bg-white w-full p-[10px] rounded-[10px] mt-[5px]  max-h-[410px] min-w-[8rem] border-0">
+            <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[400px] h-[400px]" *ngIf="searchOrder.searchParams && searchOrder.suggestions?.length" appInfinityScroll
+                #scrollContainer [scrollThreshold]="150" (scrolled)="onScrollSearch($event)"
+                [isLoading]="searchOrder.isLoading">
+                <ul >
+                    <li class="ouput-item p-[10px] rounded-[5px] cursor-pointer mt-2 hover:bg-[#ededff] transition-all duration-[400ms] ease-in"
+                        *cdkVirtualFor="let item of searchOrder.suggestions"
+                        (click)="item.ID?selectCustomerToTab(item):showPopUp()">
+                        <div class="flex gap-2 align-items-center">
+                            <div class="content-body flex-1">
+                                <h5 class="mb-0 text-sm">{{item.TEN_VT}}</h5>
+                                <div class="font-normal text-blue-500 text-[14px]">
+                                    MST: {{item.MST}} - TEL: {{item.TEL}} - CCCD: {{item.SO_CMT}}
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </cdk-virtual-scroll-viewport>
+            <div class="not-found text-center h-[60px] flex justify-center items-center shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)]"
+                *ngIf="searchOrder.searchParams && searchOrder.suggestions?.length==0">
+                Không tìm thấy kết quả nào hợp lý</div>
+        </div>
+        <!-- <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[400px] h-[400px]" #viewport>
+        </cdk-virtual-scroll-viewport> -->
+        <div *ngIf="searchOrder.type=='customer-all' && searchOrder.isDropdownCustomerSearch" @fadeInOut
+            class="wrap-result-search shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)] absolute z-4 bg-white w-full p-[10px] rounded-[10px] mt-[5px] max-h-[410px] min-w-[8rem] border-0">
+            <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[400px] h-[400px]" appInfinityScroll *ngIf="searchOrder.suggestionsReady?.length"
+                [scrollThreshold]="150" (scrolled)="onSrcolldFn()" [isLoading]="searchOrder.isLoading" #viewport>
+                <ul class="parent_ul" #parentUl>
+                    <!-- *ngFor="let item of searchOrder.suggestionsReady; trackBy: trackById" -->
+                    <li #suggestItem [attr.data-id]="item.ID"
+                        [ngClass]="{'bg-[#ededff]': searchOrder.getCustomer.ID==item.ID}"
+                        class="ouput-item p-[10px] rounded-[5px] cursor-pointer mt-2 hover:bg-[#ededff] transition-all duration-[400ms] ease-in"
+                        *cdkVirtualFor="let item of searchOrder.suggestionsReady;let i = index"
+                        (click)="item.ID?selectCustomerToTab(item):showPopUp()">
+                        <div class="flex gap-2 align-items-center">
+                            <div class="content-body flex-1">
+                                <h5 class="mb-0 text-sm">{{item.TEN_VT}}</h5>
+                                <div class="font-normal text-blue-500 text-[14px]">
+                                    MST: {{item.MST}} - TEL: {{item.TEL}} - CCCD: {{item.SO_CMT}}
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </cdk-virtual-scroll-viewport>
+            <div class="not-found text-center h-[60px] flex justify-center items-center shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)]"
+                *ngIf="searchOrder.suggestionsReady?.length==0&&searchOrder.isLoading==false">
+                Không có dữ liệu</div>
+
+        </div>
+    </div>
+</ng-container>
+
+<app-modal-customer [isVisible]="isVisible" (onClose)="onHide($event)" [headerTitle]="headerTitleDialog" />
+
+
+<app-extrainfo-customer [isVisible]="isVisibleExtra" (onClose)="onHideExtra($event)"
+    [headerTitle]="headerTitleDialogExtra">
+
+</app-extrainfo-customer>

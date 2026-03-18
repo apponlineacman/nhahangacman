@@ -1,0 +1,572 @@
+<!-- container -->
+<div class=" mb-3 h-screen m-auto" id="acman_container">
+
+    <app-header-section routerLink="/invoice" title="Thiết lập mẫu hóa đơn"></app-header-section>
+<!-- max-h-[2000px] h-full-screen -->
+    <div class="section-main w-full  md:max-w-[1350px] m-auto px-5 py-[9px]">
+        <div class="flex justify-end">
+            <div class="col-12 flexd">
+                <app-am-button label="In" icon="pi pi-print" id="save-file" classNames="mr-1" (click)="handlePrint()"
+                    serverity="help" />
+                <app-am-button label="Lưu mẫu" icon="pi pi-save" id="save-file" (click)="handleSaveFile()" />
+            </div>
+        </div>
+
+
+        <div class="mt-3">
+            <div class="grid grid-cols-12 row_filter_invoice">
+                <div class="col-span-4 pt-0">
+                    <div class="filter_invoice bg-white p-[10px] pt-[1px] flex flex-col h-screen justify-between relative"
+                  [options]="{ scrollbars: { autoHide: 'scroll' } }"
+                        overlay-scrollbars [defer]="true" 
+                    >
+                        <div id="accordion-main22">
+                            <app-accordion value="active" [transitionOptions]="animationAccordion">
+                                <app-accordion-panel value="0" styleClass="card customize-card" id="logo">
+                                    <app-accordion-header styleClass="custom-card-header"
+                                        (selected)="selectedAccordionMain($event)" appUi optionSection="main">
+                                        <span class="label-main title-main text-md">Logo</span>
+                                    </app-accordion-header>
+
+                                    <app-accordion-content>
+                                        <div class="accordion-content ">
+                                            <div class="card-body customize-card-body">
+                                                <div class="ui-tab tab-content" id="tab1">
+                                                    <div class="w-full flex align-items-center">
+                                                        <div
+                                                            class="block_logo w-[70%] h-[150px] border border-[#e4d7d7] rounded-[15px] bg-[rgba(236,221,221,0.087)] flex overflow-hidden">
+                                                            <img width="100%" class="object-cover" id="acman_block_logo"
+                                                                [src]="(logoUrl!=''|| logoUrl!=undefined)?logoUrl: 'data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAiQAAAD6CAMAAACmhqw0AAAA+VBMVEUAAAD29u3u7unt7ent7enu7uju7uihoqCio6Gio6KjpKOkpaSmpqSmp6WoqKaqq6mqq6qrq6qsrautrauur62wsa6xsa+xsrCys7GztLK0tbK1trS2t7S3t7W4uba5ure6u7e7vLm8vbu9vrvAwL3Awb3DxMHFxcPGxsPHx8TIycXLzMjLzMnMzMnNzsrPz8vP0MzQ0M3S0s/U1NDV1dLX19TY2NTY2NXZ2dba2tXb29bc3Nfc3Njc3dnd3dre3tre39vg4Nvh4dzi4t3i4t7j497k5N/k5ODl5eDl5eHl5uLm5uHn5+Lo6OPp6eTq6uXr6+bs7Oft7eh54KxIAAAAB3RSTlMAHKbl5uztvql9swAABA1JREFUeNrt3VlT01AYgOG0oEEE910URNzFBVFcqCgKirLU/P8fI3QYbEOSdtrMyJzzvHfMlFx833NBQuY0SRrN8UwqabzZSJLGaYNQVacaSdMUVF0zGTMEVTeWmIH6BYkgESSCRJAIEkEiSCRIBIkgESSCRJAIEkEiQSJIBIkgESSCRJAIEgkSQSJIBIkgESSCRJBIkAgSQSJIBIkgESSCRIJEkAgSQSJIBIkgkSARJIJEkAgSQSJIBIkEiSARJIJEkAgSQSJIJEgEiSARJIJEkAgSQSJBIkgEiSARJIJEkAgSCRJBIkgEiSARJIJEgkSQ5PvxbdS+tyEJuZVb0+noTV579geSQGs/SOvqxiYkYfYwra+rbUhC7NNEjUjSJ5CE2P06jaTnIAmxKwe7vb468t3N14WOki1IAuzMwWrf1HCh3Q6S95AEWGe1b0/WlSCBBBJIIAkdSXvt1aNXa21IICld7dJU5+epJUggKV7tzuzRA4/ZHUggKVrtfNdjsXlIIClY7XLPw9NlSCA5vtqLPUguQgLJsdX+zv0fZhsSSPKrXckhWSn5jV8zG5DEiuR1DsnrEiOX0vMbkESKZDWHZLXMSFqsBJIIkOz1vn40sVdqpFgJJDHc3dzsQXKzwkihEkhiQLI+2f3y+3qVkSIlkMSAJFvsQrJYbaRACSRRIMlenj0UcPZlPyPHlUASB5Jsc+7cwevMc5v9jRxTAkkkSPbb+riVZYMYySuBJB4kJRUYySmBJHYkhUZ6lUASOZISIz1KIIkbSamRbiWQxIZkvT2YkS4lkESGpDV9tz2YkX9KIIkLSWs6TY+U9DFypASSqJC0OicfHSrpa2T/k5BEh6R1eDpWR8kARtIZSGJD0jo6QW1fySBGIIkOSavrlL27PwcxAklsSFo9JzFOppBAkl9ta5jTOiGJCslQRiCJCslwRiCJCcmQRiCJCMmwRiCJB8mXoU+YhyQaJM9TSCCBBBJIIIEEEkgggQQSSCCJAsnyzLA9hiQWJCfnSpBAAgkkkATXxFCnPxfU7iB5B0mAXT5Y7Z3t0Y087SDZgCTA7tX6bZ5TGSQBtlwrkgVIgmy+RiMXdiEJsp3b9Rn5nEESaC/O1/P3yMJuBkm4bX94O2rvNiKbWXRIBIkgESSCRJAIEkEiQSJIBIkgESSCRJAIEgkSQSJIBIkgESSCRIJEkAgSQSJIBIkgESQSJIJEkAgSQSJIBIkgkSARJIJEkAgSQSJIBIkEiSARJIJEkAgSQSJIJEgEiSARJIJEkAgSCRJBIkgEiSARJIJEkEiQCBJBIkgEiSARJIJEgkSQCBJBIkgEiSARJBIkgkSQ6P8gGTMDVTeWNA1B1TWTxmlTUFWnGknSaI4bhMoabzaSv+4BHFVoHZzfAAAAAElFTkSuQmCC'"
+                                                                alt="logo" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mt-3">
+
+                                                        <div class="mt-1">
+                                                            <input type="file" id="fileInput" class="hidden" />
+                                                            <app-am-button label="Tải lên" serverity="success"
+                                                                classNames="mr-2" icon="pi pi-upload" [raised]="true"
+                                                                appLogo logoOptions="upload"
+                                                                (urlSelected)="handleUploadLogo($event)" />
+                                                            <app-am-button label="Xóa" serverity="danger"
+                                                                classNames="mr-2" icon="pi pi-trash" [raised]="true"
+                                                                appLogo logoOptions="delete"
+                                                                (urlSelected)="handleUploadLogo($event)" />
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </app-accordion-content>
+                                </app-accordion-panel>
+                                <app-accordion-panel value="1" styleClass="card customize-card mt-2" id="frame">
+                                    <app-accordion-header styleClass="custom-card-header"
+                                        (selected)="selectedAccordionMain($event)">
+                                        <span class="label-main title-main text-md">Khung viền</span>
+                                    </app-accordion-header>
+
+                                    <app-accordion-content>
+                                        <div class="accordion-content ">
+                                            <div class="card-body customize-card-body">
+                                                <div class="ui-tab tab-content " id="tab2">
+                                                    <div id="unique_main">
+                                                        <div id="list-frame">
+
+                                                            <div class="flex flex-wrap item_images">
+                                                                <div class="w-full sm:w-1/2 md:w-1/3 p-0 mb-2 px-1"
+                                                                    appChangeFrameBg
+                                                                    (frameBgSelected)="handleChangeFrame($event)"
+                                                                    [idItem]="item.id" frameOptions="0"
+                                                                    style="height: 100px;"
+                                                                    *ngFor="let item of frameList;">
+                                                                    <div class="border_frame-left h-full">
+                                                                        <img width="100%" class="h-full" [id]="item.id"
+                                                                            [ngClass]="{'active-frame-color': currentActive == item.id+''}"
+                                                                            [src]="item.url" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="section-action">
+                                                            <p class="mt-2 text-base">Tự thiết lập</p>
+                                                            <div
+                                                                class="area-upload-file flex items-center justify-center!">
+                                                                <div class="area-image" id="area-frame-image"
+                                                                    *ngIf="currentActive == 'customFrame'; else defaultFrame">
+                                                                    <ng-container
+                                                                        *ngTemplateOutlet="customFrame"></ng-container>
+                                                                </div>
+                                                                <ng-template #customFrame>
+                                                                    <img [src]="urlFrame" alt="Custom Frame"
+                                                                        class="w-full h-full" appChangeFrameBg
+                                                                        (frameBgSelected)="handleChangeFrame($event)"
+                                                                        frameOptions="1" />
+                                                                </ng-template>
+                                                                <ng-template #defaultFrame>
+                                                                    <i class="pi pi-image" appChangeFrameBg
+                                                                        (frameBgSelected)="handleChangeFrame($event)"
+                                                                        frameOptions="1" id="select_custom_frame"
+                                                                        style="font-size: 40px; color: rgba(0, 0, 255, 0.6);">
+                                                                    </i>
+                                                                </ng-template>
+
+
+
+                                                                <input type="file" id="uploadFrame" class="hidden" />
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="slider-container mt-4">
+                                                            <div class="flex">
+                                                                <div class="w-full sm:w-full md:w-1/3 lg:w-1/3 pl-0">
+                                                                    <label for="rangeSlider" class="mb-0">Độ
+                                                                        nét</label>
+                                                                </div>
+                                                                <div
+                                                                    class="w-full sm:w-full md:w-2/3 lg:w-2/3 relative pl-0">
+                                                                    <span id="rangeValueFrame"
+                                                                        class="range-label font-bold">1%</span>
+                                                                    <input type="range" id="rangeSliderFrame"
+                                                                        appChangeFrameBg frameOptions="3"
+                                                                        name="rangeSliderFrame" min="0" max="100"
+                                                                        value="0">
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="flex mt-2">
+                                                            <div class="lg:w-1/3 md:w-1/3 pl-0">
+                                                                <label for="rangeSlider" class="mb-0">Chọn
+                                                                    màu</label>
+                                                            </div>
+                                                            <div class="spectrum-container lg:w-2/3 md:w-2/3">
+                                                                <input type="color" id="changeFrameColor" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row mt-2">
+
+                                                            <div class="col-12 text-right">
+                                                                <app-am-button label="Xóa" serverity="warn" id="skipBg"
+                                                                    classNames="mr-2" icon="pi pi-trash"
+                                                                    [raised]="true" appChangeFrameBg
+                                                                    (frameBgSelected)="handleChangeFrame($event)"
+                                                                    frameOptions="2" />
+
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                    </app-accordion-content>
+                                </app-accordion-panel>
+                                <app-accordion-panel value="2" styleClass="card customize-card mt-2" id="bg">
+                                    <app-accordion-header styleClass="custom-card-header"
+                                        (selected)="selectedAccordionMain($event)" appUi [uiOptions]="selectedAccordion"
+                                        optionSection="main">
+                                        <span class="label-main title-main text-md">Hoa văn hình nền</span>
+                                    </app-accordion-header>
+
+                                    <app-accordion-content>
+                                        <div class="accordion-content ">
+                                            <div class="card-body customize-card-body">
+                                                <div class="ui-tab tab-content " id="tab2">
+                                                    <div id="unique_main_bg">
+                                                        <div id="invoice_bg">
+                                                            <div id="list-bg">
+                                                                <div class="flex flex-wrap item_bg_images">
+
+                                                                    <div class="w-full sm:w-1/2 md:w-1/3 p-0 mb-2 px-1"
+                                                                        appChangeFrameBg
+                                                                        (frameBgSelected)="handleChangeBg($event)"
+                                                                        bgOptions="1" [idItem]="item.id"
+                                                                        style="height: 100px;"
+                                                                        *ngFor="let item of bgList;">
+                                                                        <div class="border_frame-left h-full">
+                                                                            <img width="100%" class="h-full"
+                                                                                [id]="item.id" [src]="item.url"
+                                                                                [ngClass]="{'active-frame-color': currentActiveBg == item.id}" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="section-action">
+                                                                    <p class="mt-2 text-base">Tự thiết lập</p>
+                                                                    <div
+                                                                        class="area-upload-file flex items-center justify-center">
+                                                                        <div class="area-image" id="area-frame-image"
+                                                                            *ngIf="currentActiveBg == 'customBg'; else defaultBg">
+                                                                            <ng-container
+                                                                                *ngTemplateOutlet="customBg"></ng-container>
+                                                                        </div>
+                                                                        <ng-template #customBg>
+                                                                            <img [src]="urlBg" alt="Custom Bg"
+                                                                                class="w-full h-full" appChangeFrameBg
+                                                                                (frameBgSelected)="handleChangeBg($event)"
+                                                                                bgOptions="2" />
+                                                                        </ng-template>
+                                                                        <ng-template #defaultBg>
+                                                                            <i class="pi pi-image select_custom_bg"
+                                                                                appChangeFrameBg
+                                                                                (frameBgSelected)="handleChangeBg($event)"
+                                                                                bgOptions="2" id="select_custom_bg"
+                                                                                style="font-size: 40px; color: rgba(0, 0, 255, 0.6);">
+                                                                            </i>
+                                                                        </ng-template>
+
+
+
+                                                                        <input type="file" id="uploadBg"
+                                                                            class="hidden" />
+
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="slider-container mt-4">
+                                                                    <div class="flex">
+                                                                        <div
+                                                                            class="w-full sm:w-full md:w-1/3 lg:w-1/3  pl-0">
+                                                                            <label for="rangeSlider" class="mb-0">Độ
+                                                                                nét</label>
+                                                                        </div>
+                                                                        <div
+                                                                            class="w-full sm:w-full md:w-2/3 lg:w-2/3  relative pl-0">
+                                                                            <span id="rangeValue"
+                                                                                class="range-label font-bold">1%</span>
+                                                                            <input type="range" id="rangeSlider"
+                                                                                appChangeFrameBg bgOptions="4"
+                                                                                name="rangeSlider" min="0" max="100"
+                                                                                value="0">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="flex mt-2">
+                                                                    <div class="lg:w-1/3 md:w-1/3 pl-0">
+                                                                        <label for="rangeSlider" class="mb-0">Chọn
+                                                                            màu</label>
+                                                                    </div>
+                                                                    <div class="spectrum-container md:w-2/3 lg:w-2/3">
+                                                                        <input type="color" id="changeBgColor" />
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="row mt-2">
+
+                                                                    <div class="col-12 text-right">
+
+                                                                        <app-am-button label="Xóa" serverity="warn"
+                                                                            id="skipBg" classNames="mr-2"
+                                                                            icon="pi pi-trash" [raised]="true"
+                                                                            appChangeFrameBg
+                                                                            (frameBgSelected)="handleChangeBg($event)"
+                                                                            bgOptions="3" />
+
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+
+                                                        <div id="frame_invoice_replace" class="hidden">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </app-accordion-content>
+                                </app-accordion-panel>
+                                <app-accordion-panel value="3" styleClass="card customize-card mt-2" id="editor">
+                                    <app-accordion-header styleClass="custom-card-header"
+                                        (selected)="selectedAccordionMain($event)">
+                                        <span class="label-main title-main text-md">Tùy chỉnh hóa đơn</span>
+                                    </app-accordion-header>
+
+                                    <app-accordion-content>
+                                        <div class="accordion-content">
+                                            <div class="card-body customize-card-body">
+                                                <div class="ui-tab tab-content pt-1" id="tab1">
+                                                    <app-tool-bar />
+
+                                                    <div class="flex justify-between items-center mt-2">
+
+                                                        <div class="dropdown mb-2">
+                                                            <app-am-button label="Thêm nhãn" serverity="info"
+                                                                classNames="mr-2" icon="pi pi-plus" [raised]="true"
+                                                                (onClick)="handleAddLabel()" id="btnAddLabel"
+                                                                data-id="label01" icon="pi pi-plus" />
+
+                                                            <!-- <button pButton pRipple label="Thêm nhãn"
+                                                                (click)="handleAddLabel()" id="btnAddLabel"
+                                                                data-id="label01" icon="pi pi-plus"
+                                                                class="p-button-info custom" :focus-visible>
+                                                            </button> -->
+                                                        </div>
+                                                    </div>
+
+                                                    <hr />
+                                                    <ng-container *ngIf="groupItems$| async as groupItem">
+                                                        <app-accordion value="active" id="accordion-main-content"
+                                                            [transitionOptions]="animationAccordion">
+                                                            <app-accordion-panel value="0"
+                                                                styleClass="card customize-card card-main"
+                                                                id="header-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)">
+                                                                    <span class="label-main title-main text-md"
+                                                                        data-target="headerInvoice">
+                                                                        Tiêu đề hóa đơn</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content"
+                                                                        style="padding: 0px;">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1">
+
+                                                                                <app-accordion value="active"
+                                                                                    id="accordion-child-content-01"
+                                                                                    [transitionOptions]="animationAccordion">
+                                                                                    <app-content-editor
+                                                                                        panelId="header-invoice"
+                                                                                        dataTargetTitle="headerInvoice"
+                                                                                        [isMove]="false"
+                                                                                        [data]="groupItem.itemHeader" />
+                                                                                </app-accordion>
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+
+                                                            <app-accordion-panel value="1"
+                                                                styleClass="card customize-card card-main"
+                                                                id="seller-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)"
+                                                                    optionSection="title-editor">
+                                                                    <span class="label-main title-main text-md">
+                                                                        Thông tin người bán</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content" style="padding: 0px">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1"
+                                                                                id="content-wrap-seller">
+
+
+                                                                                <app-accordion value="active"
+                                                                                    [transitionOptions]="animationAccordion"
+                                                                                    styleClass="relative">
+                                                                                    <app-content-editor
+                                                                                        panelId="seller-invoice"
+                                                                                        dataTargetTitle="sellerInvoice"
+                                                                                        id="accordion-child-content-02"
+                                                                                        [isMove]="true" class="relative"
+                                                                                        [data]="groupItem.itemSeller" />
+                                                                                </app-accordion>
+
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+
+                                                            <app-accordion-panel value="2"
+                                                                styleClass="card customize-card card-main"
+                                                                id="buyer-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)"
+                                                                    optionSection="title-editor">
+                                                                    <span class="label-main title-main text-md">
+                                                                        Thông tin người mua</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content p-0">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1"
+                                                                                id="content-wrap-buyer">
+                                                                                <app-accordion value="active"
+                                                                                    styleClass="relative"
+                                                                                    [transitionOptions]="animationAccordion">
+                                                                                    <app-content-editor
+                                                                                        panelId="buyer-invoice"
+                                                                                        id="accordion-child-content-03"
+                                                                                        dataTargetTitle="buyerInvoice"
+                                                                                        class="relative" [isMove]="true"
+                                                                                        [data]="groupItem.itemBuyer" />
+                                                                                </app-accordion>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+
+                                                            <app-accordion-panel value="3"
+                                                                styleClass="card customize-card card-main"
+                                                                id="good-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)"
+                                                                    optionSection="title-editor">
+                                                                    <span class="label-main title-main text-md">
+                                                                        Thông tin hàng hóa</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content p-0 ">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1">
+                                                                                <app-accordion value="active"
+                                                                                    [transitionOptions]="animationAccordion">
+                                                                                    <app-content-editor
+                                                                                        panelId="good-invoice"
+                                                                                        dataTargetTitle="goodsInvoice"
+                                                                                        id="accordion-child-content-04"
+                                                                                        class="relative" [isMove]="true"
+                                                                                        [data]="groupItem.itemGoods" />
+                                                                                </app-accordion>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+
+                                                            <app-accordion-panel value="4"
+                                                                styleClass="card customize-card card-main"
+                                                                id="info-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)"
+                                                                    optionSection="title-editor">
+                                                                    <span class="label-main title-main text-md">
+                                                                        Thông tin thanh toán</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content p-0 ">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1">
+                                                                                <app-accordion value="active"
+                                                                                    id="accordion-child-content-05"
+                                                                                    [transitionOptions]="animationAccordion">
+                                                                                    <app-content-editor
+                                                                                        panelId="info-invoice"
+                                                                                        dataTargetTitle="infoInvoice"
+                                                                                        [isMove]="false"
+                                                                                        [data]="groupItem.itemInfo" />
+                                                                                </app-accordion>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+
+                                                            <app-accordion-panel value="5"
+                                                                styleClass="card customize-card card-main"
+                                                                id="sign-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)"
+                                                                    optionSection="title-editor">
+                                                                    <span class="label-main title-main text-md">
+                                                                        Chữ ký số</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content p-0">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1">
+
+
+                                                                                <app-accordion value="active"
+                                                                                    id="accordion-child-content-06"
+                                                                                    [transitionOptions]="animationAccordion">
+                                                                                    <app-content-editor
+                                                                                        panelId="sign-invoice"
+                                                                                        dataTargetTitle="signatureInvoice"
+                                                                                        [isMove]="false"
+                                                                                        [data]="groupItem.itemSign" />
+
+                                                                                </app-accordion>
+
+
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+
+                                                            <app-accordion-panel value="6"
+                                                                styleClass="card customize-card card-main"
+                                                                id="footer-invoice">
+                                                                <app-accordion-header styleClass="custom-card-header"
+                                                                    appUi (selected)="selectedAccordionMain($event)"
+                                                                    optionSection="title-editor">
+                                                                    <span class="label-main title-main text-md">
+                                                                        Chân hóa đơn</span>
+                                                                </app-accordion-header>
+
+                                                                <app-accordion-content>
+                                                                    <div class="accordion-content p-0">
+                                                                        <div class="card-body customize-card-body">
+                                                                            <div class="ui-tab tab-content pt-1">
+                                                                                <app-accordion value="active"
+                                                                                    styleClass="relative"
+                                                                                    [transitionOptions]="animationAccordion">
+                                                                                    <app-content-editor
+                                                                                        panelId="footer-invoice"
+                                                                                        id="accordion-child-content-07"
+                                                                                        class="relative"
+                                                                                        dataTargetTitle="footerInvoice"
+                                                                                        [isMove]="true"
+                                                                                        [data]="groupItem.itemFooter" />
+                                                                                </app-accordion>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </app-accordion-content>
+                                                            </app-accordion-panel>
+                                                        </app-accordion>
+                                                    </ng-container>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </app-accordion-content>
+                                </app-accordion-panel>
+                            </app-accordion>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-8 pl-0 pr-0 pt-0 view_invoice-container">
+                    <div class="view_invoice bg-white h-full-screen m-auto w-full h-screen overflow-y-auto overflow-x-hidden m-0 p-0 box-border"
+                        id="invoice-01" style="font-size:initial;">
+                        <div class="_invoice max-w-full w-full flex justify-end" id="invoice_view">
+                            <!-- <div [innerHTML]="transformedHtml"></div>    -->
+                            <input type="hidden" value="" name="qrcodeUrl" id="qrcodeUrl" />
+                        </div>
+
+                    <div class="h-[150px]"></div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>

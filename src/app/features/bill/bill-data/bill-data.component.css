@@ -1,0 +1,13 @@
+@media (min-width: 1600px) {
+  .container .container-inner {
+    width: 1570px;
+  }
+}
+
+.container-inner {
+  max-width: 1570px;
+}
+
+.container .section-main .my-dropdown-search ::ng-deep .p-dropdown {
+  width: 300px;
+}

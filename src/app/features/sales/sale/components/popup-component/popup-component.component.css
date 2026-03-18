@@ -1,0 +1,14 @@
+::ng-deep .select-feature .p-select-label {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    font-size: 12px;
+}
+
+::ng-deep .input-salePrice .p-inputtext {
+    font-size: 11px;
+}
+
+
+ ::ng-deep .select-feature  .p-select-option {
+   font-size: 12px;
+ }

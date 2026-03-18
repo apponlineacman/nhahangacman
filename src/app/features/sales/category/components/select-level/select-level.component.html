@@ -1,0 +1,60 @@
+<ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+    <span class="text-sm text-blue-500">
+        <p-select [options]="options" [virtualScroll]="true" [lazy]="true" [ngModel]="value" [itemSize]="30"
+            filterBy="TEN_NHOM" [filter]="true" optionLabel="TEN_NHOM" size="small" (onChange)="handleChange($event)"
+            [disabled]="disabled" placeholder="Chọn nhóm" styleClass="w-full" (onLazyLoad)="loadData($event)"
+            appendTo="body">
+            <ng-container *ngIf="isProduct">
+                <ng-template pTemplate="selectedItem" let-selectedOption>
+                    <div class="flex items-center justify-between w-full pr-0">
+                        <div class="flex items-center gap-2">
+                            <span *ngIf="selectedOption">
+                                <ng-container *ngIf="keyGaim.htkk?.HTKK=='1'">
+                                    {{selectedOption.MA_NHOM}} <ng-container
+                                        *ngIf="selectedOption.MA_NHOM">-</ng-container> {{ selectedOption.TEN_NHOM }}
+                                    <ng-container *ngIf="selectedOption.MA_NHOM">
+                                        - VAT: {{selectedOption.VAT88}} - TNCN:
+                                        {{selectedOption.TNCN88}}
+                                    </ng-container>
+
+                                </ng-container>
+                                <ng-container *ngIf="keyGaim.htkk?.HTKK!='1'">
+                                    {{selectedOption.MA_NHOM}} <ng-container
+                                        *ngIf="selectedOption.MA_NHOM">-</ng-container> {{ selectedOption.TEN_NHOM }}
+                                </ng-container>
+                            </span>
+                        </div>
+
+                    </div>
+                </ng-template>
+
+                <ng-template let-option pTemplate="item">
+                    <div [ngStyle]="{'padding-left.px': option.CAP * 6}">
+                        <ng-container *ngIf="keyGaim.htkk?.HTKK=='1'">
+                            {{option.MA_NHOM}} <ng-container *ngIf="option.MA_NHOM">-</ng-container> {{ option.TEN_NHOM
+                            }} <ng-container *ngIf="option?.MA_NHOM">
+                                - VAT: {{option.VAT88}} - TNCN:
+                                {{option.TNCN88}}
+                            </ng-container>
+                        </ng-container>
+                        <ng-container *ngIf="keyGaim.htkk?.HTKK!='1'">
+                            {{option.MA_NHOM}} <ng-container *ngIf="option.MA_NHOM">-</ng-container> {{ option.TEN_NHOM
+                            }}
+                        </ng-container>
+                    </div>
+                </ng-template>
+            </ng-container>
+
+            <ng-container *ngIf="!isProduct">
+
+                <ng-template let-option pTemplate="item">
+                    <div [ngStyle]="{'padding-left.px': option.CAP * 6}">
+                        {{option.MA_NHOM}} <ng-container *ngIf="option.MA_NHOM">-</ng-container> {{ option.TEN_NHOM
+                        }}
+                    </div>
+                </ng-template>
+            </ng-container>
+        </p-select>
+
+    </span>
+</ng-container>

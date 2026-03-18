@@ -1,0 +1,181 @@
+<div class="block h-[calc(100vh-40px-var(--acm-topbar-height))]">
+    <div class="">
+        <app-breadcrumb icon="pi pi-spin pi-cog" title="Tạo mẫu in bill, báo cáo"></app-breadcrumb>
+
+        <div class="overflow-y-auto ">
+
+        </div>
+
+        <div class="container-inner py-6 pt-3 pb-0 relative ml-auto mr-auto ">
+            <!-- <article class="absolute">
+                <h4>Mẫu In</h4>
+            </article> -->
+
+            <div>
+                <app-tabs-bill [type]="typeTemplate" />
+
+                <div class="section-main w-full mt-5 relative min-h-[934px]">
+                    <div
+                        class="absolute p-2 z-2 flex flex-col md:flex-row items-start justify-between md:items-center md:w-[50%]">
+                        <label for="" class="mr-3 font-medium text-[#525d6a] text-md">Danh sách mẫu</label>
+                        <div class="inline-block">
+                            <ng-container *ngIf=" fns['isCreate']">
+                                <app-am-button label="Tạo mới" classNames="" (click)="showModal(false)"
+                                    icon="pi pi-plus-circle" serverity="info" />
+                            </ng-container>
+                            <ng-container *ngIf="fns['isSetDefault']">
+                                <app-am-button label="Đặt mặc định" classNames="ml-1" [disabled]="!currentItemOnSearch" (click)="setDefaultTemplate()"
+                                    icon="pi pi-wrench" serverity="help" />
+                            </ng-container>
+
+                        </div>
+                    </div>
+                    <div class="flex wrap-content flex-col lg:flex-row">
+                        <div class="content-left flex-1 border border-[#d5d5d5] bg-white ">
+
+                            <div class="table-content-left pt-[74px] md:pt-[53px] w-full md:h-[688px] table-fixed ">
+                                <p-table styleClass="p-datatable-gridlines" class="text-sm font-normal"
+                                    [value]="billsByUserId" [scrollable]="true" [(selection)]="currentItemOnSearch"
+                                    (onRowSelect)="onRowClick($event)" [tableStyle]="{ 'table-layout': 'fixed' }"
+                                    selectionMode="single" rowHover="true">
+
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th style="width:50px">
+                                                TT
+                                            </th>
+                                            <th style="width: 100px">Tên mẫu</th>
+                                            <th style="width: 80px;">Ngày tạo</th>
+                                            <th class="w-[3rem] text-center">Sử dụng</th>
+                                            <th class="w-[7rem] text-center">Chức năng</th>
+                                        </tr>
+                                    </ng-template>
+
+                                    <ng-template pTemplate="body" let-bill let-index="rowIndex">
+                                        <tr [pSelectableRow]="bill">
+                                            <td style="width:50px">
+                                                {{index+1}}
+                                            </td>
+                                            <td>{{bill.Name}}</td>
+                                            <td>13-05-2025</td>
+                                            <td class="text-center">
+                                                <div class="pointer-events-none">
+                                                    <p-checkbox [(ngModel)]="bill.IsDefault" size="small"
+                                                        [binary]="true" variant="filled"></p-checkbox>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="flex">
+                                                    <ng-container *ngIf="fns['isDetail']">
+                                                        <app-am-button label="Sửa" classNames="ml-2"
+                                                            icon="bi bi-pencil-square" (click)="editBill(bill)"
+                                                            severity="contrast" />
+                                                    </ng-container>
+                                                    <ng-container *ngIf="fns['isDelete']">
+                                                        <app-am-button label="Xóa" classNames="ml-2" icon="pi pi-trash"
+                                                            (click)="showConfirm(bill.Name,bill.Id)"
+                                                            serverity="danger" />
+                                                    </ng-container>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+
+
+                                </p-table>
+
+                                <div *ngIf="billsByUserId?.lenght<=0" class="text-center text-red-600 mt-2">
+                                    Không có dữ liệu
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="content-right relative flex-1 min-w-0">
+                            <span class="span-title absolute right-[10px] top-[10px] text-[#736969]">Xem trước mẫu
+                                in</span>
+                            <article class="article-table pt-[50px] w-full block bg-[#F2F8FE]">
+                                <iframe class="min-h-[634px] h-screen w-full" id="previewHomeFrame" frameborder="0"
+                                    ng-show="!isIE" scrolling="yes"></iframe>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-am-cus-modal [isOpen]="isShowModal" [contentTemplate]="isShowPrintHelp?printHelpModal:bodyModal"
+    [headerTemplate]="headerModal" (onCLose)="closeModal()">
+</app-am-cus-modal>
+
+<ng-template #bodyModal>
+    <app-print-template-popup *ngIf="true" (loadTpl)="loadTemplate()" [selectedItem]="selectedItem" [items]="items" [item]="item"
+        [isEditMode]="isEditMode" (close)="closeModal()" [fns]="fns">
+    </app-print-template-popup>
+</ng-template>
+
+<ng-template #headerModal>
+    <div class="cursor-auto">
+        <span class="font-bold text-lg mr-1">{{ isEditMode ? 'Sửa ' : 'Tạo ' }} mẫu in bill</span>
+        <i class="pi pi-exclamation-circle cursor-pointer hidden! md:inline-block!" title="Chi tiết danh sách token mẫu in bill" (click)="showPrintHelp()"></i>
+    </div>
+</ng-template>
+
+
+<ng-template #printHelpModal>
+    <h2 class="mb-2 text-[18px]">Danh sách token mẫu in bill</h2>
+
+    <div class="flex h-[calc(100%-65px)] gap-3 overflow-auto">
+        <div class="flex-1">
+            <ul>
+                <ng-container *ngFor="let item of leftColInfoPrint;">
+                    <li class="mt-3">
+                        <span class="w-[275px] inline-block font-bold text-[14px] align-top">{{ item.name }}</span>
+                        <span
+                            class="inline-block text-[13px] break-words whitespace-normal w-[calc(100%-275px)] align-top">
+                            {{ item.value }}
+                        </span>
+                    </li>
+                </ng-container>
+
+            </ul>
+        </div>
+        <div class="flex-1">
+            <ul>
+                <ng-container *ngFor="let item of rightColInfoPrint">
+                    <li class="mt-3">
+                        <span class="w-[275px] inline-block font-bold text-[14px] align-top">{{ item.name }}</span>
+                        <span
+                            class="inline-block text-[13px] break-words whitespace-normal w-[calc(100%-275px)] align-top">
+                            {{ item.value }}
+                        </span>
+                    </li>
+                </ng-container>
+
+            </ul>
+        </div>
+    </div>
+</ng-template>
+
+
+<app-confirm-modal #confirmModal headerTitle="Xóa mẫu bill" (onSubmit)="handleDelete()"
+    content="<span class=''>Bạn có chắc chắn muốn xóa mẫu bill: <span class='text-red-500'>{{currentNameBill}}</span> này không?</span>" />
+
+<!-- <p-dialog [(visible)]="isShowModal" [modal]="true" [scrollTop]="0"   [style]="{width: '70rem', height: '100rem'}"
+  [contentStyle]="{'overflow': 'visible'}" [draggable]="false" 
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <ng-template pTemplate="header">
+        <div class="cursor-auto">
+            <span class="font-bold text-lg mr-1">{{ isEditMode ? 'Sửa ' : 'Thêm mới ' }} mẫu in hóa đơn</span>
+            <i class="pi pi-exclamation-circle cursor-pointer"></i>
+        </div>
+    </ng-template>
+    <div class="dialog-scrollable-content">
+        <app-print-template-popup *ngIf="isShowModal" (loadTpl)="loadTemplate()" [items]="items" [item]="item"
+            [isEditMode]="isEditMode" (close)="closeModal()">
+        </app-print-template-popup>
+    </div>
+</p-dialog> -->

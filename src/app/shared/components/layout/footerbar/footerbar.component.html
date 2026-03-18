@@ -1,0 +1,23 @@
+<ng-container *ngIf="layoutVm$| async as layoutVm">
+
+    <div class="w-[100vw] bg-[var(--acm-breadcrumb-background)] text-center fixed bottom-0 " [ngClass]="{
+            'md:w-[calc(100%-var(--acm-sidenav-width))]': !layoutVm.isInactiveMenuDesktop,
+            'md:w-[calc(100%-var(--acm-topbar-height))]': layoutVm.isInactiveMenuDesktop,
+            }">
+        <div class="flex justify-between items-center px-1 py-[3px]">
+              <span class="flex-1"></span> <!-- vùng trống bên trái -->
+
+            <span class="text-[8px] md:text-[13px] flex-1">
+                Copyright by <span class="text-red-600">ACM</span>an
+            </span>
+            <span class="text-[8px] md:text-[13px] flex-1 text-right">
+              <ng-container *ngIf="!isMobile">
+                  Ngày hết hạn: {{expiredDate}} - Số ngày: {{leftDay}}
+              </ng-container>
+               <ng-container *ngIf="isMobile">
+                  Ngày hết hạn: {{expiredDate}} <br/> Số ngày: {{leftDay}}
+              </ng-container>
+            </span>
+        </div>
+    </div>
+</ng-container>

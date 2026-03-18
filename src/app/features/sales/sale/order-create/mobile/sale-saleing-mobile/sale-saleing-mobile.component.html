@@ -1,0 +1,174 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+    <ng-container *ngIf="dataCreateOrderVm$| async as createOrder">
+        <div class="bg-gray-100 h-[100dvh] no-select">
+            <div
+                class="h-[155px] sticky top-[env(safe-area-inset-top)] w-full px-4 py-3 pt-[9px] flex flex-col gap-3 bg-white rounded-bl-lg rounded-br-lg shadow-md">
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold">
+                        <i routerLink="/sale" class="pi pi-home text-lg cursor-pointer text-[19px]!"
+                            (click)="toHome()"></i>
+
+
+                        Đơn hàng <span class="text-[12px] text-blue-500"
+                            *ngIf="createOrder?.getCurrentCart?.code">({{createOrder?.getCurrentCart?.code}})</span></span>
+                    <div class="flex gap-2">
+                        <!-- <span> <i class="pi pi-times"
+                                (click)="deleteOrder(createOrder?.getCurrentCart, $event)"></i></span>
+                        <span>
+                            <i class="pi pi-refresh hover:text-red-600"
+                                *ngIf="!createOrder?.getCurrentCart?.code.includes('Hóa đơn')"
+                                (click)="handleReloadInvoice(createOrder?.getCurrentCart)"></i>
+                        </span> -->
+                        <span><i class="pi pi-plus-circle text-[19px]!" (click)="addTab()"></i></span>
+
+                        <span class="relative inline-block" (click)="navigateTo()">
+                            <i class="pi pi-shopping-cart text-[19px]!"></i>
+                            <span
+                                class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-[16px] h-[16px] flex items-center justify-center rounded-full">
+                                {{totalCart}}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex gap-2 items-center border pt-[5px] pb-[5px] pl-[5px] pr-[5px] border-[#F0F0F0]">
+                        <span><i class="pi pi-user" (click)="changeUser()"></i></span>
+
+                        <ng-container *ngIf="searchOrder.getCustomer?.ID||searchOrder?.getExtraCustomer?.ID;else other">
+                            <div class="flex flex-col no-select">
+                                <span class="font-bold text-[15px] line-clamp-1"
+                                    (click)="showCustomerModal(searchOrder.getCustomer)">{{searchOrder.getExtraCustomer?.TEN_VT}}</span>
+
+                                <span class="flex text-[11px] line-clamp-1 h-[12px]"
+                                    *ngIf="searchOrder.getCustomer?.MST!=''||searchOrder.getCustomer?.SO_CMT!=''||searchOrder.getCustomer?.TEL!=''">
+                                    <span class=""
+                                        *ngIf="searchOrder.getCustomer?.MST!=''&&searchOrder.getCustomer?.MST!=undefined&&searchOrder.getCustomer?.MST!=null">
+                                        <span class="font-bold">MST</span>: <span
+                                            class="font-semibold text-blue-500">{{searchOrder.getCustomer?.MST}}</span></span>
+                                    <span class="ml-[1px]"
+                                        *ngIf="searchOrder.getCustomer?.SO_CMT!=''&&searchOrder.getCustomer?.SO_CMT!=undefined&&searchOrder.getCustomer?.SO_CMT!=null"
+                                        (click)="showCustomerModal(searchOrder.getCustomer)">
+                                        <span class="font-bold"><span class="ml-[2px] mr-[2px]">-</span>CCCD</span>:
+                                        <span
+                                            class="font-semibold text-blue-500">{{searchOrder.getCustomer?.SO_CMT}}</span></span>
+                                    <span class="ml-[1px]"
+                                        *ngIf="searchOrder.getCustomer?.TEL!=''&&searchOrder.getCustomer?.TEL!=undefined&&searchOrder.getCustomer?.TEL!=null"
+                                        (click)="showCustomerModal(searchOrder.getCustomer)">
+                                        <span class="font-bold"><span class="ml-[2px] mr-[2px]">-</span>TEL</span>:
+                                        <span
+                                            class="font-semibold text-blue-500">{{searchOrder.getCustomer?.TEL}}</span></span>
+                                </span>
+                            </div>
+                        </ng-container>
+                        <ng-template #other>
+                            <span class="font-bold text-[15px] line-clamp-1 no-select" (click)="changeUser()">Chọn khách
+                                hàng</span>
+                        </ng-template>
+                    </div>
+
+
+                </div>
+                <div class="flex gap-2">
+                    <div class="basis-[90%]">
+                        <div class="relative">
+                            <app-am-input inputType="icon" [isDefaultSize]="true" (onFocus)="handleFocus()"
+                                classNames="w-full h-full focus:outline-none focus:ring-0 focus:border-transparent bg-gray-100 placeholder:text-[14px]"
+                                placeholder="Hàng hóa, tìm theo tên hoặc mã">
+                                <ng-template #icon>
+                                    <p-inputIcon styleClass="pi pi-search" />
+                                </ng-template>
+                            </app-am-input>
+                        </div>
+                    </div>
+                    <div class="basis-[10%] flex justify-center items-center bg-gray-100 rounded-[5px]">
+                        <i class="pi pi-qrcode"></i>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div
+                class="h-[calc(100dvh_-_145px-_100px)] px-4 py-3  bg-white rounded-tl-lg rounded-tr-lg mt-[calc(5px+max(env(safe-area-inset-top),0px))] flex flex-col gap-3 overflow-y-auto mb-2">
+                <ng-container *ngFor="let item of createOrder.getProducts">
+                    <ng-container *ngIf="item!=null">
+                        <app-product-card-order-mobile [item]="item" (onClick)="handleClickItem(item)" (onSave)="handleSave()"/>
+                    </ng-container>
+                </ng-container>
+
+                <span class="italic font-semibold text-[11px] text-red-800 sticky bottom-[0px] ">{{createOrder?.getCurrentCart?.note}}</span>
+            </div>
+
+
+            <div
+                class="h-[100px] fixed bottom-0 w-full px-3 py-3 pt-1 rounded-tl-lg flex flex-col justify-end rounded-tr-lg bg-[#ebebeb] z-100">
+
+
+                <div class="mb-3 justify-between flex">
+                    <span class="font-bold">Tiền hàng</span>
+                    <span class="text-blue-500 font-bold text-[19px]">{{totalPrice | formatCurrency}}</span>
+                </div>
+                <div class="flex gap-2 items-center">
+
+                    <!-- <app-am-button icon="pi pi-times" (onClick)="deleteOrder(createOrder?.getCurrentCart, $event)" class="my-button h-full hover:text-red-600" type="button"
+                      classNames="w-full py-2 h-full" serverity="info" />
+
+                    <app-am-button icon="pi pi-refresh" (onClick)="handleReloadInvoice(createOrder?.getCurrentCart)" class="my-button h-full  hover:text-red-600" type="button"
+                      classNames="w-full py-2 h-full" serverity="info" /> -->
+                    <button class="bg-red-500 text-md py-2 px-2 rounded-lg text-white"
+                        (click)="deleteOrder(createOrder?.getCurrentCart, $event)">
+                        <i class="pi pi-times"></i>
+                    </button>
+
+                    <button class="bg-[#0ea5e9] text-md py-2 px-2 rounded-lg text-white"
+                        [disabled]="createOrder?.getCurrentCart?.code.includes('DH')?false:true"
+                        (click)="handleReloadInvoice(createOrder?.getCurrentCart)">
+                        <i class="pi pi-refresh"></i>
+                    </button>
+
+                    <button class="bg-[#2c5ee9] text-md py-2 px-2 rounded-lg text-white" (click)="handleSave()">
+                        Lưu tạm
+                    </button>
+
+                    <button (click)="handleCheckout()"
+                        [disabled]="createOrder.getProducts?.length<=0||searchOrder.getCustomer?.ID==''"
+                        [ngClass]="{'opacity-75': createOrder.getProducts?.length<=0||searchOrder.getCustomer?.ID==''}"
+                        class="flex-1 bg-blue-500 text-white py-2 rounded-lg text-md hover:bg-blue-600 transition-colors">
+                        Thanh toán
+                    </button>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- <app-customer-popup-mobile [isVisible]="isVisible" [item]="searchOrder.getCustomer"
+            [extraCustomer]="searchOrder?.getExtraCustomer" uiScreenId="2" (onClose)="onHide($event)"
+            headerTitle="Thông tin">
+        </app-customer-popup-mobile> -->
+
+        <app-confirm-modal #confirmModal headerTitle="Hủy hóa đơn" (onSubmit)="onClose()" [content]="content">
+
+            <div>
+
+                <app-am-input (modelChange)="changeNoteInvoice($event)" [inputValue]="noteOrder" inputType="text"
+                    placeholder="Ghi chú " classNames="w-full"></app-am-input>
+
+                <small *ngIf="errorMesage!=''" class="text-red-400">
+                    <span class="flex mt-1">
+                        <i class="pi pi-info-circle mr-1"></i>
+                        {{errorMesage}}
+                    </span>
+                </small>
+            </div>
+        </app-confirm-modal>
+
+    </ng-container>
+</ng-container>
+
+<app-extrainfo-customer [isVisible]="isVisibleExtra" (onClose)="onHideExtra($event)"
+    [headerTitle]="headerTitleDialogExtra">
+
+</app-extrainfo-customer>

@@ -1,0 +1,89 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+
+    <div class="h-[100dvh]">
+        <div
+            class="h-[64px] sticky top-[env(safe-area-inset-top)] w-full px-4 py-3 flex justify-between items-center bg-white shadow-md gap-2 rounded-bl-lg rounded-br-lg ">
+            <span class="pi pi-angle-left basis-[5%] text-[18px]! mr-1" (click)="handleBack()"></span>
+            <div class="basis-[85%]">
+                <div class="relative h-[40px]">
+                    <app-am-input inputType="text" [isDefaultSize]="true" (modelChange)="onChangeSearch($event)"
+                        [inputValue]="searchOrder.searchParams['customer']"
+                        classNames="w-full h-full focus:outline-none focus:ring-0 focus:border-transparent bg-gray-100 placeholder:text-[14px]"
+                        placeholder="Tìm khách hàng">
+                    </app-am-input>
+                </div>
+            </div>
+            <!-- <ng-container *ngIf="fns['isCreate']"> -->
+
+            <ng-container *ngIf="fns['isCreateOrder']">
+                <div class="basis-[10%] flex justify-center items-center bg-gray-100 rounded-[5px] h-[40px]">
+                    <i class="pi pi-plus-circle text-[18px]" (click)="showModal()"></i>
+
+                </div>
+            </ng-container>
+            <ng-container *ngIf="!fns['isCreateOrder']">
+                <div
+                    class="basis-[10%] flex justify-center items-center bg-gray-100 rounded-[5px] h-[40px] pointer-events-none opacity-70 cursor-not-allowed">
+                    <i class="pi pi-plus-circle text-[18px]"></i>
+
+                </div>
+
+            </ng-container>
+
+            <!-- </ng-container> -->
+        </div>
+
+        <div *ngIf="searchOrder.completing && searchOrder.type=='customer'" #scrollContainer
+            class="h-[calc(100dvh_-_64px)] px-4 py-3 mt-[env(safe-area-inset-top)] bg-white rounded-tl-lg rounded-tr-lg  flex flex-col gap-3 mb-2 overflow-y-auto ">
+
+            <ng-container *ngIf="searchOrder.searchParams && searchOrder.suggestions?.length > 0">
+                <div class="h-[calc(100dvh_-_64px)]">
+                    <cdk-virtual-scroll-viewport itemSize="60" class="viewport h-[calc(100dvh_-_70px)] scroll-are"
+                        appInfinityScroll [isLoading]="searchOrder.isLoading" [scrollThreshold]="200"
+                        (scrolled)="onScrollSearch($event)">
+                        <div *cdkVirtualFor="let item of searchOrder?.suggestions">
+                            <app-customer-card-mobile (onClick)="selectCustomerToTab(item)"
+                                (emitEditModal)="emitEditModal($event)"
+                                [isCheck]="(paramRouter=='1'?(searchOrder.getCustomerMobile?.NHOM+searchOrder.getCustomerMobile?.MA_VT==item?.NHOM+item?.MA_VT?true:false):searchOrder.getCustomer.NHOM+searchOrder.getCustomer.MA_VT==item?.NHOM+item?.MA_VT?true:false)"
+                                [customerCode]="item?.NHOM+item?.MA_VT" [customer]="item" [customerMst]="item?.MST"
+                                [customerAddress]="item?.DIACHI" [customerTel]="item?.TEL" [customerCccd]="item?.SO_CMT"
+                                [customerName]="item?.TEN_VT"></app-customer-card-mobile>
+                        </div>
+                    </cdk-virtual-scroll-viewport>
+
+                </div>
+
+            </ng-container>
+
+            <div class="not-found text-center h-[60px] flex justify-center items-center shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)]"
+                *ngIf="searchOrder.searchParams && searchOrder.suggestions?.length==0">
+                Không tìm thấy kết quả nào hợp lý</div>
+
+        </div>
+        <div *ngIf="searchOrder.type=='customer-all'"
+            class="h-[calc(100dvh_-_64px)]  px-4 py-3 mt-[env(safe-area-inset-top)] pr-3 bg-white rounded-tl-lg rounded-tr-lg  flex flex-col gap-3 mb-2 overflow-y-auto">
+            <div class="h-[calc(100dvh_-_64px)]  scroll-are">
+                <cdk-virtual-scroll-viewport [itemSize]="itemSize" class="viewport h-[calc(100dvh_-_70px)]"
+                    appInfinityScroll [isLoading]="searchOrder.isLoading" [scrollThreshold]="200"
+                    (scrolled)="onSrcolldFn()">
+                    <div *cdkVirtualFor="let item of searchOrder?.suggestionsReady;let i = index"
+                        [attr.data-id]="item.ID" class="item">
+                        <app-customer-card-mobile (onClick)="selectCustomerToTab(item)"
+                            (emitEditModal)="emitEditModal($event)"
+                            [isCheck]="(paramRouter=='1'?(searchOrder.getCustomerMobile?.NHOM+searchOrder.getCustomerMobile?.MA_VT==item?.NHOM+item?.MA_VT?true:false):searchOrder.getCustomer.NHOM+searchOrder.getCustomer.MA_VT==item?.NHOM+item?.MA_VT?true:false)"
+                            [customerCode]="item?.NHOM+item?.MA_VT" [customer]="item" [customerTel]="item?.TEL"
+                            [customerMst]="item?.MST" [customerAddress]="item?.DIACHI" [customerCccd]="item?.SO_CMT"
+                            [customerName]="item?.TEN_VT"></app-customer-card-mobile>
+                    </div>
+                </cdk-virtual-scroll-viewport>
+
+            </div>
+
+        </div>
+    </div>
+
+</ng-container>
+
+<app-modal-customer [isVisible]="isVisible" (onClose)="onHide($event)" (onSearchData)="getAllCustomerAfterCreate()" (onSearchDataUpdate)="getAllCustomerAfterCreate()"
+    [headerTitle]="headerTitleDialog" />
+<p-toast></p-toast>

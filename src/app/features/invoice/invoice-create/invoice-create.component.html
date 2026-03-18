@@ -1,0 +1,93 @@
+<ng-container *ngIf="dataDefaultInvoiceVm$ | async as dataDefaultInvoice">
+
+    <div class="container w-full max-w-[3000px] max-h-[2000px] m-auto mb-3 h-screen overflow-auto" id="acman_container">
+        <app-header-section title="Tạo mới mẫu hóa đơn" routerLink="/invoice"
+            content="Hãy chọn một mẫu hóa đơn để tạo hóa đơn"></app-header-section>
+
+
+        <div class="content-section p-4 pl-7 pr-7">
+            <div class="flex justify-between">
+                <div class="content">
+                    <form [formGroup]="createForm">
+                        <div class="flex flex-row gap-2 items-center">
+                            <label for="username" class="w-[140px]">Tên mẫu hóa đơn</label>
+                            <div>
+                                <input pInputText formControlName="templateName" id="templateName"
+                                    aria-describedby="username-help" pSize="small" />
+                                <!-- <app-am-input inputType="text" formControlName="templateName"></app-am-input> -->
+                            </div>
+                            <small *ngIf="hasErrorInput('templateName', 'required')" class="text-red-400">
+                                <span class="flex mt-1"> <i class="pi pi-info-circle mr-1 text-red-400"></i>
+                                    Vui lòng nhập tên hóa đơn.</span>
+                            </small>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <app-am-button icon="pi pi-plus" label="Thêm mới" (onClick)="handleSubmit()" serverity="info" />
+            </div>
+            <!-- filter section -->
+            <div class="mt-3">
+                <div class="flex justify-start  mr-3">
+                    <div class="flex gap-2">
+                        <div class="w-[140px] inline-block">Loại hóa đơn </div>
+                        <app-am-select [options]="typeInvoices" optionLabel="name" size="small"
+                            (onChange)="handleSelectType($event)" [modelValue]="filterValue" />
+                    </div>
+                </div>
+
+                <div class="content-template w-full overflow-hidden mt-5">
+                    <div *ngIf="dataDefaultInvoice.defaultInvoiceList.length<=0">
+                        <span class="text-red-500"> Không có dữ liệu</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex-1 col-12 content_block bg-white rounded-[10px] shadow-[0_8px_24px_rgba(149,157,165,0.2)] pb-[6px] px-[6px] cursor-pointer border-[2px] border-transparent hover:border-[#a4a4ff] transition-all duration-300 ease-in-out"
+                            *ngFor="let item of dataDefaultInvoice.defaultInvoiceList" [id]="item.ID"
+                            (click)="handleClickInvoice(item.ID)"
+                            [ngStyle]="selectedId === item.ID ? { 'border': '2px solid blue' } : {}">
+                            <h4 class="title pt-2 pb-2">Hóa đơn bán hàng - {{item.TemplateName}}</h4>
+                            <div class="acman_invoice">
+                                <img class="invoice_image w-full h-full object-contain" width="100%"
+                                    src="../../../../assets/template-invoice/mau1.png" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div style="height: 150px;"></div> -->
+            <!-- content filter -->
+            <div class="h-[92px]"></div>
+            <div
+                class="container-footer w-full px-5 mx-auto max-w-[1440px] fixed bottom-0 left-0 right-0 bg-white shadow-[0_2px_1px_-1px_#0003,0_1px_1px_#00000024,0_1px_3px_#0000001f]">
+                <div class="footer mt-3 p-3">
+                    <div class="footer-container flex items-center justify-between">
+                        <div class="lg:col-3">
+
+                        </div>
+                        <div class="lg:col-7">
+                            <div class="flex justify-center">
+                                <div class="lg:col-12 sm:col-12">
+
+                                    <app-am-pagination *ngIf="dataDefaultInvoice.defaultInvoiceList.length>0"
+                                        (pageChange)="onPageChange($event)" [first]="first" [pageSize]="pageSize"
+                                        [totalRecords]="dataDefaultInvoice.totalDefaultInvoice" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-2 text-right">
+                            <small style="font-style: italic;">
+                                Tổng số bản ghi <b id="sumData">{{dataDefaultInvoice.totalDefaultInvoice}}</b>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<p-toast></p-toast>

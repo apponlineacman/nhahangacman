@@ -1,0 +1,53 @@
+.label-input {
+    flex: 0 0 9rem;
+    max-width: 10rem;
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+
+.label-input-right {
+    flex: 0 0 9rem;
+    max-width: 10rem;
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.label-input-daidien {
+    flex: 0 0 9rem;
+    max-width: 7rem;
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 768px) {
+    .label-input, .label-input-daidien {
+        flex: 0 0 0;
+    }
+
+    .label-input-right {
+        flex: 0 0 0;
+    }
+
+    ::ng-deep .tabs .p-tablist-tab-list {
+        flex-direction: row;
+    }
+}
+
+::ng-deep .p-dialog-content {
+    overflow-y: auto;
+}
+
+::ng-deep .my-button .p-button {
+    width: 100%;
+}
+
+::ng-deep .p-select-option {
+    font-size: 14px;
+}
+
+::ng-deep .birthDate .p-inputwrapper {
+    width: 100%;
+}

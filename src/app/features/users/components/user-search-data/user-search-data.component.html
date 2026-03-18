@@ -1,0 +1,27 @@
+<div
+    class="wrap-form flex items-center justify-start max-[1211px]:flex-col max-[1211px]:items-start max-[1211px]:gap-[3px]">
+    <div class="flex gap-1 items-center">
+        <div class="mr-1 flex items-end gap-1">
+            <div class="flex flex-col">
+                <span class="ml-1 text-[14px] font-normal!">Tìm theo</span>
+
+                <span class="text-sm text-blue-500  font-normal!">
+                    <app-am-select [options]="filterBy" [modelValue]="defaultFilterBy"
+                        (onChange)="onChange($event, 'filterBy')" optionLabel="name" size="small" />
+                </span>
+
+            </div>
+            <app-am-input classNames="font-normal!" inputType="text" placeholder="Tìm kiếm ..."
+                [inputValue]="searchText" (modelChange)="changeTextSearch($event)">
+                <ng-template #icon>
+                    <p-inputIcon styleClass="pi pi-search" />
+                </ng-template>
+            </app-am-input>
+
+            <app-am-button label="Lọc" [outline]="true" (onClick)="doFilter()" size="small" />
+            <app-am-button label="Bỏ lọc" [outline]="true"
+                serverity="secondary" (onClick)="removeFilter()" size="small" />
+
+        </div>
+    </div>
+</div>

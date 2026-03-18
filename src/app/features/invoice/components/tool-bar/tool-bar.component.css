@@ -1,0 +1,6 @@
+::ng-deep .p-select-label {
+    padding: 5px;
+}
+::ng-deep .p-select-option {
+    padding: 8px;
+}

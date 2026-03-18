@@ -1,0 +1,16 @@
+{
+ "login": {
+    "mst": "Mã số thuế",
+    "password": "Mật khẩu",
+    "username":"Tên đăng nhập",
+    "button": "Đăng nhập",
+    "language": "Ngôn ngữ",
+    "error": {
+      "required": "Vui lòng nhập {{value}}",
+      "invalid": "Thông tin đăng nhập không đúng"
+    },
+    "description": "tin cậy, chuyên nghiệp, chất lượng.",
+    "solution": "giải pháp"
+  }
+}
+

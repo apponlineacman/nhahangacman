@@ -1,0 +1,78 @@
+<ng-container *ngIf="dataVm$| async as createOrder">
+    <ng-container *ngIf="dataVmSearchOrder$| async as searchOrder">
+    <div class="header-tab-wrap relative px-[30px]" [ngStyle]="dynamicStyles">
+        <ul class="move-tab-wrap-left flex absolute top-0 left-0 bottom-0 z-[1] items-center">
+            <li class="icon-item move-tab" *ngIf="isOverflowTabs">
+                <a class="nav-link move-tab-link flex items-center" (click)="moveLeft()">
+                    <i class="pi pi-angle-left angle-icon text-[25px] cursor-pointer"></i>
+                </a>
+            </li>
+        </ul>
+        <ul class="move-tab-wrap-right flex absolute top-0 right-0 bottom-0 z-[1] items-center">
+            <li class="icon-item move-tab" *ngIf="isOverflowTabs">
+                <a class="nav-link move-tab-link flex items-center" (click)="moveRight()">
+                    <i class="pi pi-angle-right angle-icon text-[25px] cursor-pointer"></i>
+                </a>
+            </li>
+        </ul>
+        <div class="content-tab">
+            <div class="scroll-lane list-tabs">
+                <ul class="nav nav-tabs icon-list">
+                    <div class="flex nav-inner px-[9px] overflow-hidden transition-transform duration-300 ease-in-out">
+                        <!-- ng-repeat="cart in vm.carts track by cart.Uuid"
+                    kv-tab-id="cart.Uuid"
+                   kv-cart="cart"
+                    on-select="vm.selectTab(cart)"
+                     on-close="vm.closeTabByConfirm(cart)" -->
+                        <app-card-tab-pane [cartId]="cart.uuId"
+                            *ngFor="let cart of createOrder.cartList;trackBy: trackById" (onSelect)="searchOrder?.getIsErrorIntrust&&selectedTab!=cart.uuId?showPopup(cart):selectTab(cart)">
+
+                            <li class="nav-item p-[10px] rounded-tl-[0.4rem] rounded-tr-[0.4rem] relative bg-transparent hover:bg-[#0057D9]"
+                                [ngClass]="{'active': selectedTab==cart.uuId}">
+                                <!-- <button type="button" tabindex="-1" uib-tooltip="Chuyển sang đặt hàng"
+                                tooltip-placement="bottom" tooltip-append-to-body="true" ng-if="tabType === 1"
+                                class="btn-icon btn-icon-primary btn-change-type" ng-show="showChangeType()"
+                                ng-click="changeType()"><i class="far fa-exchange"></i></button> -->
+                                <a href="javascript:void(0);" tabindex="-1" class="nav-link text-white font-normal">
+                                    <span  ><i title="Làm mới" class="pi pi-refresh hover:text-red-600"
+                                            *ngIf="!cart?.code.includes('Hóa đơn')"
+                                            (click)="selectedTab === cart.uuId ? handleReloadInvoice(cart) : null" [ngClass]="{'pointer-events-none': searchOrder?.getIsErrorIntrust}"></i>
+                                        {{cart.code}}</span>
+                                </a>
+                                <button type="button" tabindex="-1" class="border-none icon-remove ml-3"
+                                    style="background: none;" title="Đóng" (click)="close(cart, $event)" [ngClass]="{'pointer-events-none': searchOrder?.getIsErrorIntrust}">
+                                    <i
+                                        class="pi pi-times text-[13px] cursor-pointer text-white transition-colors duration-400 ease-in-out"></i>
+                                </button>
+                            </li>
+                        </app-card-tab-pane>
+
+                    </div>
+
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</ng-container>
+</ng-container>
+
+<app-confirm-modal #confirmModal headerTitle="Tạo hóa đơn" (onSubmit)="onClose()" [content]="content">
+
+    <div>
+
+        <app-am-input (modelChange)="changeNoteInvoice($event)"  [inputValue]="noteOrder" inputType="text"
+            placeholder="Ghi chú tại sao lại hủy" classNames="w-full"></app-am-input>
+
+        <small *ngIf="errorMesage!=''" class="text-red-400">
+            <span class="flex mt-1">
+                <i class="pi pi-info-circle mr-1"></i>
+                {{errorMesage}}
+            </span>
+        </small>
+    </div>
+</app-confirm-modal>
+
+
+        <app-confirm-modal #confirmMd headerTitle="Xác nhận" (onSubmit)="onSubmit()"
+            [content]="'Hóa đơn chưa được phát hành thành công bạn có chắc muốn thực hiện?'" />

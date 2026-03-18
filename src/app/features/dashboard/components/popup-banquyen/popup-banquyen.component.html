@@ -1,0 +1,41 @@
+<ng-container *ngIf="dataVm$| async as unitVm">
+    <app-am-dialog headerTitle="Thông báo bản quyền" [dialogStyle]="dialogStyle" [visible]="isVisible"
+        [isDraggble]="false" (visibleChange)="onHide($event)">
+
+        <div class="wrap">
+            <div class="flex-col md:flex-row flex gap-2 items-center border-b-[1px] pb-[10px]">
+                <div class="w-[197px]">
+                    <img src="/assets/images/logo-fullbggray.jpg" class="w-full h-[74px]" alt="">
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-blue-500">CÔNG TY CỔ PHẦN ACMAN</h3>
+                    <div class="text-[13px]">Đ/C: Phòng 1503, Tầng 15, Tòa nhà Vinaconex Diamond, Số 459C Bạch Mai, P.
+                        Bạch
+                        Mai, HN</div>
+                    <div class="text-[13px]">Kỹ thuật 1: 0964.78.05.05 - Kỹ thuật 2: 0971.39.01.66 - Hotline:
+                        0966.01.34.34
+                    </div>
+                    <div class="text-[13px]">Email: info&#64;acman.vn Website: https://acman.vn</div>
+                </div>
+            </div>
+            <div class="pt-[20px]">
+
+                <div class="font-bold text-md text-blue-500">CÔNG TY CỔ PHẦN ACMAN XIN TRÂN TRỌNG THÔNG BÁO</div>
+
+                <div class="font-bold text-md text-red-500 mt-[10px]">{{unitVm.info?.Ten_dv}}</div>
+
+                <div class="flex-col md:flex-row mt-[10px] flex text-[15px]">
+                    <span class="mr-[5px]"><span class="md:hidden"> - </span>Số HĐ: {{banquyenData?.sohd}} </span>
+                    <span class="mr-[5px]"> - Ngày ký HĐ: {{ banquyenData?.ngayky }} </span>
+                    <span class="mr-[5px]"> - Ngày hết hạn bảo hành: {{ banquyenData?.ngayHH }}</span>
+                </div>
+
+                <div class="mt-[10px] text-[15px]">
+                    Đề nghị quý Công ty liên hệ với Công ty Cổ phần ACMAN hoặc đại lý làm thủ tục đăng ký sử dụng dịch
+                    vụ bảo hành, bảo trì để được hỗ trợ
+                    và nâng cấp chương trình cập nhật tự động theo quy định ACMAN.
+                </div>
+            </div>
+        </div>
+    </app-am-dialog>
+</ng-container>

@@ -1,0 +1,352 @@
+:host ::ng-deep .no-data-table .p-datatable-table-container {
+  overflow: hidden !important;
+}
+
+::ng-deep .p-datatable thead {
+    position: static !important;
+}
+
+::ng-deep .row-active {
+    background-color: rgb(239 239 255);
+}
+
+::ng-deep .td_content {
+    font-size: 14px;
+}
+
+/* qui định các mã css để áp dụng cho độ rộng width của column */
+
+::ng-deep .cell-auto {
+    min-width: 200px;
+    /* max-width: 300px;*/
+    width: 500px;
+}
+
+::ng-deep .cell-autohd {
+    min-width: 200px;
+
+}
+
+::ng-deep .cell-kh {
+    width: 300px;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+::ng-deep .cell-autoproduct {
+    min-width: 300px;
+    max-width: 500px;
+}
+
+::ng-deep .cell-code {
+    width: 130px;
+    min-width: 130px;
+    max-width: 130px;
+    word-break: break-word;
+}
+
+::ng-deep .cell-date-time {
+    width: 105px;
+    min-width: 105px;
+    max-width: 105px;
+    word-break: break-word;
+}
+
+::ng-deep .cell-total {
+    width: 125px;
+    min-width: 100px;
+    max-width: 125px;
+}
+
+::ng-deep .cell-totalamount {
+    width: 118px;
+    min-width: 100px;
+    max-width: 125px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+::ng-deep .cell-phone {
+    width: 110px;
+    min-width: 110px;
+    max-width: 110px;
+}
+
+::ng-deep .cell-email {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+}
+
+::ng-deep .cell-mau {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+}
+
+
+::ng-deep .cell-mau-kyhieu {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+}
+
+::ng-deep .cell-kyhieu {
+    width: 108px;
+    min-width: 108px;
+    max-width: 108px;
+    text-align: right;
+}
+
+::ng-deep .cell-so {
+    width: 94px;
+    min-width: 94px;
+    max-width: 94px;
+}
+
+::ng-deep .cell-mst {
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+}
+
+::ng-deep .cell-socccd {
+    width: 127px;
+    min-width: 127px;
+    max-width: 127px;
+}
+
+::ng-deep .cell-mcct {
+    width: 225px;
+    min-width: 225px;
+    max-width: 225px;
+}
+
+::ng-deep .cell-diachi {
+    width: 350px;
+    min-width: 350px;
+    max-width: 350px;
+}
+
+
+
+/* css detail table order */
+::ng-deep .cell-mahang {
+    width: 90px;
+    min-width: 90px;
+    max-width: 90px;
+}
+
+::ng-deep .cell-dvt {
+    width: 73px;
+    min-width: 73px;
+    max-width: 73px;
+}
+
+::ng-deep .cell-soluong {
+    width: 73px;
+    min-width: 73px;
+    max-width: 73px;
+}
+
+::ng-deep .cell-tien {
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+::ng-deep .cell-tinhchat {
+    width: 72px;
+    min-width: 72px;
+    max-width: 72px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+::ng-deep .cell-dienthoai {
+    width: 78px;
+    min-width: 78px;
+    max-width: 78px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+::ng-deep .cell-tthai {
+    width: 96px;
+    max-width: 96px;
+    min-width: 96px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+::ng-deep .cell-vat {
+    width: 95px;
+    min-width: 95px;
+    max-width: 95px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+::ng-deep .cell-vatdetail {
+    width: 65px;
+    min-width: 65px;
+    max-width: 65px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+::ng-deep .cell-khonggiam20 {
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+}
+
+
+::ng-deep .cell-tiengg {
+    padding-right: 0px;
+    padding-left: 0px;
+    width: 90px;
+    max-width: 90px;
+    min-width: 90px;
+}
+
+::ng-deep .cell-tensp {
+    min-width: 300px;
+    max-width: 700px;
+    width: 400px;
+}
+
+::ng-deep .cell-dv {
+    min-width: 60px;
+    max-width: 60px;
+    width: 60px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+
+
+
+/* table cho customer */
+::ng-deep .cell-nhom-customer {
+    width: 75px;
+    min-width: 75px;
+    max-width: 75px;
+    word-break: break-word;
+}
+
+::ng-deep .cell-ma-customer {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+    word-break: break-word;
+}
+
+::ng-deep .cell-mdvqhns {
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+}
+
+
+/* table for products */
+::ng-deep .cell-nhom-product {
+    width: 75px;
+    min-width: 75px;
+    max-width: 75px;
+    word-break: break-word;
+}
+
+::ng-deep .cell-ma-product {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+    word-break: break-word;
+}
+
+::ng-deep .cell-80 {
+    width: 59px;
+    min-width: 50px;
+    max-width: 103px;
+    white-space: nowrap;
+}
+
+::ng-deep .cell-anh-product {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+}
+
+/* danh sách hóa đơn */
+::ng-deep .cell-tthd {
+    width: 100px;
+    min-width: 50px;
+    max-width: 100px;
+}
+
+::ng-deep .cell-created-date {
+    width: 120px;
+    max-width: 120px;
+    min-width: 120px;
+}
+
+::ng-deep .cell-ghichu {
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+}
+
+::ng-deep .cell-autohd {
+    min-width: 200px;
+}
+
+::ng-deep .cell-tenkh {
+    min-width: 200px;
+}
+
+::ng-deep .cell-diachi {
+    min-width: 200px;
+    max-width: 300px;
+    width: 240px;
+}
+
+::ng-deep .cell-gg {
+    width: 90px;
+    min-width: 90px;
+    max-width: 90px;
+}
+
+::ng-deep .cell-ck {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+}
+
+/* role table */
+::ng-deep .cell-role-name {
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+}
+
+
+::ng-deep .p-checkbox-box {
+    width: 18px;
+    height: 18px;
+}
+
+@media screen and (min-width: 1910px) {
+    .cell-auto {
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+    .cell-autoproduct {
+        min-width: 600px;
+        width: 600px;
+    }
+
+}

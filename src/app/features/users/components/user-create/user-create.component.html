@@ -1,0 +1,319 @@
+<ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+    <ng-container *ngIf="dataCategoryVm$ | async as categoryVm">
+        <ng-container *ngIf="dataUserVm$ | async as userVm">
+            <ng-container *ngIf="dataRoleVm$ | async as roleVm">
+                <ng-container *ngIf="dataTkVm$ | async as tkVm">
+                    <app-am-dialog [headerTitle]="headerTitle" [dialogStyle]="dialogStyle" [visible]="isVisible"
+                        [isDraggble]="false" (visibleChange)="onHide($event)">
+
+                        <div class="wrap">
+                            <form [formGroup]="userForm" id="form_add_customer" (ngSubmit)="onSubmit()">
+                                <div class="wrap-inner">
+                                    <div class="">
+
+                                        <div class="content-form">
+                                            <div class="">
+                                                <div class="flex gap-2 flex-col md:flex-row">
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="tenKh" class="label-input">Họ và tên</label>
+                                                        <div class="flex-1">
+                                                            <app-am-textarea-control classNames="w-full"
+                                                                formControlName="fullName" [autoResize]="true"></app-am-textarea-control>
+
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="tenKh" class="label-input">Tên đăng nhập</label>
+                                                        <div class="flex-1">
+                                                            <app-am-textarea-control classNames="w-full"
+                                                                formControlName="username" [autoResize]="true"></app-am-textarea-control>
+                                                            <small *ngIf="hasErrorInput('username', 'required')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Bạn chưa nhập tên đăng nhập
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                    <app-am-input-control label="roleName" formControlName="id" class="hidden!" [classNames]="'hidden!'"
+                                                        [style]="{display: 'none'}"></app-am-input-control>
+                                                </div>
+
+                                                <div class="flex gap-2 flex-col md:flex-row">
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="phoneKh" class="label-input">Mật khẩu</label>
+                                                        <div class="flex-1">
+                                                            <app-am-input-control label="phoneKh" type="text"
+                                                                formControlName="password"></app-am-input-control>
+                                                            <small *ngIf="hasErrorInput('password', 'required')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Bạn chưa nhập mật khẩu
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="representative" class="label-input">Gõ lại mật
+                                                            khẩu</label>
+                                                        <div class="flex-1">
+                                                            <app-am-input-control label="representative"
+                                                                formControlName="confirmPassword"></app-am-input-control>
+                                                            <small *ngIf="hasErrorInput('confirmPassword', 'required')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Bạn chưa gõ lại mật khẩu
+                                                                </span>
+                                                            </small>
+                                                            <small
+                                                                *ngIf="hasErrorInput('confirmPassword', 'passwordMismatch')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Mật khẩu không khớp
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="flex gap-2 flex-col md:flex-row">
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="emailKh" class="label-input">Email</label>
+                                                        <div class="flex-1">
+                                                            <app-am-input-control label="emailKh" formControlName="email"
+                                                                isAutoComplete="on"></app-am-input-control>
+
+                                                            <small *ngIf="hasErrorInput('email', 'pattern')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Email không hợp lệ
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="dienthoai" class="label-input">Điện thoại</label>
+                                                        <div class="flex-1">
+                                                            <app-am-input-control label="dienthoai"
+                                                                formControlName="dienthoai"></app-am-input-control>
+                                                                 <small *ngIf="hasErrorInput('dienthoai', 'pattern')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Số điện thoại không hợp lệ
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+
+                                                <div class="flex gap-2 flex-col md:flex-row">
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="madvqhns" class="label-input">Người quản lý</label>
+                                                        <div class="flex-1">
+                                                            <span class="text-sm text-blue-500">
+                                                                <!-- userVm?.userListSelect -->
+                                                                <app-am-select-level [options]="userSelectList"
+                                                                    [modelValue]="parentItem"
+                                                                    [isFilter]="true"
+                                                                    filterBy="USERNAME"
+                                                                    (onChange)="onChange($event, 'userId')"
+                                                                    optionLabel="FULLNAME" size="small"
+                                                                    
+                                                                    classNames="w-full">
+
+                                                                </app-am-select-level>
+
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="madvqhns" class="label-input">Quyền</label>
+                                                        <div class="flex-1">
+                                                            <span class="text-sm text-blue-500">
+                                                                <!-- 
+                                                                <p-multiselect [options]="roleVm.roleList"
+                                                                    formControlName="roles" optionLabel="ROLE_NAME"
+                                                                    optionValue="ID" size="small" appendTo="body"
+                                                                    placeholder="Chọn vai trò" [maxSelectedLabels]="1"
+                                                                    styleClass="w-full"
+                                                                    [selectedItemsLabel]="'Đã chọn {0} vai trò'">
+                                                                      <ng-template pTemplate="selectedItems">
+                                                                            <ng-container *ngIf="selectedRoles?.length; else noSelection">
+                                                                            Đã chọn:
+                                                                            {{ selectedRoles.map(r => r.name).slice(0, 2).join(', ') }}
+                                                                            <ng-container *ngIf="selectedRoles.length > 2">, ...</ng-container>
+                                                                            </ng-container>
+                                                                            <ng-template #noSelection>
+                                                                            Chọn vai trò
+                                                                            </ng-template>
+                                                                        </ng-template>
+                                                                    <ng-template let-role pTemplate="item">
+                                                                        <div
+                                                                            class="flex items-center justify-between w-full">
+                                                                            <span>{{ role.ROLE_NAME }}</span>
+
+                                                                         
+                                                                            <button type="button" pButton
+                                                                                icon="pi pi-eye"
+                                                                                class="p-button-text p-button-sm"
+                                                                                (click)="viewRole(role)"></button>
+                                                                        </div>
+                                                                    </ng-template>
+                                                                </p-multiselect>
+                                                               -->
+
+                                                                <p-multiSelect [options]="roleVm.roleList" #roleSelect
+                                                                    formControlName="roles" optionLabel="ROLE_NAME"
+                                                                    optionValue="ID" size="small" appendTo="body"
+                                                                    placeholder="Chọn vai trò" styleClass="w-[247px]"
+                                                                    [ngClass]="{'w-full': isMobile}"
+                                                                    [maxSelectedLabels]="1">
+                                                                    <!-- Template hiển thị danh sách đã chọn -->
+                                                                    <ng-template pTemplate="selectedItems">
+                                                                        <ng-container
+                                                                            *ngIf="userForm.get('roles')?.value?.length;">
+                                                                            <div
+                                                                                class="truncate w-[200px] max-w-[200px]">
+                                                                                {{ getSelectedRoleNames().join(', ') }}
+                                                                            </div>
+
+                                                                            <!-- <ng-container
+                                                                                *ngIf="getSelectedRoleNames().length > 2">,
+                                                                                ...</ng-container> -->
+                                                                        </ng-container>
+
+                                                                    </ng-template>
+
+                                                                    <!-- Template hiển thị từng item trong dropdown -->
+                                                                    <ng-template let-role pTemplate="item">
+                                                                        <div
+                                                                            class="flex items-center justify-between w-full">
+                                                                            <span>{{ role.ROLE_NAME }}</span>
+                                                                            <span *ngIf="role.ID!=0"> <i
+                                                                                    class="pi pi-eye"
+                                                                                    (click)="viewRole(role)"></i></span>
+                                                                        </div>
+                                                                    </ng-template>
+                                                                </p-multiSelect>
+                                                            </span>
+
+                                                            <small *ngIf="hasErrorInput('roles', 'required')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Bạn chưa chọn quyền
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex gap-2 flex-col md:flex-row">
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <label for="madvqhns" class="label-input">TK doanh thu</label>
+                                                        <div class="flex-1">
+                                                            <span class="text-sm text-blue-500">
+
+                                                                <p-select [options]="tkVm.tks" formControlName="tkDt"
+                                                                    appendTo="body" optionLabel="SO_TK" size="small"
+                                                                    styleClass="w-full"
+                                                                    placeholder="Tài khoản doanh thu"
+                                                                    optionValue="SO_TK">
+
+                                                                </p-select>
+                                                            </span>
+
+                                                            <small *ngIf="hasErrorInput('tkDt', 'required')"
+                                                                class="text-red-400">
+                                                                <span class="flex mt-1"> <i
+                                                                        class="pi pi-info-circle mr-1"></i>
+                                                                    Bạn chưa chọn tài khoản doanh thu
+                                                                </span>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                    <div
+                                                        class="form-group-row flex flex-col md:flex-row flex-1 align-items-center mb-2">
+                                                        <div class="flex-1">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-3 flex justify-end">
+                                        <div class="flex gap-2">
+
+                                          <ng-container *ngIf="fns['isDelete']">
+                                              <div style="width: 5rem;" *ngIf="isDelete">
+                                                <app-am-button label="Xóa" icon="pi pi-trash" class="my-button"
+                                                    type="button" (onClick)="onShowModal()" classNames="w-full"
+                                                    serverity="danger" />
+                                            </div>
+                                          </ng-container>
+                                            <ng-container *ngIf="!userForm.value.id&&fns['isCreate']">
+                                                <div style="width: 5rem;">
+                                                <app-am-button label="Lưu" icon="pi pi-check" class="my-button"
+                                                    type="button" (onClick)="openModal()" classNames="w-full"
+                                                    serverity="primary" />
+                                            </div>
+                                            </ng-container>
+                                                <ng-container *ngIf="userForm.value.id&&fns['isUpdate']">
+                                                <div style="width: 5rem;">
+                                                <app-am-button label="Lưu" icon="pi pi-check" class="my-button"
+                                                    type="button" (onClick)="openModal()" classNames="w-full"
+                                                    serverity="primary" />
+                                            </div>
+                                            </ng-container>
+                                            <div style="width: 5rem;">
+                                                <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                                    (onClick)="closeModal(false)" type="button" classNames="w-full"
+                                                    [outline]="true" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </app-am-dialog>
+                </ng-container>
+            </ng-container>
+        </ng-container>
+    </ng-container>
+</ng-container>
+
+
+<app-confirm-modal #confirmModal [headerTitle]="titlePopup" (onSubmit)="onSubmit()" [content]="content" />
+<app-confirm-modal #confirmModalDelete headerTitle="Xóa dữ liệu" (onSubmit)="handleDelete()"
+    content="<span class=''>Bạn có chắc chắn muốn xóa người dùng có tên: <span class='text-red-500'>{{currentUser?.USERNAME}}</span></span>" />
+
+<app-role-create-modal [isVisible]="isVisibleCreateRole" (onClose)="onCloseCreateRoleModal($event)" [isDetail]="true"
+    headerTitle="Chi tiết vai trò" [fns]="fnsRole">
+
+</app-role-create-modal>
+<!-- <app-modal-search-mst [isVisibleV1]="isVisibleV1" (onClose)="close($event)"></app-modal-search-mst> -->
+
+<p-toast></p-toast>

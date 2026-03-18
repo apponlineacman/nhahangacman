@@ -1,0 +1,170 @@
+<div id="am-cke-temp">
+    <style>
+        .printBox {
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            page-break-inside: auto
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto
+        }
+    </style>
+
+    <div class="printBox">
+        <div style="text-align:center">
+            <table border="0" cellpadding="1" cellspacing="1" style="width:100%">
+                <tbody>
+                    <tr>
+                        <td width="120" style="text-align:center">{Logo_DonVi}</td>
+                        <td style="text-align:left">
+                            <span style="font-family:Times New Roman,Times,serif">
+                                <span style="font-size:14px">
+                                    <strong>{Ten_DonVi}</strong>
+                                </span>
+                            </span><br>
+                            <span style="font-size:13px">
+                                <span style="font-family:Times New Roman,Times,serif">
+                                    Địa chỉ: {DiaChi} - {PhuongXa} - {TinhTP}<br>
+                                    <div>Mã số thuế: {MST_DonVi} - Điện thoại: {DienThoai}</div>
+                                </span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td width="25%"></td>
+                        <td style="text-align:right">
+                            <span style="font-size:13px">
+                                <span style="font-family:Times New Roman,Times,serif">Mẫu, ký hiệu :</span>
+                                <strong>{KyHieu}</strong>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td width="15%"></td>
+                        <td style="text-align:right">
+                            <span style="font-size:13px">
+                                <span style="font-family:Times New Roman,Times,serif">Số HĐ:</span>
+                                <strong>{So_HĐ}</strong>
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <table style="width:100%">
+            <tbody>
+                <tr>
+                    <td colspan="3" style="text-align:center;">
+                        <strong style="font-size:20px">{Tieu_De_In}</strong>
+                        <em>
+                            <div style="margin-top:5px;font-size:11px">
+                                Ngày {Ngay} tháng {Thang} năm {Nam}
+                            </div>
+                        </em>
+                        <div style="margin:5px 0">
+                            <strong style="font-size:15px;color:red">{Thaythe_Dieuchinh_HD}</strong>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr style="margin-top: 15px;">
+                    <td style="font-size:13px">Khách hàng: <strong>{Ten_KH}</strong></td>
+                </tr>
+
+                <tr>
+                    <td style="font-size: 13px;">Mã số thuế: {MST_KH}</td>
+                    <td width="7"></td>
+                    <td width="155" style="vertical-align: top;font-size: 13px;">SĐT: {DienThoai_KH}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="font-size:13px">Địa chỉ: {DiaChi_KH} </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="font-size:13px">Địa chỉ giao hàng: {Diachi_Giaohang} </td>
+                </tr>
+                <tr>
+                    <td style="font-size: 13px;">Nhân viên bán hàng: {NhanVien_BH}</td>
+                    <td width="7"></td>
+                    <td width="155" style="vertical-align: text-bottom;font-size: 13px;">Thanh toán: {HTTT}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table border="1" cellpadding="2" cellspacing="0" style="border-collapse:collapse;width:100%;margin-top: 5px;">
+            <tbody>
+                <tr>
+                    <td style="font-size: 14px;text-align:center;width:6%"><strong>STT</strong></td>
+                    <td style="font-size: 14px;text-align:center"><strong>Tên Hàng</strong></td>
+                    <td style="font-size: 14px;text-align:center;width:8%"><strong>ĐVT</strong></td>
+                    <td style="font-size: 14px;text-align:center;width:10%"><strong>SL</strong></td>
+                    <td style="font-size: 14px;text-align:center;width:12%"><strong>Đơn giá</strong></td>
+                    <td style="font-size: 14px;text-align:center;width:14%"><strong>Thành tiền</strong></td>
+                </tr>
+
+                <tr style="border-bottom:0.5px dotted gray">
+                    <td style="text-align:center;font-size: 13px;">{STT}</td>
+                    <td style="font-size: 13px;">{Ten_HangHoa}</td>
+                    <td style="text-align:center;font-size: 13px;">{DVT}</td>
+                    <td style="text-align:center;font-size: 13px;">{SL}</td>
+                    <td style="text-align:right;font-size: 13px;">{DonGia}</td>
+                    <td style="text-align:right;font-size: 13px;">{ThanhTien}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table style="width:98%;margin-top:20px">
+            <tfoot>
+                <tr>
+                    <td style="text-align:right;">Tiền hàng:</td>
+                    <td style="text-align:right;">{Tong_TienHang}</td>
+                </tr>
+                <tr>
+                    <td style="text-align:right;">Giảm giá, chiết khấu:</td>
+                    <td style="text-align:right;">{GiamGia_ChietKhau}</td>
+                </tr>
+                <tr>
+                    <td style="text-align:right;">Tiền thuế: {Tile_Vat}</td>
+                    <td style="text-align:right;">{TienThue}</td>
+                </tr>
+                <tr>
+                    <td style="text-align:right;font-weight:bold">Tổng thanh toán:</td>
+                    <td style="text-align:right;font-weight:bold">{TongCong}</td>
+                </tr>
+                <tr>
+                    <td style="text-align:right;">Khách trả:</td>
+                    <td style="text-align:right;">{Tien_KhachTra}</td>
+                </tr>
+                <tr>
+                    <td style="text-align:right;">Trả lại khách:</td>
+                    <td style="text-align:right;">{Tien_TraLai}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"><strong>Tổng tiền bằng chữ:</strong><span style="font-style:italic">
+                            {TongTien_BangChu}</span></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align:center;">{Ma_QR}</td>
+                </tr>
+            </tfoot>
+        </table>
+        <table style="margin-top:20px; width:100%">
+            <tbody>
+                <tr>
+                    <td><br></td>
+                    <td style="font-style:italic; text-align:center">{Gio} : Ngày {Ngay} tháng {Thang} năm {Nam}</td>
+                </tr>
+                <tr>
+                    <td width="50%" style="text-align:center"><strong>Người mua hàng</strong></td>
+                    <td style="text-align:center"><strong>Người bán hàng</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

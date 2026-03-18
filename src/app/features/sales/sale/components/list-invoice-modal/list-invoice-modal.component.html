@@ -1,0 +1,80 @@
+<ng-container *ngIf="dataVm$| async as invoiceVat">
+    <app-am-dialog [isDraggble]="false" [headerTitle]="headerTitle" [dialogStyle]="dialogStyle" position="top"
+        [visible]="isVisible" (visibleChange)="closeModal($event)">
+        <div>
+            <div class="mt-3">
+                <app-table [data]="invoiceVat.invoiceList" [selectedItems]="selectedItems"
+                    (onSelectRow)="getSelectedRows($event)" id="SHOP_ID" [tableConfig]="tableConfig">
+                    <div
+                        class="wrap-form flex items-center justify-between max-[1211px]:flex-col max-[1211px]:items-start max-[1211px]:gap-[3px]">
+                        <div class="flex gap-1 items-end">
+                            <div class="flex gap-1">
+                                <div class="flex flex-col">
+                                    <span class="mr-1 text-[14px]">Năm</span>
+                                    <app-am-select [options]="years" [modelValue]="defaultYear" appendTo="body"
+                                        (onChange)="onChange($event, 'year')" optionLabel="name" size="small"
+                                        classNames="w-25" />
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="mr-1 text-[14px]">Quý</span>
+                                    <app-am-select [options]="quarters" [modelValue]="defaultQuarter"
+                                        (onChange)="onChange($event, 'quarter')" optionLabel="name" size="small"
+                                        classNames="w-15" />
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <span class="ml-1 mr-1 text-[14px]">Tháng</span>
+
+                                    <app-am-select [options]="months" [modelValue]="defaultMonth"
+                                        (onChange)="onChange($event, 'fromMonth')" optionLabel="name" size="small"
+                                        appendTo="body"
+                                        classNames="w-20" />
+                                </div>
+
+                                <div class="flex flex-col">
+                                    <span class="ml-1 mr-1 text-[14px]">Đến tháng</span>
+                                    <span class="text-sm! text-blue-500">
+                                        <app-am-select [options]="months" [modelValue]="defaultMonth"
+                                            (onChange)="onChange($event, 'toMonth')" appendTo="body" optionLabel="name" size="small"
+                                            classNames="w-20" />
+                                    </span>
+                                </div>
+
+
+                                <div class="flex flex-col">
+                                    <span class="ml-1 mr-1 text-[14px]">Ngày</span>
+                                    <span class="text-sm! text-blue-500">
+                                        <app-am-datepicker [isShowButtonBar]="true" (onChange)="startDateChange($event)"
+                                            [modelValue]="defaultStartDate" classNames="w-[110px]"></app-am-datepicker>
+                                    </span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="ml-1 mr-1 text-[14px]">Đến ngày</span>
+                                    <span class="text-sm! text-blue-500">
+                                        <app-am-datepicker [isShowButtonBar]="true" (onChange)="endDateChange($event)"
+                                            [modelValue]="defaultEndDate" classNames="w-[110px]"></app-am-datepicker>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mr-1 flex items-end gap-1">
+                                <app-am-button label="Lọc" [outline]="true" (onClick)="doFilter()" size="small" />
+                            </div>
+
+                        </div>
+                        <div>
+                            <app-am-button icon="pi pi-check" (onClick)="onSelectInvoice()" label="Chấp nhận"
+                                routerLink="create" [disabled]="selectedItems?.length>1 || selectedItems?.length==0"
+                                serverity="primary" />
+
+                        </div>
+                    </div>
+                </app-table>
+                <app-am-pagination *ngIf="invoiceVat?.invoiceList?.length>0" appendTo="'body'" #pg 
+                    (pageChange)="onPageChange($event)" [first]="first" [pageSize]="pageSize" [isRowPerPageOptions]="true" [totalRecords]="invoiceVat.totalInvoice" />
+
+                    <!-- <div class="h-[150px]"></div> -->
+            </div>
+        </div>
+    </app-am-dialog>
+</ng-container>

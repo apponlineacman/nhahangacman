@@ -1,0 +1,92 @@
+<ng-container *ngIf="dataUserVm$ | async as userVm">
+
+        <div class="flex gap-3">
+                <div>
+                        <div class="flex flex-col border-1 border-gray-200  rounded-[5px] shadow-md bg-white mb-[8px]">
+                                <div class="filter-report min-w-[16rem] rounded-[5px] px-3 py-4">
+                                        <div class="mb-2">
+                                                <div class="">
+                                                        <label for="" class="text-[15px] font-semibold">Loại báo
+                                                                cáo</label>
+                                                        <div>
+                                                                <span class="text-sm ml-[-4px]">
+                                                                        <p-select [options]="reportTypes" #option
+                                                                                class="w-full" filterBy="name"
+                                                                                [filter]="true" size="small"
+                                                                                optionLabel="name" optionValue="value"
+                                                                                [(ngModel)]="defaultFilterGroup"
+                                                                                (ngModelChange)="changeReportType($event)" />
+                                                                </span>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                        <div class="mt-2 flex flex-col">
+                                                <h5 class="font-normal text-[14px] font-semibold mb-1"> Thời gian: từ
+                                                        ngày
+                                                        đến
+                                                        ngày</h5>
+                                                <div class="flex flex-1">
+                                                        <p-datepicker selectionMode="range" size="small"
+                                                                [readonlyInput]="true" class="w-full search-time"
+                                                                [(ngModel)]="rangeDates"
+                                                                (ngModelChange)="getDateRange($event)"></p-datepicker>
+                                                </div>
+                                        </div>
+
+                                        <div class="mt-2">
+                                                <h5 class="font-normal text-[14px] font-semibold mb-1">User sử dụng</h5>
+                                                <div class="py-2">
+                                                        <span class="text-sm text-blue-500">
+                                                                <p-multiselect [options]="userVm.userListSelect"
+                                                                        optionValue="ID_MA"
+                                                                        (onChange)="onChange($event, 'user')"
+                                                                        optionLabel="USERNAME"
+                                                                        class="w-full md:w-full staff_select"
+                                                                        placeholder="Chọn users" size="small">
+
+                                                                        <ng-template pTemplate="item" let-user>
+                                                                                <div [ngStyle]="{'padding-left.px': user.CAP * 6}"
+                                                                                        class="text-sm">
+                                                                                        {{user.USERNAME}}
+                                                                                </div>
+                                                                        </ng-template>
+
+                                                                        <ng-template pTemplate="selectedItem" let-user>
+                                                                                <div [ngStyle]="{'padding-left.px': user.CAP * 6}"
+                                                                                        class="text-sm">
+                                                                                        {{user.USERNAME}} -
+                                                                                        {{user.FULLNAME}}
+
+                                                                                </div>
+
+                                                                        </ng-template>
+
+                                                                </p-multiselect>
+                                                        </span>
+                                                </div>
+                                        </div>
+
+
+                                        <!-- <div class="mt-2">
+                                                <h5 class="font-normal text-[14px] font-semibold mb-1">Khách hàng</h5>
+
+                                                <div class="py-2">
+                                                    <app-am-input inputType="text" placeholder="Theo tên hoặc mã kh ..."
+                                                        class="w-40 md:w-full search-customer" [valueInput]="searchText"
+                                                        (modelChange)="changeTextSearch($event)">
+                                                    </app-am-input>
+                                                </div>
+                                            </div> -->
+
+                                </div>
+                        </div>
+
+                           <app-am-button icon="pi pi-youtube" (onClick)="click()" label="Xem video hướng dẫn"
+                serverity="primary" size="small" class="mt-[5px]" />
+
+                </div>
+                <app-editor-pdf class="flex flex-1 overflow-hidden" #editorPdf (fnSearch)="this.searchReport($event)"
+                        (fnDownloadPdf)="downloadPdf($event)" (fnOpenDocument)="this.openDocument($event)"
+                        (fnPrint)="this.printPdf($event)"></app-editor-pdf>
+        </div>
+</ng-container>

@@ -1,0 +1,7 @@
+::ng-deep .cus_group_select .p-select-list-container {
+    width: 12rem !important;
+}
+
+::ng-deep .p-select-sm .p-select-label{
+    padding-right: 3px;
+}

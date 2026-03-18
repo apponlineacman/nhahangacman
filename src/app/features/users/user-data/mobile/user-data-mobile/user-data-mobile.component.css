@@ -1,0 +1,6 @@
+::ng-deep .h-btn  .p-button-sm {
+    height: 35px ;
+}
+.scrollable {
+  overscroll-behavior: none;
+}

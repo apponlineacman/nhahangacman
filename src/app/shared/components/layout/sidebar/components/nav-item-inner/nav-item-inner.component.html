@@ -1,0 +1,51 @@
+<ng-container *ngFor="let item of menuItem; let i = index; trackBy: trackById">
+
+    <ng-container *ngIf="item.isShow">
+        <li *ngIf="!item.isDropDown" class="nav-menu-content-item mt-[3px]"
+            [ngClass]="idMenuItemActive==item.id&&item.isChildLast==true ? 'menu-dropdown-active': ((idMenuItemActive==item.id)?'menu-item-active':'')"
+            (click)="onToggle(item);$event.stopPropagation()">
+           <ng-container *ngIf="!item?.isShowPopup">
+             <a [routerLink]="item.route" class="menu-item-a-link">
+                <ng-container *ngIf="item.svgIcon">
+                    <img [src]="item.svgIcon" alt="Hóa đơn" width="24" height="24">
+                </ng-container>
+                <ng-container *ngIf="!item.svgIcon">
+                    <i class="text-[17px] {{ item.icon }}"></i>
+                </ng-container>
+                <span class="menu-item font-[450]  ml-[10px]">{{ item.title }}</span>
+            </a>
+           </ng-container>
+            <ng-container *ngIf="item?.isShowPopup">
+             <a  (click)="handleClick()" class="menu-item-a-link">
+                <ng-container *ngIf="item.svgIcon">
+                    <img [src]="item.svgIcon" alt="Hóa đơn" width="24" height="24">
+                </ng-container>
+                <ng-container *ngIf="!item.svgIcon">
+                    <i class="text-[17px] {{ item.icon }}"></i>
+                </ng-container>
+                <span class="menu-item font-[450]  ml-[10px]">{{ item.title }}</span>
+            </a>
+           </ng-container>
+        </li>
+    </ng-container>
+
+
+    <li *ngIf="item.isDropDown && item.isShow" class="nav-menu-content-item mt-[3px]"
+        [ngClass]="idActive?.includes(item.id)  ?'menu-item-active':''"
+        (click)="onToggle(item);$event.stopPropagation()">
+        <a class="menu-item-a-link">
+            <i class="text-[17px] {{ item.icon }}"></i>
+            <span class="menu-item font-[450]  ml-[10px]">{{ item.title }}</span>
+            <i class="menu-icon pi pi-angle-down ml-auto angle-icon transition-transform duration-200  text-[10px]"
+                [ngClass]="idActive?.includes(item.id)? 'rotate-180' : ''"></i>
+        </a>
+    </li>
+
+    <ul *ngIf="idActive?.includes(item.id)" @dropdownAnimation class="nested-ul ml-[15px]">
+
+        <app-nav-item-inner [menuItem]="item.childrenLi" [idMenuItemActive]="idMenuItemActive" [idActive]="idActive"
+            (toggle)="onToggle($event)">
+        </app-nav-item-inner>
+
+    </ul>
+</ng-container>

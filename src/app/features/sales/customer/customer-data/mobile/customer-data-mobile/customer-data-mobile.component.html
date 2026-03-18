@@ -1,0 +1,114 @@
+<ng-container *ngIf="dataVm$| async as customerOrder">
+    <app-breadcrumb icon="pi pi-user" title="Quản lý khách hàng" [totalData]="customerOrder?.totalCustomer">
+    </app-breadcrumb>
+    <div class="h-[100dvh]">
+        <div class="flex flex-col h-[50px]">
+            <div class="flex gap-1 items-end h-[50px] py-3 mb-1 mt-[15px]">
+                <div class="flex flex-col flex-1 flex-shrink-1">
+                    <span class="ml-1 mr-1 text-[14px] flex justify-between items-center">
+                        <span>Nhóm</span>
+
+                    </span>
+                    <!-- <span class="text-sm text-blue-500"> -->
+                    <div class="">
+                        <p-select [options]="categoryList" #option class="min-w-0 w-full"  filterBy="TEN_NHOM" [filter]="true"
+                            size="small" optionLabel="LABEL" optionValue="MA_NHOM" [(ngModel)]="defaultFilterGroup"
+                            (ngModelChange)="onChange($event,'group')">
+
+
+                            <ng-template pTemplate="selectedItem" let-selectedOption>
+                                <div class="flex items-center justify-between min-w-0 max-w-[130px] basis-[50%] w-full pr-0">
+                                    <div class="flex items-center gap-2">
+                                        <span *ngIf="selectedOption">
+                                            {{ selectedOption.LABEL }}
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </ng-template>
+
+
+                            <ng-template let-option pTemplate="item">
+                                <div class="flex items-center justify-between px-[2px] group w-full">
+                                    <span [ngStyle]="{'padding-left.px': option.CAP * 4}">{{ option.LABEL
+                                        }}</span>
+                                    <span class="ml-auto flex items-center">
+                                        <i *ngIf="defaultFilterGroup==option.MA_NHOM"
+                                            class="text-[13px] pi pi-check text-green-500" [ngClass]="{
+                                        'group-hover:hidden!': defaultFilterGroup != ''
+                                    }"></i>
+
+                                    </span>
+
+                                </div>
+                            </ng-template>
+
+                        </p-select>
+                    </div>
+
+
+                    <!-- </span> -->
+
+                </div>
+                <div class="flex-1">
+                    <span class="ml-1 mr-1 text-[14px] flex justify-between items-center">
+                        <span>Tìm kiếm</span>
+
+                    </span>
+                    <app-am-input inputType="text" placeholder="Tên, MST, CCCD ..." [inputValue]="searchText"
+                        (modelChange)="onChangeSearch($event)" classNames="w-full">
+                    </app-am-input>
+                </div>
+                <div *ngIf="fns['isCreate']">
+                    <div>
+                        <span></span>
+                        <app-am-button icon="pi pi-plus-circle" (onClick)="showModal()" classNames="h-btn"
+                            serverity="info" pTooltip="Thêm mới" tooltipPosition="bottom" placeholder="Bottom" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-[10px] py-3 mb-3" style="-webkit-overflow-scrolling: touch;">
+            <cdk-virtual-scroll-viewport [itemSize]="itemSize" class="h-[calc(100dvh_-_44px_-_50px_-_100px)] scrollable"
+                *ngIf="customerOrder.customerList?.length " appInfinityScroll [isLoading]="customerOrder.isLoading"
+                [scrollThreshold]="200" (scrolled)="onScrollFn($event)" #scrollContainer>
+                <div *cdkVirtualFor="let item of customerOrder?.customerList;let i = index" [attr.data-id]="item.ID"
+                    class="item">
+                    <div class="flex gap-2 mb-2">
+                        <div class="flex-shrink-0">
+                            <img src="/assets/images/mobile/customer/user.png" class="w-[40px] h-[40px] rounded-full" />
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <h2 class="font-bold text-[14px] mr-1">{{i+1}}. {{item?.TEN_VT}}</h2>
+                               <ng-container *ngIf="fns['isDetail']">
+                                 <i class="bi bi-pencil-square text-[18px]! text-blue-700 mr-2"
+                                    (click)="showInfor(item)"></i>
+                               </ng-container>
+                            </div>
+                            <div class="mt-1 text-[12px]" (click)="handleClick()">
+                                <div>
+                                    <span class="">Mã KH: {{item?.NHOM + item?.MA_VT}}</span>
+                                    <span class=""> - MST: {{item?.MST}} </span>
+                                </div>
+                                <div>
+                                    <span> CCCD: {{item?.SO_CMT}}</span>
+                                    <span> - TEL: {{item?.TEL}}</span>
+                                </div>
+                                <div>
+                                    <span>Địa chỉ: {{item?.DIACHI}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </cdk-virtual-scroll-viewport>
+        </div>
+
+    </div>
+
+</ng-container>
+
+<app-modal-customer [isVisible]="isVisible" (onClose)="onHide($event)" [headerTitle]="headerTitleDialog"
+    (onSearchData)="getListAfterCreate()" (onSearchDataUpdate)="getListAfterCreate()" [isDelete]="isDelete" />
+<p-toast></p-toast>

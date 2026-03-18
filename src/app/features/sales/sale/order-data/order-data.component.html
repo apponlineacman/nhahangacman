@@ -1,0 +1,173 @@
+<ng-container *ngIf="!isMobile">
+    <ng-container *ngIf="dataOrderVm$ | async as dataOrderVm">
+        <ng-container *ngIf="dataKeygaimVm$ | async as keyGaimVm">
+            <div class="block h-[calc(100vh-40px-var(--acm-topbar-height))]">
+                <app-breadcrumb icon="bi bi-receipt" title="Quản lý hóa đơn">
+
+                </app-breadcrumb>
+
+                <div class="mb-2 flex justify-between">
+                    <span class="title-module">
+                    </span>
+                    <div class="flex gap-1">
+                        <ng-container *ngIf="!isMobile;else mobile">
+                            <app-am-custom-menu [triggerTpl]="triggerTpl" class="inline-block">
+                                <div class="bg-white w-[400px]">
+                                    <ul class="columns-2 gap-8 list-inside p-0 mb-2">
+                                        <li *ngFor="let item of columns;let i = index" class="mb-2 break-inside-avoid">
+                                            <p-checkbox [(ngModel)]="item.isShow" [value]="item.isShow"
+                                                (ngModelChange)="onCheckboxChange(item)" [binary]="true"
+                                                inputId="cb{{i}}"></p-checkbox>
+                                            <label for="cb{{i}}" class="ml-2 text-sm">{{ item.title }}</label>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </app-am-custom-menu>
+
+                            <!-- <ng-container *ngIf="fns['isCreate']">
+                        <app-am-button icon="pi pi-plus" label="Thêm mới" routerLink="create" serverity="info" />
+                    </ng-container> -->
+              
+                            <ng-container>
+                                <!-- <app-am-button icon="pi pi-file-excel" label="Xuất excel" [isDisable]="dataOrderVm?.getOrderLoading" (onClick)="getDataToExport()"
+                                    serverity="info" /> -->
+                                       <app-am-button icon="pi pi-file-excel" label="Xuất excel" [disabled]="dataOrderVm?.getOrderLoading" (onClick)="getDataToExport()"
+                                    serverity="info" />
+                            </ng-container>
+        <app-am-button serverity="primary" [label]="'Ký số'"
+                *ngIf="!keyGaimVm.sudungIntrust?.isSudung&&!keyGaimVm?.sudungHsm?.isSudung&&keyGaimVm?.sudungMtt=='1'&&!isMobile"
+                   (onClick)="confirm('TT')" icon="fas fa-file-signature"  size="small"
+                    class="flex-1 my-button" classNames="w-full" />
+
+                            <!-- <ng-container *ngIf="fns['isDetail']">
+                            <app-am-button icon="pi pi-pencil" label="Chi tiết" [isDisable]="selectedItems.length!=1"
+                                (click)="goToDetail(selectedItems[0])" />
+                        </ng-container>
+
+                        <ng-container *ngIf="fns['isDelete']">
+                            <app-am-button icon="pi pi-trash" label="Xóa" [isDisable]="selectedItems.length!=1"
+                                (click)="onShowModal(selectedItems[0])" serverity="danger" />
+                        </ng-container> -->
+                        </ng-container>
+
+                        <ng-template #mobile>
+                            <app-am-custom-menu [triggerTpl]="triggerTpl1" class="inline-block"
+                                className="right-[-100px]" pTooltip="Ẩn hiện cột" tooltipPosition="bottom"
+                                placeholder="Bottom">
+                                <div class="bg-white w-[300px]">
+                                    <ul class="columns-2 gap-8 list-inside p-0 mb-2">
+                                        <li *ngFor="let item of columns;let i = index" class="mb-2 break-inside-avoid">
+                                            <p-checkbox [(ngModel)]="item.isShow" [value]="item.isShow"
+                                                (ngModelChange)="onCheckboxChange(item)" [binary]="true"
+                                                inputId="cb{{i}}"></p-checkbox>
+                                            <label for="cb{{i}}" class="ml-2 text-sm">{{ item.title }}</label>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </app-am-custom-menu>
+
+                            <ng-container *ngIf="fns['isCreate']">
+                                <app-am-button icon="pi pi-plus" routerLink="create" serverity="info"
+                                    pTooltip="Thêm mới" tooltipPosition="bottom" placeholder="Bottom" />
+                            </ng-container>
+
+                            <ng-container *ngIf="fns['isDetail']">
+                                <app-am-button icon="pi pi-pencil" pTooltip="Sửa" tooltipPosition="bottom"
+                                    placeholder="Bottom" [disabled]="selectedItems.length!=1"
+                                    (click)="goToDetail(selectedItems[0])" />
+                            </ng-container>
+
+                            <ng-container *ngIf="fns['isDelete']">
+                                <app-am-button icon="pi pi-trash" pTooltip="Xóa" tooltipPosition="bottom"
+                                    placeholder="Bottom" [disabled]="selectedItems.length!=1"
+                                    (click)="onShowModal(selectedItems[0])" serverity="danger" />
+                            </ng-container>
+                        </ng-template>
+                    </div>
+
+                </div>
+
+                <app-am-card>
+                    <app-table [data]="dataOrderVm.orderList " [actionBtn]="actionFn" [selectedItems]="selectedItems"
+                        [soHdFn]="fnBtnSoHd" (onSelectRow)="getSelectedRows($event)" id="SHOP_ID"
+                        [tableConfig]="tableConfig">
+                        <ng-container *ngIf="!isMobile;else mobileSearch">
+                            <app-order-search-data (oFilter)="doFilter($event)"></app-order-search-data>
+                        </ng-container>
+                        <ng-template #mobileSearch>
+                            <div class="text-right">
+                                <i class="pi pi-filter" pTooltip="Bộ lọc" tooltipPosition="bottom" placeholder="Bottom"
+                                    (click)="showPopupFilter()"></i>
+                            </div>
+                        </ng-template>
+                    </app-table>
+
+                    <app-am-pagination #pg *ngIf="dataOrderVm.orderList.length>0" (pageChange)="onPageChange($event)"
+                        [first]="first" [pageSize]="pageSize" [totalRecords]="dataOrderVm.totalOrder" />
+                </app-am-card>
+                <div class="h-[80px]"></div>
+            </div>
+
+            <ng-template #actionFn let-item="item">
+                <div class="flex gap-1 items-center">
+                    <img src="../../../../../assets/images/textbook.png" *ngIf="fns['isDetail']"
+                        class="w-[18px] cursor-pointer" title="Xem chi tiết" (click)="showDetail(item)" />
+                    <ng-container *ngIf="keyGaimVm?.sudungMtt=='1'&&fns['isPrintPdf']">
+                        <i class="pi pi-file-pdf hover:text-blue-500 cursor-pointer text-[#006FCC]" title="In pdf"
+                            (click)="showPopup(item)"></i>
+                    </ng-container>
+                    <ng-container *ngIf="keyGaimVm?.sudungMtt!='1'">
+                        <!-- <i class="pi pi-file-pdf hover:text-blue-500 cursor-pointer text-[#006FCC]" title="In pdf"
+                            (click)="handlePdf(item)"></i> -->
+                        <i class="pi pi-trash text-red-500 cursor-pointer text-[#006FCC]" title="Hủy hóa đơn"
+                            (click)="onShowModal(item)"></i>
+                    </ng-container>
+
+                </div>
+            </ng-template>
+
+        </ng-container>
+    </ng-container>
+
+    <ng-template #triggerTpl let-toggleMenu="toggleMenu">
+        <app-am-button (onClick)="toggleMenu()" icon="pi pi-bars" label="Ẩn hiện cột" serverity="success" />
+    </ng-template>
+    <ng-template #triggerTpl1 let-toggleMenu="toggleMenu">
+        <app-am-button (onClick)="toggleMenu()" icon="pi pi-bars" serverity="success" />
+    </ng-template>
+
+    <p-toast></p-toast>
+
+    <app-confirm-modal #confirmModal headerTitle="Hủy hóa đơn" (onSubmit)="handleDeleteOrder()" content="<span class=''>Bạn có chắc chắn muốn hủy hóa đơn: <span
+            class='text-red-500'>{{appendPadZero(itemToDelete?.SO_HD)}} </span> này không ?</span>" />
+
+    <app-order-data-filter-mobile (oFilter)="doFilter($event)" [isVisible]="isShowSearchModal"
+        (onClose)="onCloseModalMobile()" />
+
+
+    <app-order-detail [isVisible]="isVisibleDetail" (onClose)="onCloseModalDetail()"
+        (onSearchData)="getOrderList()"></app-order-detail>
+        
+    <app-print-popup [isVisible]="isVisiblePrintPopup" (onClose)="onClosePrintPopup()"></app-print-popup>
+
+    <ng-template #fnBtnSoHd let-item="item">
+        <!-- [routerLink]="['/sale/detail', item?.SHOP_ID]" -->
+        <ng-container *ngIf="fns['isDetail']">
+            <a (click)="showDetail(item)" class="text-blue-500 cursor-pointer">{{item?.SO_HD}}</a>
+
+
+        </ng-container>
+        <ng-container *ngIf="!fns['isDetail']">
+            <a class="text-black-500">{{item?.SO_HD}}</a>
+
+        </ng-container>
+    </ng-template>
+
+            <app-confirm-modal #confirmModalPhatHanh [headerTitle]="'Phát hành'"
+            (onSubmit)="submitUsbToken()"
+            [content]="contentPhatHanhConfirm" />
+
+</ng-container>
+<ng-container *ngIf="isMobile">
+    <app-order-data-mobile></app-order-data-mobile>
+</ng-container>

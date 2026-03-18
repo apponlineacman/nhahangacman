@@ -1,0 +1,262 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+    <ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+        <div class="product-search min-w-[28.8rem] h-full relative">
+            <div class="relative" [ngClass]="{'pointer-events-none': searchOrder?.getIsErrorIntrust}">
+                <app-am-input inputType="icon" [isDefaultSize]="true"
+                    classNames="w-full h-full focus:outline-none focus:ring-0 focus:border-transparent"
+                    placeholder="Hàng hóa, tìm theo tên hoặc mã" (modelChange)="onChangeSearch($event)"
+                    [inputValue]="searchOrder.searchParams['product']">
+                    <ng-template #icon>
+                        <p-inputIcon styleClass="pi pi-search" />
+                    </ng-template>
+                </app-am-input>
+                <app-am-checkbox pTooltip="Hiện tồn kho" tooltipPosition="bottom" *ngIf="keyGaim?.tonKho?.isTonKho=='1'"
+                    class="absolute top-[8px] right-[29px]" [inputValue]="isTonKho"
+                    (valueChange)="changeTonKho($event)">
+                </app-am-checkbox>
+                <i class="pi icon-down"
+                    [ngClass]="searchOrder.isDropdownProductSearch ? 'pi-chevron-up' : 'pi-chevron-down'"
+                    (click)="onDropdownProduct(searchOrder.isDropdownProductSearch,searchOrder.isCheckTonKho)"></i>
+            </div>
+
+            <ng-container *ngIf="keyGaim?.tonKho?.isTonKho=='1' && searchOrder.isCheckTonKho==true">
+
+                <div class="wrap-result-search shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)] absolute z-[4] bg-white w-[38.3rem] p-[10px] rounded-[10px] mt-[5px]
+          border-none
+         min-w-[8rem] max-h-[530px]" *ngIf="searchOrder.completing && searchOrder.type=='product'" @fadeInOut>
+                    <div class="fixed ">
+                        <div class="">
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+                    <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[520px] h-[490px] mt-[30px]"
+                        *ngIf="searchOrder.searchParams && searchOrder.suggestionsTonKho?.Data.length "
+                        appInfinityScroll [scrollThreshold]="150" (scrolled)="onSrcollSearchTonKho()" #scrollContainer
+                        [isLoading]="searchOrder.isLoading">
+                        <ul *ngIf="searchOrder.searchParams && searchOrder.suggestionsTonKho?.Data.length ">
+                            <li class="ouput-item mb-2 p-[10px] rounded-[5px] cursor-pointer hover:bg-[#ededff] transition-all duration-[100ms] ease-in-out"
+                                *cdkVirtualFor="let item of searchOrder.suggestionsTonKho?.Data"
+                                [ngClass]="item.isSelectedOnCart?'bg-[#EDEDFf]':''"
+                                (click)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item, keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()">
+                                <div class="flex gap-2 align-items-center">
+                                    <div class="thumnail">
+                                        <img [src]="item?.IMAGE" (error)="onImageError($event)" width="60px" alt="">
+                                    </div>
+                                    <div class="content-body flex-1">
+                                        <div class="flex justify-between">
+                                            <h5 class="mb-0 text-md flex-1">{{item.TEN_VT}}</h5>
+                                            <div
+                                                class="font-bold text-blue-500 text-sm ml-2 text-right min-w-auto max-w-[9rem]">
+                                                {{(item.DON_GIA | formatCurrency)!.replace("₫", '')}} <span
+                                                    class="font-normal">
+
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="text-uppercase mt-2">
+                                        </div>
+                                        <div class="mt-1">
+                                            <span class="text-sm">Mã: {{item?.MA_VT}}</span> -
+                                            <span class="text-sm">Đvt: {{item?.DV_TINH}} </span>
+                                            <span class="text-sm text-red-500" *ngIf="item?.SL_TON"> - Tồn kho:
+                                                {{item?.SL_TON}}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+
+                        </ul>
+
+                    </cdk-virtual-scroll-viewport>
+               
+                    <div class="not-found text-center h-[60px] flex items-center justify-center mt-[10px]"
+                        *ngIf="searchOrder.searchParams && searchOrder.suggestionsTonKho?.Data.length==0">Không
+                        tìm
+                        thấy
+                        kết
+                        quả
+                        nào
+                        hợp lý</div>
+                </div>
+
+                <div class="wrap-result-search shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)] absolute z-[4] bg-white w-[38.3rem] p-[10px] rounded-[10px] mt-[5px]
+          border-none
+         min-w-[8rem] max-h-[530px]" *ngIf="searchOrder.isDropdownProductSearch && searchOrder.type=='product-all'"
+                    @fadeInOut>
+                    <div class="fixed">
+                        <div class="">
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+                    <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[520px] h-[490px] mt-[25px]"
+                        *ngIf="searchOrder.productAllTonKho?.length" appInfinityScroll [scrollThreshold]="150"
+                        (scrolled)="onSrcolldFnTonKho()" [isLoading]="searchOrder.isLoading">
+                        <ul *ngIf="searchOrder.productAllTonKho?.length">
+                            <li class="ouput-item mb-2 p-[10px] rounded-[5px] cursor-pointer hover:bg-[#ededff] transition-all duration-[100ms] ease-in-out"
+                                *cdkVirtualFor="let item of searchOrder.productAllTonKho"
+                                [ngClass]="item.isSelectedOnCart?'bg-[#EDEDFf]':''"
+                                (click)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()">
+                                <div class="flex gap-2 align-items-center">
+                                    <div class="thumnail">
+                                        <img [src]="item?.IMAGE" (error)="onImageError($event)" width="60px" alt="">
+                                    </div>
+                                    <div class="content-body flex-1">
+                                        <div class="flex justify-between">
+                                            <h5 class="mb-0 text-md flex-1">{{item.TEN_VT}}</h5>
+                                            <div
+                                                class="font-bold text-blue-500 text-sm ml-2 text-right min-w-auto max-w-[9rem]">
+                                                {{(item.DON_GIA | formatCurrency)!.replace("₫", '')}} <span
+                                                    class="font-normal">
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="text-uppercase mt-2">
+                                        </div>
+                                        <div class="mt-1">
+                                            <span class="text-sm">Mã: {{item?.MA_VT}}</span> -
+                                            <span class="text-sm">Đvt: {{item?.DV_TINH}} </span>
+                                            <span class="text-sm text-red-500" *ngIf="item?.SL_TON"> - Tồn kho:
+                                                {{item?.SL_TON}}
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+
+                    </cdk-virtual-scroll-viewport>
+                    <div class="not-found text-center h-[60px] flex items-center justify-center mt-[10px]"
+                        *ngIf="searchOrder.productAllTonKho?.length==0&&searchOrder.isLoading==false">Không có dữ liệu</div>
+                </div>
+            </ng-container>
+
+            <ng-container *ngIf="searchOrder.isCheckTonKho==false">
+                <div class="wrap-result-search shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)] absolute z-[4] bg-white w-[38.3rem] p-[10px] rounded-[10px] mt-[5px]
+          border-none
+         min-w-[8rem]  max-h-[530px] " #scrollContainer *ngIf="searchOrder.completing && searchOrder.type=='product'"
+                    @fadeInOut>
+                    <div class="fixed">
+                        <div class="">  
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px]  text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+                    <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[520px] h-[490px] mt-[25px]"
+                        *ngIf="searchOrder.searchParams && searchOrder.suggestions?.Data?.length " appInfinityScroll
+                        [scrollThreshold]="150" (scrolled)="onSrcollSearch($event)" [isLoading]="searchOrder.isLoading">
+                        <ul *ngIf="searchOrder.searchParams && searchOrder.suggestions?.Data?.length ">
+                            <li class="ouput-item mb-2 p-[10px] rounded-[5px] cursor-pointer hover:bg-[#ededff] transition-all duration-[100ms] ease-in-out"
+                                *cdkVirtualFor="let item of searchOrder?.suggestions?.Data"
+                                [ngClass]="item.isSelectedOnCart?'bg-[#EDEDFf]':''"
+                                (click)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()">
+                                <div class="flex gap-2 align-items-center">
+                                    <div class="thumnail">
+                                        <img [src]="item?.IMAGE" (error)="onImageError($event)" width="60px" alt="">
+                                    </div>
+                                    <div class="content-body flex-1">
+                                        <div class="flex justify-between">
+                                            <h5 class="mb-0 text-md flex-1">{{item.TEN_VT}}</h5>
+                                            <div
+                                                class="font-bold text-blue-500 text-sm ml-2 text-right min-w-auto max-w-[9rem]">
+                                                {{(item.DON_GIA | formatCurrency)!.replace("₫", '')}} <span
+                                                    class="font-normal">
+
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="text-uppercase mt-2">
+                                        </div>
+                                        <div class="mt-1">
+                                            <span class="text-sm">Mã: {{item?.NHOM}}{{item?.MA_VT}}</span> -
+                                            <span class="text-sm">Đvt: {{item?.DV_TINH}} </span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </cdk-virtual-scroll-viewport>
+                    <div class="not-found text-center h-[60px] flex items-center justify-center mt-[10px]" 
+                        *ngIf="searchOrder.searchParams && searchOrder.suggestions?.Data?.length==0">Không tìm
+                        thấy
+                        kết
+                        quả
+                        nào
+                        hợp lý</div>
+                </div>
+
+                <div class="wrap-result-search shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)] absolute z-[4] bg-white w-[38.3rem] p-[10px] rounded-[10px] mt-[5px]
+          border-none
+         min-w-[8rem] max-h-[530px]" *ngIf="searchOrder.isDropdownProductSearch && searchOrder.type=='product-all'"
+                    @fadeInOut>
+                    <!-- <li class="fixed"> -->
+                        <div class="fixed">
+                            <div class="">
+                                <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                                </app-am-checkbox>
+                                <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1
+                                    giá</label>
+                            </div>
+                        </div>
+                    <!-- </li> -->
+
+                    <cdk-virtual-scroll-viewport itemSize="70" class="max-h-[520px] h-[490px] mt-[25px]"
+                        *ngIf="searchOrder.productsReady?.length" appInfinityScroll [scrollThreshold]="200"
+                        (scrolled)="onSrcolldFn($event)" [isLoading]="searchOrder.isLoading">
+
+                        <ul *ngIf="searchOrder.productsReady?.length">
+                            <li *cdkVirtualFor="let item of searchOrder?.productsReady"
+                                class="ouput-item mb-2 p-[10px] rounded-[5px] cursor-pointer hover:bg-[#ededff] transition-all duration-[100ms] ease-in-out"
+                                [ngClass]="item.isSelectedOnCart?'bg-[#EDEDFf]':''"
+                                (click)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()">
+                                <div class="flex gap-2 align-items-center">
+                                    <div class="thumnail">
+                                        <img [src]="item?.IMAGE" (error)="onImageError($event)" width="60px" alt="">
+                                    </div>
+                                    <div class="content-body flex-1">
+                                        <div class="flex justify-between">
+                                            <h5 class="mb-0 text-md flex-1">{{item.TEN_VT}}</h5>
+                                            <div
+                                                class="font-bold text-blue-500 text-sm ml-2 text-right min-w-auto max-w-[9rem]">
+                                                {{(item.DON_GIA | formatCurrency)!.replace("₫", '')}} <span
+                                                    class="font-normal">
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="text-uppercase mt-2">
+                                        </div>
+                                        <div class="mt-1">
+                                            <span class="text-sm">Mã: {{item?.NHOM}}{{item?.MA_VT}}</span> -
+                                            <span class="text-sm">Đvt: {{item?.DV_TINH}} </span>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+
+                        </ul>
+
+                    </cdk-virtual-scroll-viewport>
+
+                    <div class="not-found text-center h-[60px] flex items-center justify-center mt-[10px]"
+                        *ngIf="searchOrder.productsReady?.length==0&&searchOrder.isLoading==false">Không có dữ liệu</div>
+
+                </div>
+            </ng-container>
+
+
+        </div>
+    </ng-container>
+</ng-container>

@@ -1,0 +1,29 @@
+<app-am-dialog [dialogStyle]="dialogStyle" [headerTitle]="headerTitle" [isVisible]="isVisible" [isDraggble]="false"
+    (visibleChange)="onHide($event)">
+    <div class="wrap">
+        <div class="flex gap-2 items-top">
+            <img src="https://cdn-icons-png.flaticon.com/512/6858/6858504.png" class="w-[70px] h-[70px] rounded-full" />
+            <div class="flex flex-1 flex-col">
+                <div>{{extraCustomer?.TEN_VT}}</div>
+                <div class="text-right">
+                    <i class="pi pi-pencil mr-2" *ngIf="uiScreenId!='1'" (click)="editInfor()"></i>
+
+                    <i class="pi pi-chevron-right" (click)="showInfo()"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-2 flex justify-end gap-2">
+            <app-am-button icon="pi pi-times" label="Xóa" (click)="removeCustomer()" serverity="danger" />
+
+            <app-am-button icon="pi pi-pencil" [label]="'Thay đổi'" (onClick)="changeUser()" type="submit" serverity="primary" />
+        </div>
+    </div>
+</app-am-dialog>
+
+<app-modal-customer [isVisible]="isVisibleCustomer" (onClose)="onHideCustomerModal($event)"
+    [headerTitle]="headerTitleDialog"></app-modal-customer>
+
+    <app-extrainfo-customer  [isVisible]="isVisibleExtra" (onClose)="onHideExtra($event)" [headerTitle]="headerTitleDialogExtra">
+
+</app-extrainfo-customer>

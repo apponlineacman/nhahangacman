@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+@import "./assets/fonts/poppins/font.css";
+@import "./app/css/components/index.css";
+@import 'overlayscrollbars/styles/overlayscrollbars.css';
+@import "../node_modules/@hello_nam/ui-sdk/styles.css";

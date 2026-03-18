@@ -1,0 +1,26 @@
+<div class="swiper max-w-[670px] mb-3 w-full mx-auto">
+  <div class="swiper-wrapper">
+
+    <div class="swiper-slide" *ngFor="let group of chunkedItems">
+      <ul class="flex flex-wrap">
+        <li *ngFor="let p of group"
+        (click)="p.ID?selectProductToTab(p):showPopUp()"
+          class=" px-2 py-3 h-[5rem] hover:rounded-[0.7rem] hover:border-blue-500 hover:shadow-[0_0_0.5rem_rgba(59,130,246,0.5)] border border-transparent cursor-pointer">
+          <a class="flex items-center gap-2 max-w-[12rem] min-w-[12rem]">
+            <div class="product-info w-[50px]">
+              <img class="w-full"
+                src="https://cdn.tgdd.vn/Products/Images/7077/315996/s16/apple-watch-series-9-gps-cellular-45mm-sport-loop-xanh-den-thumb-650x650.png"
+                alt="product" />
+            </div>
+            <div class="product-info-bottom">
+              <h2 class="text-sm line-clamp-2">{{ p.TEN_VT }}</h2>
+              <span class="text-blue-500 text-md">
+              {{(p.DON_GIA | currency:'VND':'symbol':'1.0-0')!.replace('₫','') }}
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

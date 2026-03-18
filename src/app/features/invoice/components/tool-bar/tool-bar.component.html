@@ -1,0 +1,105 @@
+<div id="toolbar-container" class="p-1 surface-100 border rounded max-w-[400px] border-[#ded2d2]">
+    <div class="first-row flex justify-between gap-2">
+        <div class="mb-1 flex-1 h-[30px]">
+            <!-- <p-dropdown class="w-full" [style]="widthDropdown" [options]="fontsFamily" optionLabel="name"
+                (click)="handleClick('font-family')" (onChange)="onChange($event, 'font-family')" /> -->
+            <app-am-select
+            id="font-family" 
+            data-tool="font-family"
+            [options]="fontsFamily"
+            optionLabel="name"
+            classNames="w-full"
+            size="small"
+            (onChange)="onChange($event, 'font-family')"
+            (onClick)="handleClick('font-family')"
+             />
+        </div>
+
+        <div class="mb-1 ">
+            <!-- <p-dropdown class="w-full" id="font-size" (click)="handleClick('font-size')"
+                (onChange)="onChange($event,'font-size')" data-tool="font-size" [options]="fontSize"
+                optionLabel="name" /> -->
+
+                  <app-am-select
+            id="font-size" 
+            data-tool="font-size"
+            [options]="fontSize"
+            optionLabel="name"
+            classNames="w-full"
+            size="small"
+            (onChange)="onChange($event, 'font-size')"
+            (onClick)="handleClick('font-size')"
+             />
+        </div>
+
+
+        <div class="btn-group mr-2 mb-1 flex">
+            <button id="bold-btn" class="border-noround border-right-none p-2 border-round-left text-600 max-height-btn"
+                pButton pRipple [outlined]="true" (click)="onChange(null,'bold')" data-tool="bold" label="B">
+
+            </button>
+            <button id="italic-btn" pButton pRipple [outlined]="true" (click)="onChange(null,'italic')"
+                class="border-noround border-right-none max-height-btn p-2 text-600" data-tool="italic" label="I">
+            </button>
+            <button id="underline-btn" pButton pRipple (click)="onChange(null,'underline')"
+                class="border-noround border-round-right max-height-btn p-2 text-600" [outlined]="true"
+                data-tool="underline" label="U">
+            </button>
+
+        </div>
+    </div>
+
+    <div class="flex">
+        <div class="mr-2 mb-1">
+            <!-- <p-dropdown [options]="groupOptions" class="max-height-btn" [placeholder]="placeholderGroup"
+                (onClick)="handleClick('groupItem')" (onChange)="onChangeGroupItem($event)" data-tool="seperate-group"
+                id="group-item" class="max-height-btn" optionLabel="name" /> -->
+
+       <app-am-select
+            id="group-item" 
+            data-tool="seperate-group"
+            [options]="groupOptions"
+            optionLabel="name"
+            classNames="w-full max-height-btn"
+            size="small"
+             [placeholder]="placeholderGroup"
+            (onChange)="onChangeGroupItem($event)"
+            (onClick)="handleClick('groupItem')"
+             />
+        </div>
+
+        <div class="mr-2 mb-1">
+            <!-- <p-dropdown [options]="numbersOption" id="format-number" (onChange)="onChangFormatNumber($event)"
+                class="max-height-btn" optionLabel="name" /> -->
+   <app-am-select
+            id="format-number" 
+            [options]="numbersOption"
+            optionLabel="name"
+            classNames="max-height-btn"
+            size="small"
+            (onChange)="onChangFormatNumber($event)"
+             />
+        </div>
+
+        <div class="mr-2 mb-1 flex items-center">
+            <form class="flex items-center gap-1">
+                <p-checkbox class="check-language" [(ngModel)]="isChecked" value="en" inputId="ny" binary="true"
+                    (onChange)="onChangeLanguage($event)" name="language" />
+                <label for="ny" class="text-sm">Tiếng anh</label>
+            </form>
+        </div>
+
+        <div class="mr-2 mb-1">
+            <label class="flex items-center">
+                <div class="spectrum-container">
+                    <input type="color" id="changeColorText" />
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <div class="input-value" style="">
+        <div id="accordion">
+
+        </div>
+    </div>

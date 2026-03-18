@@ -1,0 +1,43 @@
+import { CategoryResponse } from "./category-response";
+
+export interface InvoiceVatResponse {
+    ID_KEY: string;
+    KY_HIEU: string;
+    SO_HD: string;
+    NGAY: string;
+    MA_VT: string;
+    TEN_VT: string;
+    MST: string;
+    MAT_HANG: string;
+    DOANH_SO: number;
+    THUE_SUAT: number;
+    THUE_VAT: number;
+    THUE_KHAC: number;
+    PHI_KHAC: number;
+    ID: number;
+    MUC: number;
+    GHICHU: string;
+    XOA: boolean;
+    MAUFULLHD: string;
+    SOHD_THAYTHE: string;
+    SO_BIENBAN: string;
+    MA_NHAN_HOA_DON: string;
+    TILE_PHI_PV: number;
+    CHK_ALL: boolean;
+    TIEN_NT: number;
+    MAUHD_THAYTHE: string;
+    KIHIEU_THAYTHE: string;
+    NGAYHD_THAYTHE: string;
+    GIAM_VAT: boolean;
+    TCT: boolean;
+    ID_TONGHOP: number;
+    MaHD_CQCCap: string;
+    HD_PH: boolean;
+    MTDiep: string;
+    TVAN: string;
+    ID_REC: string;
+    SOHD_THAYTHE_L1: string;
+    MAUHD_THAYTHE_L1: string;
+    KIHIEU_THAYTHE_L1: string;
+    NGAYHD_THAYTHE_L1: string;
+}

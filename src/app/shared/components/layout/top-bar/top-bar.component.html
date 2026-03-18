@@ -1,0 +1,170 @@
+<ng-container *ngIf="dataVm$| async as unitVm">
+    <ng-container *ngIf="dataLayout$| async as layoutVm">
+        <div class="layout-wrap-topbar">
+            <div
+                class="layout-topbar w-[calc(100%-var(--acm-sidenav-width))]:md w-full z-[20]  fixed left-0 top-[env(safe-area-inset-top)]  px-3 py-4 h-[var(--acm-topbar-height)] bg-[var(--acm-sidenav-background)] flex justify-between items-center mb-2 border-l border-[var(--acm-topbar-border-left-color)]  backdrop-blur-[6px]">
+                <div class="flex justify-between items-center relative w-full">
+                    <div class="topbar-start flex items-center ">
+                        <button class="block md:hidden! border-none btn-bars 
+                    all-unset inline-block bg-transparent border-none p-0 text-white font-inherit text-left cursor-pointer 
+                    bg-transparent text-gray-600 cursor-pointer w-10 h-10 inline-flex items-center justify-center shrink-0 rounded-full transition-colors duration-200 hover:bg-blue-500 hover:text-white
+                    " (click)="doToggleMenuLeft($event)">
+                            <i class="pi pi-bars text-lg
+            "></i>
+                        </button>
+                        <div class="w-[138px] md:hidden">
+                            <img src="../../../../../assets/images/logo-no-bg1.png" class="w-[85%]" />
+                        </div>
+
+                        <span class="hidden md:block text-[14px] leading-2 uppercase font-semibold text-white">
+                            {{unitVm.info?.Ma_so}} <span *ngIf="unitVm.info?.Ten_dv">-</span>
+                            {{unitVm.info?.Ten_dv}}</span>
+
+                    </div>
+                    <div class="topbar-end inline-block">
+                        <ul class="flex flex-row gap-3 items-center">
+                            <!-- <li class="relative">
+                            <a class="bg-blue-500 p-1 cursor-pointer text-white rounded-[5px]" (click)="showDropdown()">
+                                <i class="pi pi-palette"></i>
+                            </a>
+                            <div *ngIf="isDropdown" @dropdownAnimation
+                                class="shadow-md popup overflow-y-auto absolute bg-white right-0 p-3 rounded-[5px] h-[400px]">
+                                <div class="w-[150px]">
+                                    <small>Primary</small>
+                                    <div class="flex gap-1">
+                                        <button *ngFor="let item of colors" [id]="item.id"
+                                            (click)="changeColorLayout(item.value)"
+                                            class="cursor-pointer w-[18px] h-[18px] rounded-full border border-transparent"
+                                            [ngClass]="item.color"
+                                            [ngStyle]="{ 'border': selectedColor === item.value ? '2px solid gray' : '1px solid transparent' }">
+                                        </button>
+                                       
+                                    </div>
+                                </div>
+                                <div class="mt-1">
+                                    <small>Presets</small>
+                                    <div>
+                                        <p-selectbutton [options]="stateOptions" [(ngModel)]="selectedTheme"
+                                            optionLabel="label" optionValue="value" size="small" aria-labelledby="basic"
+                                            (onChange)="onThemeChange($event)" />
+                                    </div>
+                                </div>
+                                <div class="mt-1">
+                                    <small>Fonts</small>
+                                    <div>
+                                        <small style="font-size: 10px;">Font family</small>
+                                        <div class="h-[10px]"></div>
+                                        <p-selectbutton [options]="stateFontFamilyOptions" optionLabel="label"
+                                            optionValue="value" (onChange)="onChangeFont($event)"
+                                            [(ngModel)]="selectedFont" size="small" aria-labelledby="basic" />
+                                    </div>
+
+                                
+                                </div>
+                                <div class="mt-1">
+                                    <small>Sidebar color</small>
+                                    <div class="flex items-center gap-1">
+                                        <p-toggleswitch class="flex" [(ngModel)]="selectedModeSidebar" (onChange)="changeSideBarColor($event)"/>
+                                        <small>(Trắng/Đen)</small>
+                                    </div>
+
+                                </div>
+                                <div class="mt-1">
+                                    <small>Mode (light/dark)</small>
+                                    <div class="flex items-center gap-1">
+                                        <p-toggleswitch class="flex"  [(ngModel)]="selectedDarkMode" (onChange)="changeDarkMode($event)"/>
+                                        <small>(Sáng/Tối)</small>
+                                    </div>
+                                </div>
+
+                                <div class="mt-1">
+                                    <small>Navigation layout position</small>
+                                    <div>
+                                        <p-selectbutton [options]="stateNavLayoutOptions" (onChange)="onChangeNavLayout($event)" optionLabel="label"
+                                            optionValue="value" size="small" aria-labelledby="basic" />
+                                    </div>
+                                </div>
+
+                                <div class="mt-1">
+                                    <small>New UI/UX</small>
+                                    <div>
+                                        <p-selectbutton [options]="stateTypeOptions" (onChange)="onChangeNewUi($event)" [(ngModel)]="selecteNewUi" optionLabel="label"
+                                            optionValue="value" size="small" aria-labelledby="basic" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li> -->
+                            <li class="li-topbar sm:relative flex items-center">
+                                <div class="text-[12px] text-white">{{username}}</div>
+                            </li>
+                            <li class="li-topbar sm:relative flex items-center">
+                                <button (click)="languageMenu?.toggle($event)"
+                                    class="all-unset inline-block bg-transparent border-none p-0 text-inherit  font-inherit text-left cursor-pointer">
+                                    <img src="../../../../../assets/images/lang/vn.png" class="w-[2.2rem] rounded-[2px]"
+                                        alt="">
+                                </button>
+                            </li>
+                            <li class="li-topbar sm:relative" *ngIf="!isMobile">
+                                <button
+                                    class="w-[30px] h-[30px] flex items-center justify-center rounded-full transitions duration-200 hover:bg-[#e0e0e04a] all-unset  bg-transparent border-none p-0 text-white text-[18px] font-inherit text-left cursor-pointer">
+                                    <i class="bi bi-bell"></i>
+                                </button>
+                            </li>
+                            <li class="li-topbar sm:relative">
+                                <button (click)="profileMenu?.toggle($event)"
+                                    class="all-unset inline-block bg-transparent border-none p-0 text-inherit font-inherit text-left cursor-pointer">
+                                    <div
+                                        class="w-[2.2rem] h-[2.2rem] p-[5px] rounded-full overflow-hidden flex items-center justify-center bg-gray-200">
+                                        <img src="../../../../../assets/images/logo64.ico" alt="avatar"
+                                            class="w-[30px] h-[30px] object-contain bg-white" />
+                                    </div>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <app-account-profile [isVisible]="layoutVm?.isShowPopUp" *ngIf="layoutVm?.isShowPopUp"
+            (onClose)="onHide($event)" [headerTitle]="headerTitleDialog"></app-account-profile>
+    </ng-container>
+</ng-container>
+
+<app-am-pmenu #profileMenu [items]="userItems"></app-am-pmenu>
+<!-- <app-am-pmenu #languageMenu [items]="languageItems"></app-am-pmenu> -->
+<p-menu #languageMenu [model]="languageItems" [popup]="true" styleClass="w-40 min-w-[10px]">
+    <ng-template pTemplate="item" let-item>
+        <a pRipple class="flex items-center gap-1 p-1 cursor-pointer">
+            <img *ngIf="item.image" [src]="item.image" class="w-[20px]" />
+
+            <i *ngIf="item.icon" [ngClass]="item.icon" class="text-[var(--color-a-menu)]"></i>
+
+            <span>{{ item.label }}</span>
+        </a>
+    </ng-template>
+</p-menu>
+
+<!-- <ng-template #customItem let-item>
+  <a pRipple class="flex items-center p-menu-item-link">
+    <span class="p-menu-item-icon mr-2">
+      <ng-container [ngSwitch]="item.icon">
+        <svg *ngSwitchCase="'en'" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+
+        <svg *ngSwitchCase="'cn'" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="4" y="4" width="16" height="16"></rect>
+        </svg>
+
+        <svg *ngSwitchCase="'vn'" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2 12h20"></path>
+        </svg>
+      </ng-container>
+    </span>
+
+    <span class="p-menu-item-label">{{ item.label }}</span>
+  </a>
+</ng-template> -->

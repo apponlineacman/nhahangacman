@@ -1,0 +1,62 @@
+<ng-container *ngIf="dataVm$| async as createOrder">
+
+    <div class="bg-gray-200 h-[100dvh] flex flex-col gap-2">
+
+        <div class="h-[48px] sticky top-[env(safe-area-inset-top)] w-full px-3 py-3 bg-white flex items-center mb-[5px]">
+            <div class="flex justify-between w-full items-center">
+                <div class="flex">
+                    <span><i class="pi pi-chevron-left text-[18px]!" (click)="handleBack()"></i></span>
+                    <h2 class="font-bold ml-[2px]">Danh sách đơn hàng</h2>
+                </div>
+
+                <div>
+
+                    <i class="pi pi-refresh text-[18px]!" (click)="reloadTempOrder()"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-[calc(100dvh_-_48px)] overflow-auto px-3 py-3 bg-white rounded-[10px] mb-3 "
+            style="-webkit-overflow-scrolling: touch;">
+            <ng-container *ngFor="let cart of createOrder.cartList; let i = index;trackBy: trackById">
+                <ng-container *ngIf="i <= 200">
+                    <div class="flex gap-2 mt-4 relative" (click)="selectTab(cart)">
+                        <span class="close-icon" (click)="close(cart, $event)">x</span>
+                        <div class="flex-shrink-0">
+                            <img src="../../../../../../../assets/images/money_paper.png" alt="" class="w-[50px]">
+                        </div>
+                        <div class="flex justify-between w-full items-start">
+                            <div class="flex-1 min-w-0">
+                                <h3 class="truncate text-[14px] font-bold">
+                                    {{cart.code}}
+                                </h3>
+                                <div class="text-[12px] font-bold mt-2 line-clamp-1">{{cart?.customer?.TEN_VT}}</div>
+                                <div class="text-[12px] text-gray-500 line-clamp-1 ">
+                                    {{getProductNameChain(cart?.items)}}
+                                </div>
+                            </div>
+                            <div class="ml-3 whitespace-nowrap text-blue-600">
+                                {{cart?.TONGTIEN | formatCurrency}}
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+            </ng-container>
+        </div>
+    </div>
+    <app-confirm-modal #confirmModal headerTitle="Hủy hóa đơn" (onSubmit)="onClose()" [content]="content">
+
+        <div>
+
+            <app-am-input (modelChange)="changeNoteInvoice($event)" [inputValue]="noteOrder" inputType="text"
+                placeholder="Ghi chú" classNames="w-full"></app-am-input>
+
+            <small *ngIf="errorMesage!=''" class="text-red-400">
+                <span class="flex mt-1">
+                    <i class="pi pi-info-circle mr-1"></i>
+                    {{errorMesage}}
+                </span>
+            </small>
+        </div>
+    </app-confirm-modal>
+</ng-container>

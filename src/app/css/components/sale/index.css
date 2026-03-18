@@ -1,0 +1,7 @@
+@import "./category/index.css";
+
+@layer utilities {
+  .title-module  {
+    @apply  text-lg font-normal font-medium mb-2;
+  }
+}

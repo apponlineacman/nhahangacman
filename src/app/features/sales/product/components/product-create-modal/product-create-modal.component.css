@@ -1,0 +1,34 @@
+
+::ng-deep .p-dialog-content {
+    /* overflow-y: visible; */
+    overflow-y: auto;
+}
+
+::ng-deep .cus_dropdown .p-select-dropdown{
+    width: 2rem !important;
+}
+
+::ng-deep .my-button .p-button {
+    width: 100%;
+}
+
+.acm-image-lg
+ {
+    --acm-image-font-size: 1.4rem;
+    --acm-image-line-height: 1.6rem;
+    --acm-image-size: 11rem;
+    --acm-image-icon-font-size: 3.8rem;
+}
+
+.acm-image {
+    width: var(--acm-image-size);
+    height: var(--acm-image-size);
+}
+
+@media screen and (max-width: 768px) {
+    .acm-image {
+    width: 9rem;
+    height: 9rem;
+}
+    
+}

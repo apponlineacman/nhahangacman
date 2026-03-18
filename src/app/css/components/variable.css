@@ -1,0 +1,80 @@
+:root {
+  --primary-color: #3F51B5;
+  /* --primary-text-color: #ffffff;
+  --sidebar-top-start-bg-color: #b93535;
+  --sidebar-top-end-bg-color: #f3b73d;
+  --sidebar-anchor-color: #ffffff;
+  --menuitem-active-color: #B3600D;
+  --menuitem-badge-bg-color: #FEB10F;
+  --menuitem-badge-text-color: #333333;
+  --horizontal-topbar-text-color: #ffffff;
+  --horizontal-topbar-text-hover-color: #ACDAEB;
+
+  --font-family: "Roboto", "Source Sans Pro", "Helvetica Neue", sans-serif;
+  --font-size: 14px;
+  --border-radius: 2px;
+  --divider-color: #f8f8f8c6;
+
+  --transition-duration: 0.3s;
+  --animation-duration: 0.4s;
+  --animation-timing: cubic-bezier(0.05, 0.74, 0.2, 0.99);
+
+  --overlay-shadow: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12); */
+
+
+  /* layout */
+  --shadow-sidebar: 0px 4px 20px #cacaca;
+  --shadow-topbar: 0px 2px 8px #cacaca;
+  --hover-color: #f00000;
+  /* --hover-color: #f5ece7; */
+
+  --border-color: #e5e7eb;
+  --main-layout-color: #f3f4f6;
+  /* dashboard */
+  --ac-info-subtitle: #dcf4f3;
+  --ac-info-rbg: #4ECCC2;
+  --ac-purple-100: #E6E6FA
+    /*  */
+    --color-a-menu: #4B5563;
+  --hover-li-menu: #487FFF;
+  --menu-nested-color: #E4F1FF;
+
+  /* --font-family: 'Poppins, sans-serif;' */
+  /* --acm-body-font-family: Inter, sans-serif; */
+  /* --acm-body-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; */
+  /* --acm-body-font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; */
+  /* --acm-body-font-family: 'Poppins',  -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; */
+  --acm-body-font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* --font-family: Inter, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; */
+  --acm-body-font-size: '13px';
+
+
+
+  /* sidebar */
+  --acm-sidenav-width : 280px;
+  --acm-topbar-height: 50px;
+  --acm-footer-height: 35.5px;
+}
+
+.light {
+  --acm-sidenav-background: rgb(4 59 123 / .95);
+  --acm-sidenav-section-divider-color: rgb(255 255 255 / .12);
+  --acm-sidenav-item-color: rgb(255 255 255);
+  --acm-sidenav-item-background-active: #0088FF;
+  --acm-sidenav-sidenav-subheading-color: rgb(185 197 255);
+  --acm-sidenav-item-icon-close: #E6E3E3;
+
+  /* topbar */
+  --acm-topbar-border-left-color: #595959;
+  --acm-breadcrumb-background: rgb(231 231 231 / .90);
+
+  /* dashboard */
+  --acm-foreground-hint-text-rgb: rgb(107 114 128);
+
+
+  --acm-background-background: #F3F4F6;
+
+  /* shadow */
+  --acm-card-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
+}

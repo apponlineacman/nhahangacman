@@ -1,0 +1,11 @@
+/* .viewport {
+  height: calc(100dvh-64px);
+  width: 100%;
+} */
+
+.scroll-are {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+
+}

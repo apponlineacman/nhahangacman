@@ -1,0 +1,130 @@
+<ng-container *ngIf="dataVm$| async as orderVm">
+            <ng-container *ngIf="dataKeygaimVm$ | async as keyGaimVm">
+    <!-- h-[calc(100dvh_-_40px_-_var(--acm-topbar-height))] -->
+    <div class="block">
+        <app-breadcrumb icon="bi bi-receipt" title="Quản lý hóa đơn">
+        </app-breadcrumb>
+        <div class="flex flex-col gap-5">
+            <div class="flex flex-col h-[50px]">
+                <div class="flex p-[2px] border border-gray-200 gap-1">
+
+                    <div class="basis-[47%]  border-r border-gray-200">
+                        <span class="font-semibold text-[13px]">Tổng số: </span><span
+                            class="font-bold text-blue-600 text-[16px]!">{{orderVm?.totalOrderMobile}}</span>
+
+                    </div>
+
+                    <div class=" basis-[53%] ">
+                        <span class="font-semibold text-[13px]">Tổng tiền: </span> <span
+                            class="font-bold text-blue-600 text-[16px]!">{{orderVm.getSumFilteredData |
+                            formatCurrency}}</span>
+                    </div>
+
+                </div>
+                <div class="flex gap-1 items-end h-[50px] py-3 mb-1 mt-[25px]">
+                    <!-- <div class="flex flex-col">
+                        <span class="mr-1 text-[14px]">Năm</span>
+                        <app-am-select [options]="years" [modelValue]="defaultYear" appendTo="body"
+                            (onChange)="onChange($event, 'year')" optionLabel="name" size="small" classNames="w-20" />
+                    </div> -->
+                   <div class="basis-[47%]">
+                        <span class="ml-1 text-[13px]">Tìm kiếm</span>
+
+                        <app-am-input inputType="text" placeholder="Số hđ, tên kh, mst ..." [inputValue]="searchText"
+                            (modelChange)="onChangeSearch($event)" classNames="w-full">
+                        </app-am-input>
+                    </div>
+                    <div class="flex flex-col basis-[53%]">
+                        <span class="ml-1 text-[13px]">Thời gian</span>
+                        <p-datepicker [(ngModel)]="rangeDates" selectionMode="range" class="time-range"
+                            [readonlyInput]="true" (ngModelChange)="onChangeDate($event)" dateFormat="dd/mm/yy"
+                            [size]="'small'" />
+
+                        <!-- <app-am-select [options]="filterBy" [modelValue]="defaultFilterBy"
+                            (onChange)="onChange($event, 'filterBy')" optionLabel="name" size="small" /> -->
+                    </div>
+                   
+                </div>
+            </div>
+            <!-- h-[calc(100dvh_-_40px_-_var(--acm-topbar-height))] -->
+            <div class="mt-[20px] py-3 mb-3" style="-webkit-overflow-scrolling: touch;">
+                <cdk-virtual-scroll-viewport itemSize="100" class="h-[calc(100dvh_-_44px_-_50px_-_60px)]"
+                    *ngIf="orderVm.orderListMobile.length " appInfinityScroll [scrollThreshold]="200"
+                    [isLoading]="orderVm.getOrderLoading" (scrolled)="onSrcolldFn($event)" #scrollContainer>
+                    <div *cdkVirtualFor="let order of orderVm.orderListMobile;let i = index"
+                        class="flex gap-2 flex-col relative border border-1 border-[#DEDEDE] bg-white px-3 py-3 rounded-[5px]"
+                        [ngClass]="{'mt-3': i!=0}">
+                        <div class="flex gap-2">
+                            <div class="flex-shrink-0 flex items-center flex-col">
+                                <img src="../../../../../../../assets/images/invoice-svgrepo-com.svg" alt=""
+                                    class="w-[30px]"  (click)="keyGaimVm?.sudungMtt=='1'?showPopup(order?.SHOP_ID):null">
+                                     <i *ngIf="keyGaimVm?.sudungMtt!='1'" class="pi pi-trash text-red-500 cursor-pointer text-[#006FCC] mt-[5px] mr-[2px]" title="Hủy hóa đơn"
+                            (click)="onShowModal(order)"></i>
+                            </div>
+                            <div class="flex justify-between w-full items-start" (click)="goToDetail(order)">
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="text-[14px] font-bold word-wrap">
+                                        <span class="">{{i+1}}. </span> {{order?.TEN_VT}}
+                                    </h3>
+                                    <div class="text-[12px] text-gray-500 font-semibold  line-clamp-1"
+                                        *ngIf="order?.MST">
+                                        MST: {{order?.MST}}
+                                    </div>
+                                    <div class="text-[12px] text-gray-500 font-semibold line-clamp-1">
+                                        <span>Ký hiệu: {{order?.MAUFULLHD}}{{order?.KYHIEU_HD}}</span>
+                                        <span> - {{order?.SO_HD}}</span>
+                                        <span> - {{order?.NGAY | date:'dd/MM/yyyy'}}</span>
+                                    </div>
+
+                                    <div class="flex justify-between">
+                                        <div class="text-[12px] text-gray-500 font-semibold line-clamp-1">
+                                            <span>Gửi CQT: <i class="pi pi-check-circle text-[13px] text-blue-600"
+                                                    *ngIf="order?.TCT"></i> <i
+                                                    class="fa-regular fa-square text-[13px] text-blue-600"
+                                                    *ngIf="!order?.TCT"></i></span>
+                                            <span> - Khóa sổ: <i class="pi pi-check-circle text-[13px] text-blue-600"
+                                                    *ngIf="order?.KHOA_SO"></i> <i
+                                                    class="fa-regular fa-square text-[13px] text-blue-600"
+                                                    *ngIf="!order?.KHOA_SO"></i></span>
+                                        </div>
+
+                                        <div class="whitespace-nowrap text-blue-600 font-bold text-[18px]">
+                                            {{order?.TONG_TIEN | formatCurrency}}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- <div class="flex justify-between items-end">
+                            <div class="whitespace-nowrap text-gray-600 text-[10px] italic opacity-0">
+                                {{order?.NGAY | date:'dd/MM/yyyy'}}
+                            </div>
+                            <div class="whitespace-nowrap text-blue-600 font-bold text-[18px]">
+                                {{order?.TONG_TIEN | formatCurrency}}
+                            </div>
+                        </div> -->
+
+                    </div>
+                </cdk-virtual-scroll-viewport>
+                <div *ngIf="orderVm.orderListMobile?.length<=0">
+                    <div
+                        class="flex gap-2 flex-col mt-3 justify-center text-center relative border border-1 border-[#DEDEDE] bg-white px-3 py-3 rounded-[5px]">
+                        Không có dữ liệu
+                    </div>
+                </div>
+            </div>
+            <div class="h-[10px]"></div>
+        </div>
+
+    </div>
+    <app-order-detail-mobile [isVisible]="isVisible" (onClose)="onHide($event)"
+        (onSearchData)="getInvoiceList()"></app-order-detail-mobile>
+    <app-print-popup [isVisible]="isVisiblePrintPopup" (onClose)="onClosePrintPopup()"></app-print-popup>
+    </ng-container>
+</ng-container>
+
+    <app-confirm-modal #confirmModal headerTitle="Hủy hóa đơn" (onSubmit)="handleDeleteOrder()" content="<span class=''>Bạn có chắc chắn muốn hủy hóa đơn: <span
+            class='text-red-500'>{{itemToDelete?.SO_HD}} </span> này không ?</span>" />

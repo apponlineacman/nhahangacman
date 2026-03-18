@@ -1,0 +1,16 @@
+<div class="header-section p-4 pl-7 pr-7 bg-white w-full">
+    <div class="flex items-center h-full justify-between flex-wrap">
+        <div class="flex items-center">
+            <span class="cursor-pointer icon-left hover:text-blue-500" [routerLink]="routerLink"><i
+                    class="pi pi-arrow-left text-xl "></i></span>
+            <div class="ml-2">
+                <span class="text-md font-semibold text-md">{{title}}</span>
+                <p class="text-sm mb-2">{{content}}</p>
+            </div>
+        </div>
+        <div>
+            <app-am-button icon="pi pi-youtube" (onClick)="click()" label="Xem phim hướng dẫn"
+                serverity="success" size="small" />
+        </div>
+    </div>
+</div>

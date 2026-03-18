@@ -1,0 +1,128 @@
+<ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+    <ng-container *ngIf="dataCategoryVm$ | async as categoryVm">
+        <app-am-dialog [headerTitle]="headerTitle" [isDraggble]="false" [dialogStyle]="dialogStyle" position="center"
+            [visible]="isVisible" (visibleChange)="onHide($event)">
+
+            <div class="wrap">
+                <form [formGroup]="cusCategoryForm" id="form_add_customer1" (ngSubmit)="onSubmit()">
+                    <div class="wrap-inner">
+                        <div class="">
+
+                            <div class="content-form">
+                                <div class="">
+                                    <div class="flex justify-between gap-3">
+                                        <div class="left_block_input flex-1">
+                                            <app-am-input-control label="ID" class="hidden"
+                                                formControlName="ID"></app-am-input-control>
+
+                                            <div class="flex flex-col flex-1 align-items-center mb-2">
+                                                <div
+                                                    class="form-group-row flex flex-col flex-1 align-items-center mb-2">
+                                                    <label for="tenNhom" class="label-input">Tên nhóm</label>
+                                                    <div class="flex-1">
+                                                        <app-am-input-control label="tenNhom"
+                                                            formControlName="tenNhom"></app-am-input-control>
+                                                        <small *ngIf="hasErrorInput('tenNhom', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập tên nhóm
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="form-group-row flex flex-col flex-1 align-items-center mb-2">
+                                                    <label for="tenNhom" class="label-input">Nhóm cha</label>
+                                                    <div class="flex-1">
+
+
+                                                        <app-select-level formControlName="parentGroup" [isProduct]="false"
+                                                            [isDisabled]="true" [options]="data"></app-select-level>
+
+                                                        <small *ngIf="hasErrorInput('parentGroup', 'required')"
+                                                            class="text-red-400">
+                                                            <span class="flex mt-1"> <i
+                                                                    class="pi pi-info-circle mr-1"></i>
+                                                                Bạn chưa nhập tên nhóm
+                                                            </span>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- end div -->
+                                        </div>
+
+
+                                        <div>
+                                            <!-- Khối ảnh ở day -->
+                                        </div>
+                                    </div>
+
+                                    <div>
+
+                                    </div>
+                                    <div>
+
+
+                                    </div>
+
+
+
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 pb-0 flex justify-end">
+                            <div class="flex gap-2">
+
+
+                                <ng-container *ngIf="fns['isDelete']">
+                                    <app-am-button *ngIf="categoryVm?.currentCategory?.ID" type="button"
+                                        icon="pi pi-trash" label="Xóa"
+                                        (click)="showConfirm(categoryVm?.currentCategory?.TEN_NHOM)"
+                                        serverity="danger" />
+                                </ng-container>
+
+                                <ng-container *ngIf="fns['isCreate'] || fns['isUpdate']">
+                                    <div style="width: 5rem;">
+                                        <app-am-button label="Lưu" icon="pi pi-check" class="my-button" type="button"
+                                            (onClick)="showConfirmModal()" classNames="w-full" serverity="primary" />
+                                    </div>
+                                </ng-container>
+
+                                <div style="width: 5rem;">
+                                    <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                        (onClick)="closeModal(false)" type="button" classNames="w-full"
+                                        [outline]="true" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </app-am-dialog>
+    </ng-container>
+
+
+    <p-dialog header="Xóa nhóm khách hàng" [modal]="true" [(visible)]="visible" [draggable]="false"
+        [style]="{ width: '29rem' }">
+        <span class="text-[16px]">Bạn có chắc chắn muốn xóa nhóm khách hàng:  <span
+                class="text-red-500">{{itemToDelete}} </span> này không?</span>
+
+        <div class="flex justify-end gap-2 mt-6">
+            <app-am-button icon="pi pi-trash" label="Xóa" (click)="handleDelete()" serverity="danger" />
+            <app-am-button label="Đóng" icon="pi pi-times" class="my-button" (click)="visible = false"
+                type="button" classNames="w-full" [outline]="true" />
+        </div>
+
+
+    </p-dialog>
+
+    <!-- <app-modal-search-mst [isVisibleV1]="isVisibleV1" (onClose)="close($event)"></app-modal-search-mst> -->
+
+    <app-confirm-modal #confirmModal [headerTitle]="popupTitle" (onSubmit)="onSubmit()" [content]="content" />

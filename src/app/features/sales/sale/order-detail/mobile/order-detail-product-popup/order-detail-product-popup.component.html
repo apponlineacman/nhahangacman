@@ -1,0 +1,150 @@
+<app-am-dialog [headerTitle]="headerTitle" [dialogStyle]="dialogStyle" [visible]="isVisible" [isDraggble]="false"
+    (visibleChange)="onHide($event)">
+    <ng-container *ngIf="dataVm$| async as createOrder">
+        <ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+            <ng-container *ngIf="item!=null">
+                <div
+                    class="px-3 py-3 h-[calc(100dvh_-_76px_-_var(--acm-topbar-height))] w-full overflow-y-auto z-100 no-select">
+                    <div class="">
+                        <!-- <div>
+                            <i class="pi pi-chevron-left" (click)="handleBack()"></i>
+                        </div> -->
+
+                        <div class="flex gap-2 items-start pb-5 pt-3">
+                            <div class="flex-shrink-0 w-[60px]">
+                                <img [src]="item?.IMAGE" (error)="onImageError($event)" class="w-full" />
+                            </div>
+
+                            <div class="flex-1">
+                                <div class="text-[18px] font-bold break-all leading-tight">
+                                    {{item.TEN}}
+
+                                </div>
+                                <div class="text-sm text-gray-600 mt-1">
+
+                                    <div class="text-lg font-semibold text-blue-500 mt-1">
+                                        {{item?.DON_GIA | formatCurrency}}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 flex gap-5 flex-1 flex-col pt-[7px]">
+                        <div class="flex justify-between">
+                            <span class="text-[13px] font-bold">Đơn vị tính</span>
+                            <div class="cell-dvt ">
+
+                                <span class="text-[12px] ">
+                                    <app-am-input inputType="text" [inputValue]="item?.DV_TINH" [disabled]="true"
+                                        classNames="px-2 w-[138px] h-[35px]" />
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <span class="text-[13px] font-bold flex flex-col">Số lượng </span>
+
+                            <p-inputNumber [showButtons]="true" [id]="item?.ID" [mode]="'decimal'" size="small"
+                                [min]="1" [max]="10000" class="small-input-number" [(ngModel)]="item.SO_LUONG_QD"
+                                [disabled]="true" [inputStyle]="{  'width': '138px' }" />
+                        </div>
+
+
+
+                        <div class="flex justify-between">
+                            <span class="text-[13px] font-bold">Đơn giá</span>
+
+                            <p-inputNumber size="small" inputId="price" [min]="1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="text-right" [(ngModel)]="item.DON_GIA" [disabled]="true"
+                                [inputStyle]="{ 'text-align': 'right', 'width': '138px' }"></p-inputNumber>
+                        </div>
+
+                        <div class="flex justify-between"
+                            *ngIf="((keyGaim?.tt == '133' || keyGaim?.tt == '200') && item?.TINH_CHAT == 1);">
+                            <span class="text-[13px] font-bold">Giảm giá
+
+                                <p-inputNumber inputId="salePrice" size="small"
+                                    class="text-right w-[52px]  text-[11px] input-salePrice" [locale]="'vi-VN'"
+                                    [(ngModel)]="saleRate" [disabled]="true"
+                                    [inputStyle]="{ 'text-align': 'right' , 'width': '20px'}" />%
+                            </span>
+                            <span>
+                                <div class="flex justify-start gap-1 items-center">
+                                    <p-inputNumber inputId="salePrice" size="small" class="text-right "
+                                        [locale]="'en-US'" [(ngModel)]="salePrice" [disabled]="true"
+                                        [inputStyle]="{ 'text-align': 'right', 'width': '138px'  }" />
+
+                                </div>
+                            </span>
+                        </div>
+
+
+
+                        <div class="flex justify-between">
+                            <span class="text-[13px] font-bold basis-[30%]">Thành tiền</span>
+
+                            <p-inputNumber size="small" inputId="totalPrice" [min]="1" [mode]="'decimal'"
+                                [useGrouping]="true" [disabled]="true" [locale]="'vi-VN'" [minFractionDigits]="0"
+                                [maxFractionDigits]="0" class="small-input-number text-right"
+                                [ngModel]="item?.THANH_TIEN"
+                                [inputStyle]="{ 'text-align': 'right','width': '138px'  }"></p-inputNumber>
+
+                        </div>
+
+                        <div class="flex justify-between">
+                            <span class="text-[13px] font-bold">Tính chất</span>
+                            <span>
+                                <app-am-select [options]="featureList" [disabled]="true"
+                                    classNames="select-feature bg-transparent w-[138px] text-[12px]! p-0"
+                                    appendTo="body" optionLabel="name"  [modelValue]="selectedDropDown">
+
+                                </app-am-select>
+                            </span>
+                        </div>
+
+
+                        <ng-container
+                            *ngIf="(keyGaim?.tt =='133' || keyGaim?.tt =='200') && keyGaim?.tsHd?.TSHD == '1'">
+                            <div class="flex justify-between">
+                                <span class="text-[13px] font-bold">Thuế suất</span>
+                                <span>
+                                    <div class="max-w-[138px] w-[138px]">
+                                        <div class="text-left flex items-center gap-2 text-[12px]!">
+                                            <app-am-select [options]="thueSuatDn" optionValue="value" appendTo="body" [disabled]="true"
+                                                classNames="select-thuesuat bg-transparent w-full text-[12px]! p-0 max-w-[138px] min-w-[138px] w-[138px]"
+                                                optionLabel="name" [modelValue]="item?.THUE_VATSP" />
+                                        </div>
+                                    </div>
+                                </span>
+                            </div>
+                        </ng-container>
+
+                        <div class="flex flex-col">
+                            <span class="text-[13px] font-bold">Ghi chú</span>
+                            <span>
+                                <app-am-textarea [cols]="30" [rows]="2" classNames="w-full mt-1"
+                                    [value]="item?.GHI_CHUSP?item.GHI_CHUSP:''" placeHolder="Ghi chú đơn hàng"
+                                    [disabled]="true">
+
+                                </app-am-textarea>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div
+                    class="min-h-[76px] fixed bottom-0 bg-white px-3 py-3 left-0 w-full rounded-tl-lg rounded-tr-lg shadow-md z-0 ">
+                    <div class="w-[10px]"></div>
+                    <button (click)="handleBack()"
+                        class="w-full bg-blue-500 text-white py-3 rounded-lg font-bold text-md hover:bg-blue-600 transition-colors">
+                        Quay lại
+                    </button>
+                    <div class="w-[10px]"></div>
+
+                </div> -->
+            </ng-container>
+        </ng-container>
+    </ng-container>
+</app-am-dialog>

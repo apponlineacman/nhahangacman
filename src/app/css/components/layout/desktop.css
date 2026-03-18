@@ -1,0 +1,81 @@
+@media screen and (min-width: 768px) {
+
+  /* màn hình no side bar */
+  .layout-wrapper.layout-static-inactive .layout-sidebar {
+    width: var(--acm-topbar-height);
+    transition: width 0.2s ease-out;
+  }
+
+  .layout-wrapper.layout-static-inactive .sidebar-header {
+    margin: 0px;
+    align-items: center;
+  }
+
+  .layout-wrapper.layout-static-inactive .sidenav-divider {
+    width: 35px;
+  }
+
+  .layout-wrapper.layout-static-inactive .menu-item-a-link {
+    justify-content: center;
+  }
+
+  .layout-wrapper.layout-static-inactive .layout-sidebar .menu-item-title {
+    height: 0;
+    padding: 0px !important;
+    opacity: 0;
+    display: none;
+  }
+
+  .layout-wrapper.layout-static-inactive .layout-sidebar .menu-item {
+    display: none;
+  }
+
+  .layout-wrapper.layout-static-inactive .layout-sidebar .menu-icon {
+    display: none;
+  }
+
+  .layout-wrapper.layout-static-inactive .layout-sidebar .nested-ul {
+    display: none;
+  }
+
+  .layout-wrapper.layout-static-inactive .layout-content-container {
+    margin-left: var(--acm-topbar-height);
+    transition: margin-left 0.2s ease-out;
+  }
+
+  .layout-wrapper.layout-static-inactive .layout-topbar {
+    left: var(--acm-topbar-height);
+    width: calc(100% - var(--acm-topbar-height));
+  }
+
+  /* màn hình có side bar */
+  .layout-wrapper.layout-static .layout-sidebar {
+    transition: width 0.2s ease-out;
+  }
+
+  .layout-wrapper.layout-static .layout-content-container {
+    margin-left: var(--acm-sidenav-width);
+    transition: margin-left 0.2s ease-out;
+  }
+
+  .layout-wrapper.layout-static .layout-topbar {
+    left: var(--acm-sidenav-width);
+    width: calc(100% - var(--acm-sidenav-width));
+  }
+
+  /* hover event màn hình */
+  .layout-wrapper.layout-hover-static .layout-sidebar {
+    transition: width 0.2s ease-out;
+  }
+
+  .layout-wrapper.layout-hover-static .layout-content-container {
+    margin-left: var(--acm-topbar-height);
+    transition: margin-left 0.2s ease-out;
+  }
+
+  .layout-wrapper.layout-hover-static .layout-topbar {
+    width: calc(100% - var(--acm-topbar-height));
+    left: var(--acm-topbar-height);
+  }
+
+}

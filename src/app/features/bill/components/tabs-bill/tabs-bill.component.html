@@ -1,0 +1,14 @@
+<div class="ac_tabs">
+    <ul class="flex gap-3 items-center flex-wrap justify-between">
+        <li class="" *ngFor="let tab of tabs">
+            <a  class="p-2 pt-0 text-gray-500 font-bold leading-[1.5] cursor-pointer inline-block text-[12px]" (click)="handleSelectTab(tab)" [ngClass]="{'active': tab.type==type}">{{tab.Name}}</a>
+        </li>
+
+        <li>
+                <app-am-button icon="pi pi-youtube" (onClick)="click()" label="Xem video hướng dẫn" serverity="primary" size="small"
+        class="mt-[5px]" />
+        </li>
+    </ul>
+    
+
+    </div>

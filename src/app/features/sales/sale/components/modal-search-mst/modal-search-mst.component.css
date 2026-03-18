@@ -1,0 +1,42 @@
+.icon-plus {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    font-size: 15px;
+    padding: 2px;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.wrap-avatar {
+    width: 9.9rem;
+    height: 9.9rem;
+    min-width: 9.9rem;
+    border-radius: 50%;
+    background-color: #f0f1f3;
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrap-avatar i {
+    font-size: 18px;
+}
+
+.label-input {
+    flex: 0 0 8rem;
+    max-width: 12rem;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+@media screen and (max-width: 768px) {
+    .label-input {
+        flex: 0 0 0;
+    }
+}
+
+::ng-deep .p-dialog-content {
+    overflow-y: visible;
+}

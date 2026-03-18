@@ -1,0 +1,36 @@
+
+@layer utilities {
+  .menu-item-a-link {
+    @apply px-[12px] py-[7px] pl-[6px] text-[15px] w-full flex items-center cursor-pointer transition-colors transition-shadow duration-300 text-[var(--acm-sidenav-item-color)] hover:bg-[var(--acm-sidenav-item-background-active)];
+  }
+
+  .menu-item-active {
+    @apply bg-[var(--acm-sidenav-item-background-active)] text-white rounded-[5px];
+  }
+
+  .menu-dropdown-active {
+    @apply rounded-[5px] text-white bg-[var(--acm-sidenav-item-background-active)];
+  }
+}
+
+.menu-item-active {
+  a,
+  i {
+    color: rgb(255, 255, 255) !important;
+  }
+}
+
+.black-sidebar{
+  background-color: black;
+  color: white;
+}
+
+
+/* .simplebar-content-wrapper {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.simplebar-content-wrapper::-webkit-scrollbar {
+  display: none !important;
+} */

@@ -1,0 +1,18 @@
+<app-am-dialog [headerTitle]="headerTitle" [dialogStyle]="dialogStyle" [visible]="isVisible" [isDraggble]="false"
+    (visibleChange)="onHide($event)">
+
+    <ng-container *ngIf="dataOrderVm$ | async as orderVm">
+        <div class="wrapper">
+            <ngx-extended-pdf-viewer 
+    zoomScale="page-fit"
+    [height]="'100%'"
+    [minHeight]="'100%'"
+            [showToolbar]="true"
+              [showSecondaryToolbarButton]="false" 
+                [base64Src]="orderVm?.getBase64Url" 
+                *ngIf="isVisible"
+                ></ngx-extended-pdf-viewer>
+        </div>
+
+    </ng-container>
+</app-am-dialog>

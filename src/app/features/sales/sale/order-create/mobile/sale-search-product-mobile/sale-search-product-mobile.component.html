@@ -1,0 +1,147 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+    <ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+        <div class="h-[100dvh]">
+            <div
+                class="h-[64px] sticky w-full top-[env(safe-area-inset-top)] px-4 py-3 flex justify-between items-center bg-white shadow-md gap-2 rounded-bl-lg rounded-br-lg ">
+                <span class="pi pi-angle-left basis-[5%]  text-[18px]! mr-1" (click)="handleBack()"></span>
+                <div class="basis-[85%]">
+                    <div class="relative h-[40px]">
+                        <app-am-input inputType="text" [isDefaultSize]="true" (modelChange)="onChangeSearch($event)"
+                            [inputValue]="searchOrder.searchParams['product']"
+                            classNames="w-full h-full focus:outline-none focus:ring-0 focus:border-transparent bg-gray-100 placeholder:text-[14px]"
+                            placeholder="Tên hàng hóa, mã hàng hóa">
+                        </app-am-input>
+                        <app-am-checkbox pTooltip="Hiện tồn kho" tooltipPosition="bottom"
+                            *ngIf="keyGaim?.tonKho?.isTonKho=='1'" [inputValue]="searchOrder.isCheckTonKho"
+                            class="absolute top-[8px] right-[3px] flex flex-col" (valueChange)="changeTonKho($event)">
+                        </app-am-checkbox>
+                    </div>
+                </div>
+                <div class="basis-[10%] flex justify-center items-center bg-gray-100 rounded-[5px]  h-[40px]">
+                    <i class="pi pi-qrcode"></i>
+                </div>
+            </div>
+
+
+            <ng-container *ngIf="searchOrder.isCheckTonKho==true && keyGaim?.tonKho?.isTonKho=='1'">
+                <div #scrollContainer *ngIf="searchOrder.completing && searchOrder.type=='product'"
+                    class="h-[calc(100dvh_-_64px)] px-4 py-3 mt-[env(safe-area-inset-top)] bg-white rounded-tl-lg rounded-tr-lg flex flex-col gap-3 mb-2 overflow-y-auto">
+                    <!-- tonkho - search -->
+                    <div class="fixed" *ngIf="searchOrder.suggestionsTonKho?.Data.length>0">
+                        <div class="">
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="searchOrder.searchParams && searchOrder.suggestionsTonKho?.Data.length ">
+                        <cdk-virtual-scroll-viewport itemSize="60"
+                            class="viewport h-[calc(100dvh_-_64px_-_25px)] mt-[25px]  scroll-are" appInfinityScroll
+                            [scrollThreshold]="150" (scrolled)="onSrcollSearchTonKho()"
+                            [isLoading]="searchOrder.isLoading">
+                            <div *cdkVirtualFor="let item of searchOrder.suggestionsTonKho.Data">
+                                <app-product-card-mobile
+                                    (onClick)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()"
+                                    [productCode]="item?.MA_VT" [productName]="item?.TEN_VT" [tonKho]="item?.SL_TON"
+                                    [isTonKho]="true" [item]="item" [productDvt]="item?.DV_TINH"
+                                    [productPrice]="item?.DON_GIA"></app-product-card-mobile>
+                            </div>
+                        </cdk-virtual-scroll-viewport>
+                    </ng-container>
+
+                    <div class="not-found text-center h-[60px] flex justify-center items-center shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)]"
+                        *ngIf="searchOrder.searchParams && searchOrder.suggestionsTonKho?.Data.length==0">
+                        Không tìm thấy kết quả nào hợp lý</div>
+                </div>
+                <div *ngIf="searchOrder.type=='product-all'"
+                    class="h-[calc(100dvh_-_64px)] px-4 py-3 pt-[env(safe-area-inset-top)] bg-white rounded-tl-lg rounded-tr-lg flex flex-col gap-3  mb-2 overflow-y-auto">
+                    <!-- tonkho -->
+                    <div class="fixed" *ngIf="searchOrder.suggestionsTonKho?.Data.length>0">
+                        <div class="">
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="searchOrder.productAllTonKho?.length">
+                        <cdk-virtual-scroll-viewport itemSize="60"
+                            class="viewport  h-[calc(100dvh_-_64px_-_25px)] mt-[25px] scroll-are" appInfinityScroll
+                            [scrollThreshold]="150" (scrolled)="onSrcolldFnTonKho()"
+                            [isLoading]="searchOrder.isLoading">
+                            <div *cdkVirtualFor="let item of searchOrder?.productAllTonKho">
+                                <app-product-card-mobile
+                                    (onClick)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()"
+                                    [item]="item" [productCode]="item?.MA_VT" [tonKho]="item?.SL_TON" [isTonKho]="true"
+                                    [productName]="item?.TEN_VT" [productDvt]="item?.DV_TINH"
+                                    [productPrice]="item?.DON_GIA"></app-product-card-mobile>
+                            </div>
+                        </cdk-virtual-scroll-viewport>
+                    </ng-container>
+
+                </div>
+
+            </ng-container>
+
+            <ng-container *ngIf="searchOrder.isCheckTonKho==false">
+                <div #scrollContainer *ngIf="searchOrder.completing && searchOrder.type=='product'"
+                    class="h-[calc(100dvh_-_64px)] px-4 py-3 bg-white mt-[env(safe-area-inset-top)] rounded-tl-lg rounded-tr-lg flex flex-col gap-3 mb-2 overflow-y-auto">
+                    <!--  search -->
+                    <div class="fixed" *ngIf="searchOrder.suggestions?.Data.length>0">
+                        <div class="">
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="searchOrder.searchParams && searchOrder.suggestions.Data.length ">
+                        <cdk-virtual-scroll-viewport itemSize="60"
+                            class="viewport  h-[calc(100dvh_-_64px_-_25px)] mt-[25px] scroll-are" appInfinityScroll
+                            [scrollThreshold]="150" (scrolled)="onSrcollSearch()" [isLoading]="searchOrder.isLoading">
+                            <div *cdkVirtualFor="let item of searchOrder.suggestions.Data">
+                                <app-product-card-mobile
+                                    (onClick)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()"
+                                    [productCode]="item?.NHOM+item?.MA_VT" [productName]="item?.TEN_VT" [item]="item"
+                                    [productDvt]="item?.DV_TINH"
+                                    [productPrice]="item?.DON_GIA"></app-product-card-mobile>
+                            </div>
+                        </cdk-virtual-scroll-viewport>
+                    </ng-container>
+                    <div class="not-found text-center h-[60px] flex justify-center items-center shadow-[0_1rem_2.5rem_rgba(0,0,0,0.25)]"
+                        *ngIf="searchOrder.searchParams && searchOrder.suggestions?.Data.length<=0">
+                        Không tìm thấy kết quả nào hợp lý</div>
+                </div>
+
+                <div *ngIf="searchOrder.type=='product-all'"
+                    class="h-[calc(100dvh_-_64px)] px-4 py-3 bg-white rounded-tl-lg rounded-tr-lg  flex flex-col gap-3 mb-2 overflow-y-auto">
+                    <!-- normal -->
+                    <div class="fixed">
+                        <div class="">
+                            <app-am-checkbox [inputValue]="isItemManyPrice" (valueChange)="handleChange($event)">
+                            </app-am-checkbox>
+                            <label for="" class="text-sm ml-[2px] text-gray-600">Cho phép tạo mỗi mã hàng 1 giá</label>
+                        </div>
+                    </div>
+
+                    <ng-container *ngIf="searchOrder.productsReady?.length">
+                        <cdk-virtual-scroll-viewport 
+                        [itemSize]="itemSize"
+                            class="viewport h-[calc(100dvh_-_64px_-_25px)] mt-[25px] scroll-are" appInfinityScroll
+                            [scrollThreshold]="150" (scrolled)="onSrcolldFn()" [isLoading]="searchOrder.isLoading">
+                            <div *cdkVirtualFor="let item of searchOrder.productsReady">
+                                <app-product-card-mobile
+                                    (onClick)="item.ID?(keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')?selectProductToTabQd(item,keyGaim?.tonKho?.isTonKho == '1'): selectProductToTab(item,keyGaim?.tonKho?.isTonKho == '1')):showPopUp()"
+                                    [item]="item" [productCode]="item?.NHOM+item?.MA_VT" [productName]="item?.TEN_VT"
+                                    [productDvt]="item?.DV_TINH"
+                                    [productPrice]="item?.DON_GIA"></app-product-card-mobile>
+                            </div>
+                        </cdk-virtual-scroll-viewport>
+                    </ng-container>
+
+                </div>
+
+            </ng-container>
+
+
+        </div>
+    </ng-container>
+</ng-container>

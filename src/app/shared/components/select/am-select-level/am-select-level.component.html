@@ -1,0 +1,19 @@
+<app-am-select [options]="options" [virtualScroll]="true" [lazy]="true" [panelStyle]="{width:'250px'}" [itemSize]="30"
+    (onLazyLoad)="loadData($event)" [optionLabel]="optionLabel" [size]="size" [placeholder]="placeholder"
+    appendTo="body" [classNames]="classNames" [modelValue]="modelValue" (ngModelChange)="selectChangeValue($event)"
+    (onClick)="handleClick()" [isFilter]="isFilter" [filterBy]="filterBy">
+
+    <ng-template let-option #itemTemplate>
+        <div [ngStyle]="{'padding-left.px': option.CAP * 6}" class="text-sm">
+            <ng-container *ngIf="option.USERNAME!='' && option.FULLNAME!=''">
+                {{option.USERNAME}} - {{ option.FULLNAME }}
+            </ng-container>
+            <ng-container *ngIf="option.USERNAME!='' && option.FULLNAME==''">
+                {{option.USERNAME}}
+            </ng-container>
+            <ng-container *ngIf="option.USERNAME=='' && option.FULLNAME!=''">
+                {{option.FULLNAME}}
+            </ng-container>
+        </div>
+    </ng-template>
+</app-am-select>

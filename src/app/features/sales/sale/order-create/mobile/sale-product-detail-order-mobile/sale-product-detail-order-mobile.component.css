@@ -1,0 +1,6 @@
+::ng-deep .small-input-number .p-inputtext {
+    width: 80px;
+}
+::ng-deep .input-salePrice .p-inputtext {
+    font-size: 11px;
+}

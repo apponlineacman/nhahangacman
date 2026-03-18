@@ -1,0 +1,777 @@
+/* ===================================================
+   PAYMENT POPUP COMPONENT
+   Nhất quán với theme #003264 của order screen
+   =================================================== */
+
+/* ===== OVERLAY ===== */
+.payment-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 30, 70, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== MODAL ===== */
+.payment-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 1200px;
+  max-width: 96vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0, 50, 100, 0.3);
+  animation: slideUp 0.25s cubic-bezier(0.34, 1.26, 0.64, 1);
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== HEADER ===== */
+.pay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 60px;
+  background: linear-gradient(135deg, #003264 0%, #0066cc 100%);
+  flex-shrink: 0;
+}
+
+.pay-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.pay-title-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.pay-title-block > i {
+  font-size: 22px;
+  opacity: 0.9;
+}
+
+.pay-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+}
+
+.pay-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #ffffff;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.pay-table {
+  font-weight: 600;
+  color: rgba(255,255,255,0.95);
+}
+
+.pay-sep { opacity: 0.5; }
+
+.pay-order {
+  background: rgba(255,255,255,0.15);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.pay-customer i { font-size: 12px; margin-right: 2px; }
+
+.pay-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pay-time {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pay-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+
+.pay-close-btn:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* ===== BODY ===== */
+.pay-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===== LEFT PANEL ===== */
+.pay-left {
+  width: 560px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e8eef3;
+  background: #f8fafc;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ===== SECTION TITLE ===== */
+.pay-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #003264;
+  padding: 14px 16px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pay-section-title i {
+  color: #0066cc;
+  font-size: 14px;
+}
+
+.item-badge {
+  margin-left: auto;
+  background: #0066cc;
+  color: white;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ===== ITEMS LIST ===== */
+.pay-items-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 8px;
+}
+
+.pay-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  margin-bottom: 4px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e8eef3;
+  transition: border-color 0.15s;
+}
+
+.pay-item:hover {
+  border-color: #b3d4f5;
+}
+
+.pay-item-index {
+  width: 30px;
+  height: 22px;
+  flex-shrink: 0;
+  background: #e8f0fb;
+  color: #0066cc;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pay-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-item-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pay-item-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+  display: flex;
+  gap: 6px;
+}
+
+.pay-item-note {
+  color: #f59e0b;
+  i { font-size: 10px; }
+}
+
+.pay-item-qty {
+  width: 40px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+}
+
+.pay-item-price {
+  width: 90px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pay-item-total {
+  width: 100px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0066cc;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== SUMMARY ===== */
+.pay-summary {
+  padding: 12px 16px;
+  border-top: 1px solid #e8eef3;
+  background: white;
+  flex-shrink: 0;
+}
+
+.pay-sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #475569;
+  margin-bottom: 7px;
+}
+
+.pay-sum-row.discount span:first-child { color: #64748b; font-size: 13px; }
+.pay-sum-row .red { color: #ef4444; font-weight: 600; }
+
+.pay-sum-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 8px 0;
+}
+
+.pay-sum-row.total {
+  font-size: 15px;
+  font-weight: 700;
+  color: #003264;
+  margin-bottom: 0;
+}
+
+.total-num {
+  color: #0088ff;
+  font-size: 18px;
+}
+
+/* ===== RIGHT PANEL ===== */
+.pay-right {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;        /* ← đổi từ overflow-y: auto thành hidden */
+  padding: 0;
+}
+
+/* Phần trên scroll được */
+.pay-right-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 0 8px;
+}
+
+/* Phần dưới cố định */
+.pay-right-bottom {
+  flex-shrink: 0;
+  padding: 0;
+  border-top: 1px solid #e8eef3;
+  background: white;
+  margin-bottom: 15px;
+}
+
+/* ===== PAYMENT METHODS ===== */
+.pay-methods {
+  display: flex;
+  gap: 10px;
+  padding: 0 16px 4px;
+  flex-wrap: wrap;
+}
+
+.pay-method-btn {
+  flex: 1;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pay-method-btn i {
+  font-size: 22px;
+  color: #94a3b8;
+  transition: color 0.2s;
+}
+
+.pay-method-btn:hover {
+  border-color: #93c5fd;
+  background: #f0f7ff;
+  color: #0066cc;
+}
+
+.pay-method-btn:hover i {
+  color: #0066cc;
+}
+
+.pay-method-btn.active {
+  border-color: #0066cc;
+  background: #eff6ff;
+  color: #0066cc;
+}
+
+.pay-method-btn.active i {
+  color: #0066cc;
+}
+
+/* ===== QR SECTION ===== */
+.pay-qr-section {
+  margin: 12px 16px 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  animation: fadeIn 0.2s ease;
+}
+
+.qr-placeholder {
+  flex-shrink: 0;
+}
+
+.qr-box {
+  width: 140px;
+  height: 140px;
+  border: 2px dashed #93c5fd;
+  border-radius: 12px;
+  background: #f0f7ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.qr-box i {
+  font-size: 48px;
+  color: #93c5fd;
+}
+
+.qr-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.qr-amount {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0066cc;
+}
+
+.bank-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.bank-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bank-label {
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.bank-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ===== CASH SECTION ===== */
+.pay-cash-section {
+  animation: fadeIn 0.2s ease;
+}
+
+.cash-input-wrapper ::ng-deep input,
+.cash-input-wrapper ::ng-deep .am-input {
+  width: 550px;
+  height: 48px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #003264;
+  text-align: right;
+  outline: none;
+  box-sizing: border-box;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: inherit;
+  margin-left: 15px;
+}
+
+.cash-input-wrapper ::ng-deep input:focus,
+.cash-input-wrapper ::ng-deep .am-input:focus {
+  border-color: #0066cc;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+}
+
+.cash-input-wrapper ::ng-deep input::placeholder {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+
+/* Gợi ý mệnh giá */
+.cash-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px 0;
+}
+
+.cash-suggest-btn {
+  padding: 6px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cash-suggest-btn:hover {
+  border-color: #0066cc;
+  color: #0066cc;
+  background: #f0f7ff;
+}
+
+/* Tiền thừa */
+.change-display {
+  margin: 12px 16px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.change-display.positive {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+}
+
+.change-display.negative {
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+}
+
+.change-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.change-display.positive .change-label { color: #15803d; }
+.change-display.negative .change-label { color: #ea580c; }
+.change-display.positive .change-label i { color: #22c55e; }
+.change-display.negative .change-label i { color: #f97316; }
+
+.change-amount {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.change-display.positive .change-amount { color: #15803d; }
+.change-display.negative .change-amount { color: #ea580c; }
+
+/* ===== CARD SECTION ===== */
+.pay-card-section {
+  margin: 12px 16px 0;
+  animation: fadeIn 0.2s ease;
+}
+
+.card-notice {
+  border: 2px dashed #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-notice i {
+  font-size: 36px;
+  color: #3b82f6;
+}
+
+.card-notice p {
+  color: #475569;
+  font-size: 14px;
+  margin: 0;
+}
+
+.card-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1d4ed8;
+  margin-top: 4px;
+}
+
+/* ===== NOTE ===== */
+.pay-note-section {
+  padding: 0 16px;
+}
+
+.pay-note-input {
+  width: 100%;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #374151;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.pay-note-input:focus {
+  border-color: #6366f1;
+}
+
+.pay-note-input::placeholder { color: #94a3b8; }
+
+/* ===== TOTAL BLOCK ===== */
+.pay-total-block {
+  margin: 12px 16px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #003264 0%, #0066cc 100%);
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pay-total-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+}
+
+.pay-total-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+}
+
+.pay-total-value span {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-left: 4px;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.pay-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.pay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.pay-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.pay-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pay-btn-pdf {
+  background: #f1f5f9;
+  color: #ef4444;
+  border: 1px solid #e2e8f0;
+}
+
+.pay-btn-pdf:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.pay-btn-print {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.pay-btn-print:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.pay-btn-confirm {
+  flex: 1;
+  background: linear-gradient(90deg, #0066cc 0%, #0099ff 100%);
+  color: white;
+  font-size: 14px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 14px rgba(0, 102, 204, 0.35);
+}
+
+.pay-btn-confirm:hover:not(:disabled) {
+  background: linear-gradient(90deg, #0055aa 0%, #0088ee 100%);
+  box-shadow: 0 6px 20px rgba(0, 102, 204, 0.45);
+}
+
+.processing-spin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== SCROLLBAR ===== */
+.pay-items-list::-webkit-scrollbar,
+.pay-right::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pay-items-list::-webkit-scrollbar-track,
+.pay-right::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pay-items-list::-webkit-scrollbar-thumb,
+.pay-right::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.pay-items-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted, #999);
+  border-bottom: 1px solid var(--border, #eee);
+  margin-bottom: 2px;
+    padding: 6px 10px;        /* ← khớp với padding của .pay-item (9px 10px) */
+  gap: 8px;   
+}
+
+/* Dùng lại layout của .pay-item để căn cột khớp */
+.pay-items-header .pay-item-index { width: 30px; flex-shrink: 0; }
+.pay-items-header .pay-item-info  { flex: 1; }
+.pay-items-header .pay-item-qty   { width: 40px; flex-shrink: 0; text-align: left; }
+.pay-items-header .pay-item-price { width: 90px; flex-shrink: 0; text-align: center; }
+.pay-items-header .pay-item-total { width: 100px; flex-shrink: 0; text-align: center; }

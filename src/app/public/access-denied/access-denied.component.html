@@ -1,0 +1,59 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-gray-100">
+  <div
+    class="bg-slate-800/60 border border-white/10 rounded-2xl shadow-2xl p-10 max-w-4xl w-[90%] grid md:grid-cols-2 gap-10 items-center backdrop-blur-md">
+    
+    <!-- Text section -->
+    <div>
+      <div class="flex items-center gap-4 mb-4">
+        <div class="text-4xl font-extrabold bg-gradient-to-r from-rose-400 to-indigo-400 bg-clip-text text-transparent">403</div>
+        <h1 class="text-2xl font-bold">Truy cập bị từ chối</h1>
+      </div>
+
+      <p class="text-gray-400 mb-6 leading-relaxed">
+        Bạn không có quyền truy cập vào trang này.  
+        Vui lòng liên hệ quản trị viên nếu bạn cho rằng đây là sai sót.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <!-- <button
+          routerLink="/"
+          class="px-5 py-2 rounded-xl font-semibold bg-gradient-to-r from-rose-500 to-indigo-500 hover:opacity-90 transition">
+          🏠 Về trang chủ
+        </button> -->
+
+        <button
+          (click)="goBack()"
+          class="px-5 py-2 rounded-xl font-semibold border border-white/10 hover:bg-white/10 transition cursor-pointer">
+          ↩️ Quay lại
+        </button>
+      </div>
+
+      <div class="mt-6 text-sm text-gray-500">
+        Mã trạng thái: <code class="text-rose-400">403 Forbidden</code>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="flex justify-center">
+      <div
+        class="relative w-48 h-48 md:w-56 md:h-56 rounded-full bg-gradient-to-tr from-rose-500/30 to-indigo-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(0,0,0,0.4)] rotate-[-10deg] hover:rotate-0 hover:scale-105 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-28 h-28 drop-shadow-lg">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ff9b9b" />
+              <stop offset="1" stop-color="#6366f1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 4c7 0 12 4 12 4v8l.1 2.6C45 21 42 24 36 26c-3 1-4 1-4 1s-1 0-4-1c-6-2-9-5-8.1-7.4L20 16V8s5-4 12-4z"
+            fill="url(#g)" />
+          <path d="M14 24c3 12 18 18 18 18s15-6 18-18v12c0 11-9 20-20 20S14 47 14 36V24z" fill="rgba(0,0,0,0.06)" />
+          <g transform="translate(20,24)">
+            <rect x="10" y="8" width="12" height="10" rx="2" ry="2" fill="#0b1220" />
+            <path d="M16 8v-4a4 4 0 1 1 8 0v4" fill="none" stroke="white" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>

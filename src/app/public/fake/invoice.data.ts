@@ -1,0 +1,228 @@
+export const invoices = [
+    { categoryId: 1, id: 1, xmlUrl: '../../../assets/mau/mau/mau01/hoadon.xml', xslUrl: '../../../assets/mau/mau/template/layout1.xsl', name: 'Loai 1 GTGT', imageUrl: '../../../../../assets/resources/images/mau3.png' },
+    { categoryId: 1, id: 2, xmlUrl: '../../../assets/mau/mau/mau01/hoadon.xml', xslUrl: '../../../assets/mau/mau/template/layout2.xsl', name: 'Loai 2 GTGT', imageUrl: '../../../../../assets/resources/images/mau3.png' },
+    { categoryId: 1, id: 3, xmlUrl: '../../../assets/mau/mau/mau01/hoadon.xml', xslUrl: '../../../assets/mau/mau/template/layout3.xsl', name: 'Loai 3 GTGT', imageUrl: '../../../../../assets/resources/images/mau3.png' },
+    { categoryId: 2, id: 4, xmlUrl: '../../../assets/mau/mau/mau01/hoadon.xml', xslUrl: '../../../assets/mau/mau/template/layout1.xsl', name: 'Loai 1 BH', imageUrl: '../../../../../assets/resources/images/mau3.png' },
+    { categoryId: 2, id: 5, xmlUrl: '../../../assets/mau/mau/mau01/hoadon.xml', xslUrl: '../../../assets/mau/mau/template/layout2.xsl', name: 'Loai 2 BH', imageUrl: '../../../../../assets/resources/images/mau3.png' },
+    { categoryId: 2, id: 6, xmlUrl: '../../../assets/mau/mau/mau01/hoadon.xml', xslUrl: '../../../assets/mau/mau/template/layout3.xsl', name: 'Loai 3 BH', imageUrl: '../../../../../assets/resources/images/mau3.png' },
+
+    //xml tra cứu cơ
+    { categoryId: 1, id: 10, xmlUrl: './mau/mau01/xmlTraCuu.xml', xslUrl: './mau/mau01/custom_invoice_template-1.xsl', name: 'Mẫu 021', imageUrl: '../../../../../assets/resources/images/mau1.png' },
+
+    //demo1
+    { categoryId: 1, id: 14, xmlUrl: './mau/mau01/xmlTraCuu.xml', xslUrl: './mau/mau01/custom_invoice_template-1.xsl', name: 'Mẫu 021', imageUrl: '../../../../../assets/resources/images/mau1.png' },
+
+];
+export const categories = [
+    { id: 1, name: 'Gía trị gia tăng' },
+    { id: 2, name: 'Bán hàng' }
+];
+
+export const frames = [
+
+    { id: '8_frame', name: "Frame 05", url: '../../../../../assets/images/frame/f8.png', type: '1' },
+    { id: '10_frame', name: "Frame 05", url: '../../../../../assets/images/frame/f10.png', type: '1' },
+    { id: '3_frame', name: "Frame 02", url: '../../../../../assets/images/frame/f3.png', type: '1' },
+    { id: '5_frame', name: "Frame 05", url: '../../../../../assets/images/frame/f5.png', type: '1' },
+    { id: '6_frame', name: "Frame 05", url: '../../../../../assets/images/frame/f6.png', type: '1' },
+    { id: '9_frame', name: "Frame 05", url: '../../../../../assets/images/frame/f9.jpg', type: '0' },
+    { id: '1_frame', name: "Frame 01", url: '../../../../../assets/images/frame/f1.jpg', type: '0' },
+
+
+    { id: '13_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_0.jpg', type: '0' },
+    { id: '16_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_3.jpg', type: '0' },
+    { id: '17_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_4.jpg', type: '0' },
+    { id: '18_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_5.jpg', type: '0' },
+    { id: '19_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_6.jpg', type: '0' },
+    { id: '20_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_7.jpg', type: '0' },
+    { id: '21_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_8.jpg', type: '0' },
+    { id: '22_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_9.jpg', type: '0' },
+    { id: '23_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_10.jpg', type: '0' },
+    { id: '24_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_11.jpg', type: '0' },
+    { id: '25_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_12.jpg', type: '0' },
+    { id: '26_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_13.jpg', type: '0' },
+    { id: '28_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_15.jpg', type: '0' },
+    { id: '29_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_16.jpg', type: '0' },
+    { id: '30_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_17.jpg', type: '0' },
+    { id: '31_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_18.jpg', type: '0' },
+    { id: '32_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_19.jpg', type: '0' },
+
+
+    // { id: 41, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_28.jpg', type: '0' },
+    { id: '42_frame', name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_29.jpg', type: '0' },
+
+
+    // { id: 11, name: "Frame 01", url: '../../../../../assets/images/frame/01/Kim.jpg', type: '0' },
+    // { id: 12, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau hoa don vien menh Hoa.jpg', type: '0' },
+    // { id: 33, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_20.jpg', type: '0' },
+    // { id: 34, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_21.jpg', type: '0' },
+    //bad
+    // { id: 14, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_1.jpg', type: '0' },
+    // { id: 15, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_2.jpg', type: '0' },
+    // { id: 35, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_22.jpg', type: '0' },
+    // { id: 36, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_23.jpg', type: '0' },
+    // { id: 37, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_24.jpg', type: '0' },
+    // { id: 38, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_25.jpg', type: '0' },
+    // { id: 39, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_26.jpg', type: '0' },
+    // { id: 40, name: "Frame 01", url: '../../../../../assets/images/frame/01/Mau-hoa-don-VAT_27.jpg', type: '0' },
+
+]
+export const bgs = [
+    { id: '1_bg', name: "Background 01", url: '../../../../../assets/images/bg/1.png' },
+    { id: '2_bg', name: "Background 01", url: '../../../../../assets/images/bg/2.png' },
+    { id: '3_bg', name: "Background 02", url: '../../../../../assets/images/bg/3.png' },
+    { id: '4_bg', name: "Background 04", url: '../../../../../assets/images/bg/4.png' },
+    { id: '5_bg', name: "Background 05", url: '../../../../../assets/images/bg/5.png' },
+    { id: '6_bg', name: "Background 05", url: '../../../../../assets/images/bg/6.png' },
+    { id: '7_bg', name: "Background 05", url: '../../../../../assets/images/bg/7.png' },
+    { id: '8_bg', name: "Background 05", url: '../../../../../assets/images/bg/8.png' },
+    { id: '9_bg', name: "Background 05", url: '../../../../../assets/images/bg/9.png' },
+    { id: '10_bg', name: "Background 05", url: '../../../../../assets/images/bg/10.png' },
+    { id: '11_bg', name: "Background 05", url: '../../../../../assets/images/bg/11.png' },
+    { id: '12_bg', name: "Background 05", url: '../../../../../assets/images/bg/12.png' },
+];
+
+export const carts = [
+    {
+     
+      "Uuid": "WNec61317c-26fc-4750-8323-5c79543d1ae7",
+      "Items": [
+        {
+          "isSelectedOnCart": false,
+          "ProductId": 1004484365,
+          "ProductName": "Apple Watch Series 9 GPS + Cellular 45mm",
+          "ProductFullName": "Apple Watch Series 9 GPS + Cellular 45mm",
+          "ProductNameNoUnit": "Apple Watch Series 9 GPS + Cellular 45mm",
+          "ProductAttributeLabel": null,
+          "ProductSName": "Apple Watch Series 9 GPS + Cellular 45mm",
+          "ProductCode": "DH000002",
+          "ProductBarcode": null,
+          "ProductTradeMarkName": null,
+          "ProductType": 2,
+          "ProductCategoryId": 1000113711,
+          "MasterProductId": 1004484365,
+          "OnHand": 0,
+          "TotalOnHand": 0,
+          "OnOrder": 0,
+          "Reserved": 0,
+          "ActualReserved": 0,
+          "Price": 0,
+          "OriginSalePrice": 0,
+          "Unit": "",
+          "MasterUnitId": null,
+          "Note": null,
+          "Description": null,
+          "PromotionReceiverQty": 1,
+          "Quantity": 1,
+          "ProductSerials": [],
+          "Serials": [],
+          "IsLotSerialControl": false,
+          "Weight": null,
+          "Image": "https://cdn.tgdd.vn/Products/Images/7077/315996/s16/apple-watch-series-9-gps-cellular-45mm-sport-loop-xanh-den-thumb-650x650.png",
+          "IsRewardPoint": null,
+          "CurrentQuery": "a",
+          "CategoryId": 1000113711,
+          "BasePrice": 0,
+          "Cost": 0,
+          "DuplicationCartItems": [],
+          "ProductFormulaHistoryId": null,
+          "isDeleted": false,
+          "ProductShelves": [],
+          "AllowSale": true,
+          "IsBatchExpireControl": null,
+          "ProductWarranty": [],
+          "Formulas": null,
+          "Uuid": "WN12beac02-ec91-4029-aecc-053f6f791131",
+          "IsMedicineProduct": null,
+          "ConversionValue": 1,
+          "isOpenPopover": false,
+          "CartType": 1,
+          "Units": [],
+          "index": 0,
+          "Error": "Tồn: 0\nĐặt: 0"
+        }
+      ],
+      "NewItems": [],
+      "Type": 1,
+      "isExpandDelivery": true,
+      "singlePaymentType": 0,
+      "CartRefundOK": true,
+      "TotalItems": 0,
+      "IsReturnToCart": false,
+      "SoldBy": {
+        "CreatedBy": 0,
+        "CreatedDate": "2025-03-25T09:31:03.143Z",
+        "GivenName": "Nguyễn Văn Nam",
+        "Id": 1000023867,
+        "IsActive": true,
+        "IsAdmin": true,
+        "Language": "vi-VN",
+        "MobilePhone": "+84964704273",
+        "Type": 0,
+        "UserName": "0964704273",
+        "isDeleted": false
+      },
+      "SoldById": 1000023867,
+      "BranchId": 1000009598,
+      "PaymentMethodObj": {
+        "Id": "Cash",
+        "Label": "Tiền mặt"
+      },
+      "PlaceHolderDate": "2025-03-30T08:00:06.632Z",
+      "isInDropListTab": false,
+      "ChangeDate": false,
+      "ChangeExpectedDeliveryDate": false,
+      "DeliveryDetail": {
+        "Type": 0,
+        "TypeName": "",
+        "Status": 1,
+        "Address": null,
+        "ContactNumber": null,
+        "Receiver": null,
+        "DeliveryBy": null,
+        "Location": null,
+        "LocationId": null,
+        "LocationName": null,
+        "WardName": null,
+        "CustomerId": null,
+        "CustomerCode": null,
+        "BranchTakingAddressId": null,
+        "BranchTakingAddressStr": " - +84964704273",
+        "AdministrativeAreaId": null,
+        "WardId": null,
+        "Weight": 500,
+        "Height": 10,
+        "Width": 10,
+        "Length": 10,
+        "IsChangeGBH": false,
+        "PackageType": 0,
+        "Paymenter": 0,
+        "TotalProductPrice": 0,
+        "UseDefaultPartner": false,
+        "UsingOfBilling": false,
+        "UsingPriceCod": 1,
+        "ChangeExpectedDelivery": false,
+        "WeightInput": 500,
+        "LastLocation": null,
+        "LastWard": null,
+        "PackageTypeObj": {
+          "Value": 0,
+          "Name": "gram"
+        },
+        "Price": null,
+        "Comments": null,
+        "ExpectedDelivery": null,
+        "DeliveryCode": null,
+        "PartnerCode": null,
+        "PartnerName": null,
+        "PartnerDelivery": null,
+        "ServiceCodeText": null,
+        "ServiceCode": null,
+        "ServiceAdd": null
+      },
+      "SoftPOSEventTracking": {
+        "HasAmountShowSoftPOS": false
+      },
+    },
+    
+  ]

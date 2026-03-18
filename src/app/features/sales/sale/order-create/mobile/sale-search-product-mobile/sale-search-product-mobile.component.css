@@ -1,0 +1,5 @@
+.scroll-are {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}

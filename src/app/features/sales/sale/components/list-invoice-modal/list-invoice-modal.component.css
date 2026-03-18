@@ -1,0 +1,12 @@
+::ng-deep .p-dialog-header{
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+::ng-deep .p-dialog-title{
+    font-size: 16px;
+}   
+
+:host ::ng-deep .p-overlay {
+  z-index: 9999 !important; /* cao hơn .p-dialog-mask */
+}

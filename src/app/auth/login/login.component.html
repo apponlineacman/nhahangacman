@@ -1,0 +1,147 @@
+
+<ng-container *ngIf="authVm$ | async as authVm">
+
+
+<div class=" m-auto h-[100dvh] md:h-screen bg-[#f2f2f2] bg-[#01408980] relative">
+
+    <div
+        class="container-inner w-[95%] sm:w-[95%] z-100 lg:max-w-[1100px] md:h-[665px] m-auto absolute top-[50%] left-[50%] bg-white translate-x-[-50%] translate-y-[-50%]  bg-[#00081826] overflow-hidden " [ngClass]="{'rounded-[10px]': isMobile }">
+        <div class="left flex h-full ">
+            <div class="w-[55%] h-full hidden md:block ">
+                <img src="../../../assets/images/loginnew.png" class="w-full h-full" />
+            </div>
+            <div class="flex items-center justify-center flex-col h-full flex-1 p-5 border-l border-gray-200">
+                <div class="flex justify-center mb-4 md:hidden">
+                    <div class="w-[140px]">
+                        <img src="/assets/images/logo-no-bg.png" class="w-full" />
+                    </div>
+                </div>
+                <span class="font-semibold text-[23px] hidden md:block">
+                    Đăng nhập
+                </span>
+                <div class="mt-6 w-full lg:w-[75%]">
+                    <form [formGroup]="loginForm">
+                        <div class="mb-3">
+                            <p-floatlabel variant="on">
+                                <p-iconfield>
+                                    <p-inputIcon styleClass="pi pi-chart-pie" />
+                                    <input type="text" formControlName="taxCode" id="taxCode" autocomplete="on"
+                                        pInputText class="w-full " />
+                                </p-iconfield>
+                                <label for="taxCode" class="label_login">{{'login.mst' | translate }}</label>
+                            </p-floatlabel>
+                            <small *ngIf="hasErrorInput('taxCode', 'required')" class="text-red-500">
+                                <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                    {{'login.error.required' | translate:{ value: ('login.mst' | translate | lowercase)
+                                    } }}</span>
+                            </small>
+                        </div>
+                        <div class="mb-3 block-password">
+                            <p-floatlabel variant="on">
+                                <p-iconfield>
+                                    <p-inputIcon styleClass="pi pi-user" />
+                                    <input type="text" formControlName="username" id="username" autocomplete="username"
+                                        pInputText class="w-full " />
+                                </p-iconfield>
+                                <label for="username" class="label_login">{{'login.username' | translate }}</label>
+                            </p-floatlabel>
+                            <small *ngIf="hasErrorInput('username', 'required')" class="text-red-500">
+                                <span class="flex mt-1"><i class="pi pi-info-circle mr-1"></i>
+                                    {{'login.error.required' | translate:{ value: ('login.username' | translate |
+                                    lowercase) } }}</span>
+                            </small>
+                        </div>
+                        <div class="mb-3 block-password">
+                            <p-floatlabel variant="on">
+                                <p-iconfield>
+                                    <p-inputicon class="pi pi-lock" />
+                                    <input [type]="inputPasswordType" formControlName="password" id="password"
+                                        autocomplete="password" pInputText class="w-full " maxlength="100" />
+                                    <p-inputicon class="pi pi-eye" (click)="showHidePassword()"
+                                        *ngIf="showPassword else hidePassword" />
+                                    <ng-template #hidePassword>
+                                        <p-inputicon class="pi pi-eye-slash !text-orange-500"
+                                            (click)="showHidePassword()" />
+                                    </ng-template>
+
+                                </p-iconfield>
+                                <label for="password" class="label_login">{{'login.password' | translate }}</label>
+                            </p-floatlabel>
+
+                            <small *ngIf="hasErrorInput('password', 'required')" class="text-red-500">
+                                <span class="flex mt-1"><i class="pi pi-info-circle mr-1"></i>
+                                    {{'login.error.required' | translate:{ value: ('login.password' | translate |
+                                    lowercase) } }}</span>
+                            </small>
+                        </div>
+                        <div class="text-center mb-4 flex flex-row gap-2">
+                            <div class="text-center flex flex-col md:flex-row items-center justify-center">
+                                <!-- <span class="mr-2 text-base mb-2">{{'login.language' | translate }}</span> -->
+                                <!-- [(ngModel)]="selectedLanguage"  -->
+                                <p-select [options]="languages" optionLabel="name"
+                                    class="w-full text-left text-sm h-[35px]" appendTo="body" size="small"
+                                    (onChange)="switchLang($event)">
+
+                                    <ng-template let-lang pTemplate="item">
+                                        <div class="flex items-center space-x-2 h-full">
+                                            <img [src]="lang.icon" alt="icon" class="w-7" />
+                                            <div class="flex flex-col">
+                                                <span class="font-medium text-[10px] md:text-sm">{{ lang.name }}</span>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template let-lang pTemplate="selectedItem">
+                                        <div class="flex items-center space-x-2 h-full">
+                                            <img [src]="lang.icon" alt="icon" class="w-7 h-full" />
+                                            <span class="text-[10px] md:text-sm">{{ lang.name }}</span>
+                                        </div>
+                                    </ng-template>
+                                </p-select>
+                            </div>
+                            <!-- [loading]="(loading$ | async) ?? false" -->
+                            <button type="submit" (click)="login()" size="large" [disabled]="authVm.loading" pButton
+                                [label]="'login.button' | translate" severity="primary"
+                                class="btn-submit flex-1 md:flex-1 py-2 md:h-[35px] md:py-1 text-sm"></button>
+                        </div>
+                    </form>
+                    <div class="flex justify-between text-[13px] text-[#0A4FFF]">
+                        <span class="cursor-pointer">
+                            <a>
+                                Quên mật khẩu?
+                            </a>
+                        </span>
+                        <span class="cursor-pointer">
+                            <a>
+                                Đăng ký
+                            </a>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div
+        class="container-inner w-[95%] sm:w-[95%] lg:max-w-[1100px] md:h-full m-auto absolute top-[50%] left-[50%] bg-white translate-x-[-50%] translate-y-[-50%]  bg-[#00081826] overflow-hidden ">
+        <div class="left flex h-full ">
+            <div class="w-[55%] h-full hidden md:block ">
+            </div>
+            <div class="flex items-center justify-center flex-col h-full flex-1 p-5 border-l border-gray-200">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="fixed md:right-6 bottom-3 md:bottom-6 flex flex-col gap-4 z-50">
+
+    <a href="https://zalo.me/0966043434" target="_blank"
+        class="w-14 h-14 bg-blue-500 rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition transform ">
+        <img src="/assets/images/zalo.webp" alt="Zalo" class="w-9 h-9">
+    </a>
+
+
+</div>
+</ng-container>
+<p-toast></p-toast>

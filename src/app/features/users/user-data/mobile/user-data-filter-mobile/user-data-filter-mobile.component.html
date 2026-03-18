@@ -1,0 +1,31 @@
+<app-am-dialog headerTitle="Lọc dữ liệu" [isDraggble]="false" [dialogStyle]="dialogStyle" position="top"
+    [visible]="isVisible" (visibleChange)="onHide($event)">
+    <div class="wrap">
+        <div
+            class="wrap-form flex items-center justify-start max-[1211px]:flex-col max-[1211px]:items-start max-[1211px]:gap-[3px]">
+            <div class="flex gap-1 items-center w-full flex-1">
+                <div class="mr-1 flex items-start gap-1 flex-col flex-1 w-full">
+                    <div class="flex flex-col flex-1 w-full">
+                        <span class="ml-1 text-[14px] font-normal!">Tìm theo</span>
+
+                        <span class="text-sm text-blue-500 font-normal!">
+                            <app-am-select [options]="filterBy" [modelValue]="defaultFilterBy" classNames="w-full" appendTo="body"
+                                (onChange)="onChange($event, 'filterBy')" optionLabel="name" size="small" />
+                        </span>
+
+                    </div>
+                    <app-am-input classNames="font-normal! w-full" inputType="text" placeholder="Tìm kiếm ..."
+                        class="w-full" [inputValue]="searchText" (modelChange)="changeTextSearch($event)">
+                        <ng-template #icon>
+                            <p-inputIcon styleClass="pi pi-search" />
+                        </ng-template>
+                    </app-am-input>
+
+                    <div class="text-right w-full mt-1">
+                        <app-am-button label="Lọc" [outline]="true" (onClick)="doFilter()" size="small" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</app-am-dialog>

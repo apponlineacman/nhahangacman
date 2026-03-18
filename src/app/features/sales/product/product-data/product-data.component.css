@@ -1,0 +1,3 @@
+::ng-deep .custom-toast {
+  z-index: 999999 !important;
+}

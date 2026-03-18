@@ -1,0 +1,75 @@
+<ng-container *ngFor="let itemContent1 of data; let idx = index; trackBy: trackByFn">
+    <ng-container *ngIf="isGroupedKeyPresent(itemContent1);else normalLoop">
+        <div class="accordion-layout" [attr.data-id]="getFirstGrouped(itemContent1)">
+            <ng-container *ngFor="let itemContent of objectValues(itemContent1)">
+                <app-accordion-panel [value]="itemContent[0].elementId" styleClass="card customize-card card-main"
+                    [id]="panelId">
+                    <app-accordion-header appUi (selected)="selectedAccordionContent($event, itemContent[0].elementId)"
+                        optionSection="content" styleClass="custom-card-header">
+                        <span class="label-main title-main text-md" [attr.data-target]="dataTargetTitle">
+                            <i *ngIf="isMove" class="bi bi-arrows-move sort-icon" style="cursor: move;"></i>
+
+                            {{
+                            itemContent[0].updatedTitle!=''?itemContent[0].updatedTitle:itemContent[0].originalContent}}
+                        </span>
+                    </app-accordion-header>
+                    <app-accordion-content style="margin-bottom: 0px;">
+                        <div class="accordion-content" style="padding: 0px;">
+                            <div class="card-body customize-card-body">
+                                <div class="ui-tab tab-content p-3">
+                                    <div class="flex justify-between mt-1 items-center"
+                                        *ngFor="let ite of itemContent; let ixd = index; trackBy: trackByFn">
+                                        <input type="checkbox" [attr.data-id]="ite.elementId"
+                                            [disabled]="isHidden(ite.elementId)"
+                                            class="customize-checkbox p-checkbox p-checkbox-box" checked
+                                            aria-label="Checkbox for following text input" appEditor>
+                                        <input type="text" [attr.data-id]="ite.elementId"  pInputText pSize="small"
+                                            class="p-inputtext form-control customize-input w-[90%]"
+                                            [value]="ite.updatedTitle?ite.updatedTitle:ite.originalContent" appEditor>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </app-accordion-content>
+                </app-accordion-panel>
+            </ng-container>
+        </div>
+
+    </ng-container>
+    <ng-template #normalLoop>
+        <ng-container *ngFor="let itemContent2 of objectValues(itemContent1 || {})">
+            <app-accordion-panel [value]="itemContent2[0].elementId" [attr.data-id]="generateDataIds(itemContent2)"
+                styleClass="card customize-card card-main" [id]="panelId">
+                <app-accordion-header appUi (selected)="selectedAccordionContent($event, itemContent2[0].elementId)"
+                    optionSection="content" styleClass="custom-card-header">
+                    <span class="label-main title-main text-md" [attr.data-target]="dataTargetTitle">
+                        <i *ngIf="isMove" class="bi bi-arrows-move sort-icon" style="cursor: move;"></i>
+                        <i class="bi bi-trash icon-delete-label ml-1"
+                            (click)="handleDeleteLabel(itemContent2[0].elementId)" *ngIf="itemContent2[0].isLabel"
+                            [attr.data-id-icon]="itemContent2[0].elementId"></i>
+                        {{
+                        itemContent2[0].updatedTitle!=''?itemContent2[0].updatedTitle:itemContent2[0].originalContent}}
+                    </span>
+                </app-accordion-header>
+                <app-accordion-content>
+                    <div class="accordion-content" style="padding: 0px;">
+                        <div class="card-body customize-card-body">
+                            <div class="ui-tab tab-content p-3">
+                                <div class="flex justify-between mt-1 items-center"
+                                    *ngFor="let ite of itemContent2; let ixd = index; trackBy: trackByFn">
+                                    <input type="checkbox" [attr.data-id]="ite.elementId"
+                                        [disabled]="isHidden(ite.elementId)"
+                                        class="customize-checkbox p-checkbox p-checkbox-box" checked
+                                        aria-label="Checkbox for following text input" appEditor>
+                                    <input type="text" [attr.data-id]="ite.elementId" pInputText pSize="small"
+                                        class="p-inputtext form-control customize-input w-[90%]"
+                                        [value]="ite.updatedTitle?ite.updatedTitle:ite.originalContent" appEditor>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </app-accordion-content>
+            </app-accordion-panel>
+        </ng-container>
+    </ng-template>
+</ng-container>

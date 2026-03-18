@@ -1,0 +1,58 @@
+    <ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+<div #menuRef
+  class="bg-white w-[180px] main-active block hidden opacity-0 transition-transform pointer-events-none duration-[1300ms] ease-out">
+  <ul>
+
+    <!-- <li (click)="showNoteInput(item)"
+      class="p-2 flex items-center cursor-pointer hover:bg-[#eee9e9] transition-colors duration-200 ease-in-out rounded">
+      <i class="pi pi-pencil mr-2"></i>Ghi chú
+    </li> -->
+    <li (click)="showEditProductName(item)"
+      class="p-2 flex items-center cursor-pointer hover:bg-[#eee9e9] transition-colors duration-200 ease-in-out rounded">
+      <i class="pi pi-pencil mr-2 text-sm"></i>Sửa tên
+    </li>
+    <!-- <li
+      class="p-2 flex items-center cursor-pointer hover:bg-[#eee9e9] transition-colors duration-200 ease-in-out rounded">
+      <i class="pi pi-info-circle mr-2"></i>Chi tiết
+    </li> -->
+    <li
+      class="p-2 group  relative flex items-center cursor-pointer hover:bg-[#eee9e9] transition-colors duration-200 ease-in-out rounded">
+      <div class="flex flex-col w-full">
+        <span>Tính chất</span>
+
+        <app-am-select [options]="featureList" (onChange)="onChangeTinhChat($event, item)"
+          classNames="select-feature bg-transparent w-full text-[12px]! p-0" optionLabel="name"
+          [modelValue]="selectedDropDown">
+
+        </app-am-select>
+      </div>
+
+    </li>
+    <li
+      class="p-2 group  relative flex items-center cursor-pointer hover:bg-[#eee9e9] transition-colors duration-200 ease-in-out rounded"*ngIf="!isHideSalePrice && item?.tinhChat == 1">
+      <div class="flex flex-col w-full">
+        <span>Giảm giá</span>
+
+        <div class="flex justify-start gap-1 items-center">
+          <p-inputNumber inputId="salePrice" size="small" class="text-right w-[52px]  text-[11px] input-salePrice" [locale]="'vi-VN'"
+            [(ngModel)]="saleRate" (ngModelChange)="handleSalePrice($event, item, 'percent')"
+            [inputStyle]="{ 'text-align': 'right' }" />
+          <!-- {{salePrice | formatCurrency}} -->
+
+          <span class="text-sm text-black-500 flex items-center justify-center">
+            <span>%</span>
+            <span> =</span>
+          </span>
+          <p-inputNumber inputId="salePrice" size="small" class="text-right w-[100px] text-[11px] input-salePrice" [locale]="'vi-VN'"
+            [(ngModel)]="salePrice" (ngModelChange)="handleSalePrice($event, item, 'amount')"
+            [inputStyle]="{ 'text-align': 'right' }" />
+
+        </div>
+        <div *ngIf="errorMessage" class="text-red-500 text-[12px]">{{ errorMessage }}</div>
+      </div>
+
+    </li>
+  </ul>
+
+</div>
+</ng-container>

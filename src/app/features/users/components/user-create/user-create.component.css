@@ -1,0 +1,35 @@
+.label-input {
+    flex: 0 0 8rem;
+    max-width: 12rem;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+@media screen and (max-width: 768px) {
+    .label-input {
+        flex: 0 0 0;
+    }
+}
+
+
+::ng-deep .p-dialog-content {
+    /* overflow-y: visible; */
+    overflow-y: auto;
+}
+
+::ng-deep .my-button .p-button {
+    width: 100%;
+}
+
+
+::ng-deep .p-select-option {
+    font-size: 14px;
+}
+
+::ng-deep .p-multiselect-header .p-multiselect-filter-container .p-inputtext {
+    padding: 5px;
+}
+/* ::ng-deep .p-multiselect-option .p-checkbox {
+    width: 18px;
+    height: 18px;
+} */

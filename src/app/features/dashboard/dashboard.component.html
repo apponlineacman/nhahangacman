@@ -1,0 +1,426 @@
+<div class="-mx-[12px] h-[30px] mb-[25px] -mt-[16px]">
+    <div class="bg-[var(--acm-breadcrumb-background)]">
+        <div class="flex gap-2 items-center pl-[12px] py-2">
+            <i class="pi pi-chart-bar text-[var(--acm-foreground-hint-text-rgb)]"></i>
+            <div>
+                <h2 class="title-module mb-0! bg-[var(--acm-breadcrumb-background)]">Tổng quan</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-container *ngIf="dataDashboardVm$ | async as dataDashboardVm">
+    <ng-container *ngIf="dataKeygaim$ | async as keyGaimVm">
+        <div class="container">
+            <div>
+                <div class="filter">
+                    <div
+                        class="mb-2 flex items-center justify-start cursor-pointer w-max rounded-[5px] transition-all duration-300 hover:bg-blue-100 py-1 px-1">
+                        <i class="pi pi-calendar text-sm text-[#0080FF]"></i>
+                        <span class="text-sm ml-[-4px]">
+                            <app-am-select [options]="optionsFilter" (onChange)="onChangeFilter($event)"
+                                optionLabel="name" [modelValue]="currentFilter"
+                                classNames=" border-none bg-transparent shadow-none">
+                            </app-am-select>
+                        </span>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-4 sm:grid-cols-2 mb-2 gap-4" [ngClass]="{
+                ' 5xl:grid-cols-7':keyGaimVm?.tt == '133' || keyGaimVm?.tt == '200',
+                ' 5xl:grid-cols-6':keyGaimVm?.tt =='88'}">
+                    <div class="pr-1 pl-0 mt-1 ">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-center flex-row">
+
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center rounded-full text-md bg-[#E3F2FD]">
+                                        <i class="bi bi-receipt text-[#1976D2] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex flex-col flex-1">
+                                        <div class="flex gap-2">
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                                Hóa đơn
+                                            </span>
+                                        </div>
+
+
+                                        <div class="text-blue-600 font-bold text-[20px] money w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongSoHd |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongSoHd |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongSoHd |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongSoHd |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongSoHd |
+                                                formatCurrency)}}
+                                            </ng-container>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pr-1 mt-1">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-start flex-row">
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center rounded-full text-md bg-[#E6F8EC]">
+                                        <i class="pi pi-chart-line text-[#16A34A] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex-1">
+                                        <div class="flex gap-2">
+
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                                Doanh thu
+                                            </span>
+                                        </div>
+
+
+                                        <div class="text-blue-600 font-bold text-[20px] money w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongDoanhThu |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongDoanhThu |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongDoanhThu |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongDoanhThu |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongDoanhThu |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ke tư đây -->
+                    <div class="pr-1 mt-1">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-start flex-row">
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center rounded-full text-md bg-[#FFE7E7]">
+                                        <!-- <i class="fa-solid fa-tags"></i> -->
+                                        <i class="bi bi-tags text-[#FF5252] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex flex-col flex-1">
+                                        <div class="flex gap-1">
+
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                               Giảm giá, chiết khấu
+                                            </span>
+                                        </div>
+
+                                        <div class="text-blue-600 font-bold text-[20px] money w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongGiamGia |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongGiamGia |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongGiamGia |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongGiamGia |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongGiamGia |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pr-1 mt-1" *ngIf="keyGaimVm?.tt == '133' || keyGaimVm?.tt == '200'">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-start flex-row">
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center rounded-full text-md bg-[#E3EAF6]">
+                                        <i class="pi pi-dollar text-[#355C7D] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex flex-col flex-1">
+                                        <div class="flex gap-1">
+
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                                Thuế VAT
+                                            </span>
+                                        </div>
+
+                                        <div class="text-blue-600 font-bold text-[20px] money w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongThue |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongThue |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongThue |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongThue |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongThue |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- kết thúc -->
+
+
+                    <div class="pr-1 mt-1 ">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-start flex-row">
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center rounded-full text-md bg-[#E0F7F9]">
+                                        <i class="pi pi-money-bill text-[#0F766E] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex flex-col flex-1">
+                                        <div class="flex gap-2">
+
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                                Tiền mặt
+                                            </span>
+                                        </div>
+
+
+                                        <div class="text-blue-600 font-bold text-[20px] money  w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongTienMat |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongTienMat |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongTienMat |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongTienMat |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongTienMat |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pr-1 mt-1">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-start flex-row">
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center bg-[#E8EAF6] rounded-full text-md">
+                                        <i class=" pi pi-building-columns text-[#1A237E] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex flex-col flex-1">
+                                        <div class="flex gap-2">
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                                Ngân hàng
+                                            </span>
+                                        </div>
+
+
+                                        <div class="text-blue-600 font-bold text-[20px] money  w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongNganHang |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongNganHang |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongNganHang |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongNganHang |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongNganHang |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pr-1 mt-1">
+                        <div class="card common-shadow card-hover rounded-[7px] bg-white">
+                            <div class="p-2">
+                                <div class="flex gap-5 items-start flex-row">
+                                    <span
+                                        class="w-[50px] h-[50px] flex items-center justify-center rounded-full text-md bg-[#FFF3E0]">
+                                        <i class="fas fa-hand-holding-dollar text-[#E65100] text-[18px]"></i>
+                                    </span>
+
+                                    <div class="flex flex-col flex-1">
+                                        <div class="flex gap-1">
+
+                                            <span class="font-semibold md:text-[17px] flex items-center">
+                                                Công nợ
+                                            </span>
+                                        </div>
+
+                                        <div class="text-blue-600 font-bold text-[20px] money w-full text-right">
+                                            <ng-container *ngIf="selectedFilter=='today'">
+                                                {{(dataDashboardVm.totalAmount.daily?.tongCongno |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisweek'">
+                                                {{(dataDashboardVm.totalAmount.weekly?.tongCongno |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thismonth'">
+                                                {{(dataDashboardVm.totalAmount.monthly?.tongCongno |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisquarter'">
+                                                {{(dataDashboardVm.totalAmount.quarterly?.tongCongno |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                            <ng-container *ngIf="selectedFilter=='thisyear'">
+                                                {{(dataDashboardVm.totalAmount.yearly?.tongCongno |
+                                                formatCurrency)}}
+                                            </ng-container>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="flex-col md:flex-row flex gap-2 mt-[1.4rem] flex-1" id="block_static">
+                    <ng-container *ngIf="fns['isChartAmount']">
+                        <div class="bg-white rounded-[10px] common-shadow  mb-[1rem] basis-2/3">
+                            <div class="px-2 py-4 pl-4 flex justify-between">
+                                <div class="w-auto">
+                                    <span class="text-base font-semibold">Doanh thu</span>
+                                    <span class="pl-3"></span>
+                                    <i class="pi pi-chart-line text-green-700"></i>
+                                    <span class="text-blue-600 ml-2 font-semibold leading-1">{{ totalAmount |
+                                        formatCurrency}}</span>
+                                </div>
+
+                            </div>
+
+                            <div class="px-3">
+                                <!-- <app-bar-chart></app-bar-chart> -->
+                                <!-- <app-apex-bar-chart></app-apex-bar-chart> -->
+                                <app-apex-bar-chart-horizontal *ngIf="isMobile"></app-apex-bar-chart-horizontal>
+                                <app-apex-bar-chart *ngIf="!isMobile"></app-apex-bar-chart>
+
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="fns['isTopProduct']">
+                        <div class="bg-white rounded-[10px] common-shadow mb-[1rem] basis-1/3">
+                            <div class="px-2 py-4 pl-4 ">
+                                <div class="w-auto flex flex-col">
+                                    <span class="font-semibold text-base">Top 5 hàng hóa bán chạy</span>
+                                    <!-- <div class="flex flex-row justify-start gap-1 mt-1">
+                                <span class="text-sm text-blue-500">
+                                    <app-am-select [options]="optionsMonth"
+                                        (onChange)="onChangeTopProductByMonth($event)" optionLabel="name"
+                                        [modelValue]="currentFilterByMonth">
+                                    </app-am-select>
+                                </span>
+                                <span class="text-sm text-blue-500">
+                                    <app-am-select [options]="options" optionLabel="name"
+                                        (onChange)="onChangeTopProductByType($event)" [modelValue]="currentFilterType">
+                                    </app-am-select>
+                                </span>
+
+                            </div> -->
+                                </div>
+
+                            </div>
+                            <div class="px-3 mb-2">
+                                <!-- <app-bar-chart-horizontal></app-bar-chart-horizontal> -->
+                                <!-- <app-apex-bar-chart-horizontal></app-apex-bar-chart-horizontal> -->
+                                <app-top-product-table></app-top-product-table>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <div class="h-[80px]"></div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>
+
+<p-toast></p-toast>
+<app-popup-banquyen [isVisible]="isVisible" (onClose)="onHide($event)"></app-popup-banquyen>

@@ -1,0 +1,88 @@
+<ng-container *ngIf="dataVmHddt$ | async as hddtVm">
+    <app-am-dialog [headerTitle]="titleSearching" [dialogStyle]="dialogStyleModal2" [isVisible]="isVisibleV1"
+        (visibleChange)="close($event)">
+        <div>
+            <div class="wrap">
+                <div class="wrap-inner">
+                    <div class="">
+
+                        <div class="content-form">
+                            <div class="">
+
+                                <div class="form-group-row flex flex-col md:flex-row align-items-center mb-2">
+                                    <label for="phoneKh" class="label-input">Mã số thuế</label>
+                                    <div class="flex-1">
+                                        <p-iconfield>
+                                            <app-am-input inputType="text" classNames="w-full" [valueInput]="mst"
+                                                (modelChange)="onChangeMst($event)"
+                                                placeholder="Nhập MST"></app-am-input>
+                                            <p-inputicon styleClass="pi pi-search cursor-pointer"
+                                                (click)="onSearch()" />
+                                        </p-iconfield>
+                                        <small *ngIf="error!=''?true:false" class="text-red-400">
+                                            <span class="flex mt-1"> <i class="pi pi-info-circle mr-1"></i>
+                                                {{error}}
+                                            </span>
+                                        </small>
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group-row flex flex-col md:flex-row align-items-center mb-2">
+                                    <label for="cccdKh" class="label-input">Tên công ty</label>
+                                    <div class="flex-1">
+                                        <!-- <app-am-input inputType="text" [isDisable]="true" classNames="w-full"
+                                            [valueInput]="companyName" placeholder=""></app-am-input> -->
+
+                                        <app-am-textarea [cols]="30" [rows]="1" [value]="companyName"
+                                            classNames="w-full" [isDisabled]="true">
+                                        </app-am-textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group-row flex flex-col md:flex-row align-items-center mb-2">
+                                    <label for="cccdKh" class="label-input">Địa chỉ</label>
+                                    <div class="flex-1">
+                                        <!-- <app-am-input [isDisable]="true" inputType="text" [valueInput]="companyAddress"
+                                            classNames="w-full" placeholder=""></app-am-input> -->
+                                        <app-am-textarea [cols]="30" [rows]="1" [value]="companyAddress"
+                                            classNames="w-full" [isDisabled]="true">
+                                        </app-am-textarea>
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group-row flex flex-col md:flex-row align-items-center mb-2">
+                                    <label for="madvqhns" class="label-input">Trạng thái</label>
+                                    <div class="flex-1">
+                                        <!-- <app-am-input inputType="text" classNames="w-full"></app-am-input> -->
+                                        <div class="text-blue-500">
+                                            {{trangThai}}
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 flex justify-end">
+                        <div class="flex gap-2">
+
+                            <div style="width: 7rem;">
+                                <app-am-button label="Đóng" (onClick)="close(false)" type="button"
+                                    classNames="w-full" [outline]="true" />
+                            </div>
+
+
+                            <div style="width: 7rem;">
+                                <app-am-button label="Lưu" (onClick)="save(hddtVm?.info?.tennnt)" type="submit"
+                                    classNames="w-full" serverity="primary" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </app-am-dialog>
+</ng-container>

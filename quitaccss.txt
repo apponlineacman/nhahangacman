@@ -1,0 +1,3 @@
+1.nếu viết css dùng riêng thì viết luôn ở file css or dùng tailwind viết luôn vào html
+2.còn nếu mà viết chung các function in module or là các module với nhau thì viết vào folder css 
+or là chức năng css liên quan đến nhau nhiều

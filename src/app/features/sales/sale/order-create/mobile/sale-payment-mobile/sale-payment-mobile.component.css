@@ -1,0 +1,8 @@
+
+::ng-deep .my-button .p-button {
+    width: 100%;
+}
+
+::ng-deep .input-amount .p-inputtext {
+    /* width: 160px; */
+}

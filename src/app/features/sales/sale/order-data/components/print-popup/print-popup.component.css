@@ -1,0 +1,12 @@
+@media screen and (max-width:768px) {
+    #downloadButton{
+        display: block !important;
+    }
+    #outerContainer .hiddenSmallView, #outerContainer .hiddenSmallView *{
+        display: block !important;
+    }
+
+    #viewerContainer{
+        background-color: white !important;
+    }
+}

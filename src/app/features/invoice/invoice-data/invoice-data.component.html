@@ -1,0 +1,61 @@
+ <div class="mb-2 flex justify-between">
+        <span class="title-module">
+            Quản lý mẫu hóa đơn
+        </span>
+        <div class="flex gap-1">
+            <!-- <app-am-custom-menu [triggerTpl]="triggerTpl" class="inline-block">
+                <div class="bg-white w-[400px]">
+                    <ul class="columns-2 gap-8 list-inside p-0 mb-2">
+                        <li *ngFor="let item of columns;let i = index" class="mb-2 break-inside-avoid">
+                            <p-checkbox [(ngModel)]="item.isShow" [value]="item.isShow"
+                                (ngModelChange)="onCheckboxChange(item)" [binary]="true" inputId="cb{{i}}"></p-checkbox>
+                            <label for="cb{{i}}" class="ml-2 text-sm">{{ item.title }}</label>
+                        </li>
+                    </ul>
+                </div>
+            </app-am-custom-menu> -->
+            <app-am-button icon="pi pi-plus" label="Thêm mới"  routerLink="/invoice/create" serverity="info" />
+
+            <app-am-button icon="pi pi-pencil" label="Sửa" [disabled]="selectedItems.length!=1"
+                (click)="goToUpdate(selectedItems[0])"
+             />
+           
+            <app-am-button icon="pi pi-trash" label="Xóa"
+            [disabled]="selectedItems.length!=1"
+                (click)="onShowModal(selectedItems[0])"
+                serverity="danger" />
+        </div>
+
+    </div>
+
+<ng-container *ngIf="dataInvoiceVm$ | async as dataInvoiceVm">
+    <p-card>
+        <!-- [fnTemplate]="fn" -->
+        <app-table [data]="dataInvoiceVm.invoiceList" [tableConfig]="tableConfig" [selectedItems]="selectedItems"
+            (onSelectRow)="getSelectedRows($event)" id="Id" >
+            <app-invoice-search-form (oFilter)="doFilter($event)"></app-invoice-search-form>
+
+        </app-table>
+
+        <app-am-pagination *ngIf="dataInvoiceVm.invoiceList.length>0" (pageChange)="onPageChange($event)"
+            [first]="first" [pageSize]="pageSize" [totalRecords]="dataInvoiceVm.totalInvoice" />
+    </p-card>
+</ng-container>
+
+<!-- <ng-template #fn let-item>
+   
+     <app-am-button icon="pi pi-eye" label="Xem" routerLink="/invoice/detail/1" serverity="success" classNames="mr-1" />
+
+    <app-am-button icon="pi pi-pencil" (onClick)="goToUpdate(item)" classNames="mr-1" label="Sửa"
+         />
+
+    <app-am-button icon="pi pi-trash" (onClick)="goToUpdate(item)" label="Xóa" routerLink="/invoice/delete/1"
+        serverity="danger" />
+</ng-template> -->
+
+<app-confirm-modal #confirmModal
+headerTitle="Xóa dữ liệu"
+(onSubmit)="handleDeleteTemplate()"
+content="<span class=''>Bạn có chắc chắn muốn xóa mẫu tên là: <span
+            class='text-red-500'>{{itemToDelete?.TemplateName}} </span></span>"
+/>

@@ -1,0 +1,7 @@
+<ng-container *ngIf="dataDashboardVm$ | async as dashboardData">
+    <app-table [data]="dashboardData.getDataTopProduct" 
+        id="PRODUCT_ID" [tableConfig]="tableConfig">
+        <!-- <app-order-search-data (oFilter)="doFilter($event)"></app-order-search-data> -->
+    </app-table>
+</ng-container>
+

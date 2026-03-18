@@ -1,0 +1,12 @@
+<div *ngIf="data.length === 0; else showChart">
+  <div class="text-center text-muted">
+    <p>Không có dữ liệu</p>
+  </div>
+</div>
+
+<ng-template #showChart>
+  <apx-chart #chart id="chart"  [series]="chartOptions.series!" [chart]="chartOptions.chart!" [dataLabels]="chartOptions.dataLabels!"
+    [plotOptions]="chartOptions.plotOptions!" [yaxis]="chartOptions.yaxis!" [legend]="chartOptions.legend!"
+    [fill]="chartOptions.fill!" [stroke]="chartOptions.stroke!" [tooltip]="chartOptions.tooltip!"
+    [xaxis]="chartOptions.xaxis!"></apx-chart>
+</ng-template>

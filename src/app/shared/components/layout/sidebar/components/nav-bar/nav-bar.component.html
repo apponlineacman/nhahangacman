@@ -1,0 +1,10 @@
+<ng-container *ngIf="layoutVm$| async as layoutVm">
+  <ul class="nav-layout px-[15px] py-[5px]" [ngClass]="{
+        'px-[7px]!': layoutVm.isInactiveMenuDesktop && !layoutVm.isHoverSidebar
+        }">
+    <ng-container *ngFor="let item of data;trackBy:trackById ">
+      <app-nav-item [menuItem]="item" [idActive]="activeDropdownId" (toggle)="handleDropdown($event)"
+        [idMenuItemActive]="activeMenuItem"></app-nav-item>
+    </ng-container>
+  </ul>
+</ng-container>

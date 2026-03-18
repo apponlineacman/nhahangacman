@@ -1,0 +1,447 @@
+<ng-container *ngIf="dataVm$| async as createOrder">
+    <ng-container *ngIf="dataKeyGaimVm$| async as keyGaim">
+        <ng-container *ngIf="item!=null">
+            <div class="px-3 py-3 mt-[env(safe-area-inset-top)] h-[calc(100dvh_-_76px)] w-full overflow-y-auto z-100 no-select">
+                <div class="">
+                    <div>
+                        <i class="pi pi-chevron-left" (click)="handleBack()"></i>
+                    </div>
+
+                    <div class="flex gap-2 items-start pb-5 pt-3">
+                        <div class="flex-shrink-0 w-[60px]">
+                            <img [src]="item?.IMAGE" (error)="onImageError($event)" class="w-full" />
+                        </div>
+
+                        <div class="flex-1">
+                            <ng-container
+                                *ngIf="createOrder.getIdEditProductName !='' && createOrder.getIdEditProductName==item.UUID; else otherInput">
+                                <div class="flex flex-1 gap-2 items-start">
+                                    <div class=" flex-1">
+                                        <app-am-textarea [cols]="30" [rows]="1" classNames="w-full"
+                                            [value]="item?.productName?item.productName:item.TEN_VT"
+                                            (modelChange)="onChangeProductName($event,item)">
+
+                                        </app-am-textarea>
+                                    </div>
+                                    <span (click)="onCloseEditMode()"
+                                        class="cursor-pointer w-[23px] h-[23px] bg-blue-500 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition transition-all ease-in-out">
+                                        <i class="pi pi-check text-[13px]"></i>
+                                    </span>
+                                </div>
+                            </ng-container>
+                            <ng-template #otherInput>
+                                <div class="text-[18px] font-bold break-all leading-tight">
+                                    {{item?.productName?item.productName:item.TEN_VT}}
+                                    <span class="inline-block ml-2 text-gray-500">
+                                        <i class="bi bi-pencil-square text-[17px]" (click)="showEditProductName(item)"></i>
+
+                                    </span>
+                                </div>
+                            </ng-template>
+                            <div class="text-sm text-gray-600 mt-1">
+                                <span class="">
+                                    <ng-container *ngIf="item?.MA_VT.includes(item?.NHOM)">
+                                        {{item.MA_VT }}
+                                    </ng-container>
+                                    <ng-container *ngIf="!item?.MA_VT.includes(item?.NHOM)">
+                                        {{item.NHOM }}{{item?.MA_VT}}
+                                    </ng-container>
+                                </span>
+                                <span class="cell-sku text-[13px] mt-1" *ngIf="keyGaim.tt=='88'">
+                                    -
+                                    <ng-container *ngIf="item?.THUE_VAT!=null; else noVat">
+                                      VAT:
+                                        <span>{{ item?.THUE_VAT }}</span>
+                                           <span *ngIf="item?.NOT_THUE20" class="text-[12px] text-red-500"> (không
+                                            giảm 20% tỷ lệ)</span>
+                                    </ng-container>
+
+                                    <ng-template #noVat>
+
+                                      VAT:
+                                        <span *ngIf="item?.Category?.VAT88">{{(item?.Category?.VAT88)}}%</span>
+                                        <span *ngIf="!item?.Category?.VAT88">0%</span>
+  <span *ngIf="item?.NOT_THUE20" class="text-[12px] text-red-500"> (không
+                                            giảm
+                                            20% tỷ lệ) </span>
+
+                                    </ng-template>
+
+
+                                </span>
+                                <div class="text-lg font-semibold text-blue-500 mt-1">
+                                    {{item?.DON_GIA | formatCurrency}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 flex gap-5 flex-1 flex-col pt-[7px]">
+                    <div class="flex justify-between">
+                        <span class="text-[13px] font-bold">Đơn vị tính</span>
+                        <div class="cell-dvt ">
+                            <ng-container *ngIf="createOrder.getIdEditProductName==item.UUID; else dvtInput">
+                                <div class="flex gap-2 items-start">
+                                    <app-am-input inputType="text" [inputValue]="item?.dvt || item?.DV_TINH"
+                                        (modelChange)="changeDvt($event, item)"
+                                        classNames="px-2 pr-0 w-[138px] h-[30px] text-[12px]" />
+                                </div>
+                            </ng-container>
+                            <ng-template #dvtInput>
+                                <!-- <span class="text-[12px]">
+                            
+                                    <app-am-input inputType="text" [isDisable]="true"
+                                        [valueInput]="item?.dvt || item?.DV_TINH"
+                                        (modelChange)="changeDvt($event, item)"
+                                        classNames="px-2 w-[138px] text-[12px]" />
+                                </span> -->
+                                <ng-container
+                                    *ngIf="keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True');else inputDvt">
+                                    <span class="text-[12px]">
+                                        <app-am-select [options]="item?.DMDVTinhs"
+                                            (onChange)="onChangeDvtQd($event, item,item?.DMDVTinhs)" appendTo="body"
+                                            optionValue="TEN_QUYDOI" classNames="w-[138px] p-0" optionLabel="TEN_QUYDOI"
+                                            [modelValue]="item?.TEN_DV_TINH_QD" />
+                                    </span>
+                                </ng-container>
+
+                                <ng-template #inputDvt>
+                                    <span class="text-[12px] ">
+                                        <app-am-input inputType="text" [inputValue]="item?.dvt || item?.DV_TINH"
+                                            [disabled]="true" (modelChange)="changeDvt($event, item)"
+                                            classNames="px-2 w-[138px] h-[35px]" />
+                                    </span>
+                                </ng-template>
+                            </ng-template>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between"
+                        *ngIf="keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')">
+                        <span class="relative">
+                             <span class="text-[13px] font-bold flex flex-col">Số lượng </span>
+                        <ng-container *ngIf=" keyGaim?.tonKho?.isTonKho=='1'&&item?.HANGHOA_DICHVU==false">
+                            <span class="absolute text-[10px] font-bold text-red-600" *ngIf="item?.slTonKho!=null">Tồn kho:
+                                {{item?.slTonKho}}</span>
+                        </ng-container>
+                        </span>
+                        <ng-container *ngIf="keyGaim?.format5111?.FormatSoluong=='n1';else blockInput">
+                            <ng-container
+                                *ngIf="item.tinhChat == 4 || item.tinhChat == 6 || item.tinhChat==3; else quantityInput">
+                                <p-inputNumber id="amount" [showButtons]="true" mode="decimal"
+                                    (ngModelChange)="onChangeQuantityQD($event, item)" size="small" [(ngModel)]="zero"
+                                    locale="vi-VN" [disabled]="true" [useGrouping]="true" [minFractionDigits]="0"
+                                    [maxFractionDigits]="2" placeholder="" styleClass="small-input-number"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:0"
+                                     [inputStyle]="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)
+                        ? { 'text-align': 'right', 'width': '138px', 'padding-right': '3rem' } 
+                        : { 'text-align': 'right', 'width': '138px' }">
+                                </p-inputNumber>
+                            </ng-container>
+
+                            <ng-template #quantityInput>
+                                <p-inputNumber id="amount" [showButtons]="keyGaim?.tonKho?.isTonKho=='1'?false:true"  mode="decimal"
+                                        (onFocus)="onFocus(item.SO_LUONG_QD,item)"  
+                                (ngModelChange)="(keyGaim?.tonKho?.isTonKho=='0'||item?.HANGHOA_DICHVU==true)?onChangeQuantityQD($event, item):onChangeQuantityTonKho($event, item,'qd')"
+                                    [id]="item?.ID" [(ngModel)]="item.SO_LUONG_QD" size="small" locale="vi-VN"
+                                    [useGrouping]="true" [minFractionDigits]="0" [maxFractionDigits]="2" placeholder=""
+                                    styleClass="small-input-number " [max]="10000"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:0"
+                                  [inputStyle]="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)
+      ? { 'text-align': 'right', 'width': '138px', 'padding-right': '3rem' } 
+      : { 'text-align': 'right', 'width': '138px' }">
+                                </p-inputNumber>
+
+                            </ng-template>
+
+                        </ng-container>
+
+                        <ng-template #blockInput>
+
+                            <ng-container
+                                *ngIf="item?.tinhChat == 4 || item?.tinhChat == 6 || item?.tinhChat==3; else quantityInputV2">
+                                <p-inputNumber [showButtons]="true" mode="decimal" size="small"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:1" [max]="1000"
+                                    class="small-input-number" [(ngModel)]="zero" [disabled]="true"
+                                    (ngModelChange)="onChangeQuantityQD($event, item)"
+                                        [inputStyle]="keyGaim?.tonKho?.isTonKho=='0' 
+        ? { 'text-align': 'right', 'width': '138px', 'padding-right': '3rem' } 
+        : { 'text-align': 'right', 'width': '138px' }"/>
+                            </ng-container>
+
+                            <ng-template #quantityInputV2>
+                                <p-inputNumber [showButtons]="keyGaim?.tonKho?.isTonKho=='1'?false:true"  [id]="item?.ID" [mode]="'decimal'" size="small"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:1" [max]="10000"
+                                        (onFocus)="onFocus(item.SO_LUONG_QD,item)"
+                                    class="small-input-number" [(ngModel)]="item.SO_LUONG_QD"
+                                    (ngModelChange)="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)?onChangeQuantityQD($event, item):onChangeQuantityTonKho($event, item,'qd')"
+                                      [inputStyle]="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)
+      ? { 'text-align': 'right', 'width': '138px', 'padding-right': '3rem' } 
+      : { 'text-align': 'right', 'width': '138px' }"/>
+                            </ng-template>
+                        </ng-template>
+                    </div>
+
+
+                    <div class="flex justify-between"
+                        [ngClass]="{'hidden':keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')}">
+                        <div class="flex flex-col">
+                            <span class="text-[13px] font-bold">Số lượng</span>
+                            <ng-container *ngIf=" keyGaim?.tonKho?.isTonKho=='1'&&item?.HANGHOA_DICHVU==false">
+                                <span class="text-red-600 flex items-center justify-start rounded-[10px] text-[10px]"
+                                    *ngIf="item?.slTonKho!='' && item?.slTonKho!=null && item?.slTonKho!=undefined"> Tồn
+                                    kho:
+                                    {{item?.slTonKho}}</span>
+                            </ng-container>
+                        </div>
+
+                        <ng-container *ngIf="keyGaim?.format5111?.FormatSoluong=='n1';else blockInput">
+                            <ng-container
+                                *ngIf="item.tinhChat == 4 || item.tinhChat == 6 || item.tinhChat==3; else quantityInput">
+                                <p-inputNumber id="amount" [showButtons]="true" mode="decimal"
+                                    (ngModelChange)="onQuantityChange($event, item)" size="small" [(ngModel)]="zero"
+                                    locale="vi-VN" [disabled]="true" [useGrouping]="true" [minFractionDigits]="0"
+                                    [maxFractionDigits]="2" placeholder="" styleClass="small-input-number"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:0"
+                                       [inputStyle]="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)
+      ? { 'text-align': 'right', 'width': '138px', 'padding-right': '3rem' } 
+      : { 'text-align': 'right', 'width': '138px' }">
+                                </p-inputNumber>
+                            </ng-container>
+
+                            <ng-template #quantityInput>
+                                <p-inputNumber id="amount" [showButtons]="keyGaim?.tonKho?.isTonKho=='1'?false:true"  mode="decimal"
+                                    (ngModelChange)="(keyGaim?.tonKho?.isTonKho=='0'|| item?.HANGHOA_DICHVU==true)?onQuantityChange($event, item):onChangeQuantityTonKho($event, item,'normal')"
+                                        (onFocus)="onFocus(item.SO_LUONG_QD,item)"
+                                  
+                                    [id]="item?.ID" [(ngModel)]="item.quantity" size="small" locale="vi-VN"
+                                    [useGrouping]="true" [minFractionDigits]="0" [maxFractionDigits]="2" placeholder=""
+                                    styleClass="small-input-number " [max]="10000"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:0"
+                                  [inputStyle]="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)
+      ? { 'text-align': 'right', 'width': '138px', 'padding-right': '3rem' } 
+      : { 'text-align': 'right', 'width': '138px' }">
+                                </p-inputNumber>
+
+                            </ng-template>
+
+                        </ng-container>
+
+                        <ng-template #blockInput>
+
+                            <ng-container
+                                *ngIf="item?.tinhChat == 4 || item?.tinhChat == 6 || item?.tinhChat==3; else quantityInputV2">
+                                <p-inputNumber [showButtons]="true" mode="decimal" size="small"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:1" [max]="1000"
+                                    class="small-input-number" [(ngModel)]="zero" [disabled]="true"
+                                    (ngModelChange)="onQuantityChange($event, item)"
+                                    [inputStyle]="{ 'text-align': 'right' ,'width': '138px', 'padding-right': '3rem'}" />
+                            </ng-container>
+
+                            <ng-template #quantityInputV2>
+                                <p-inputNumber [showButtons]="keyGaim?.tonKho?.isTonKho=='1'?false:true" [id]="item?.ID" [mode]="'decimal'" size="small"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-999999:1" [max]="10000"
+                                    class="small-input-number" [(ngModel)]="item.quantity"
+                                        (onFocus)="onFocus(item.SO_LUONG_QD,item)"
+                                
+                                    (ngModelChange)="(keyGaim?.tonKho?.isTonKho=='0' || item?.HANGHOA_DICHVU==true)?onQuantityChange($event, item):onChangeQuantityTonKho($event, item,'normal')"
+                                    [inputStyle]="{ 'text-align': 'right' ,'width': '138px', 'padding-right': '3rem'}"
+                                    
+                                    />
+                            </ng-template>
+                        </ng-template>
+                    </div>
+
+                    <div class="flex justify-between"
+                        *ngIf="keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')">
+                        <span class="text-[13px] font-bold">Đơn giá</span>
+
+                        <ng-container
+                            *ngIf="item?.tinhChat == 4 || item?.tinhChat==2 || item?.tinhChat==3; else priceInput">
+                            <p-inputNumber size="small" inputId="price" [min]="0" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="text-right" [disabled]="true" [(ngModel)]="zero"
+                                (ngModelChange)="onChangePrice($event,item)"
+                                [inputStyle]="{ 'text-align': 'right' ,'width': '138px'}"></p-inputNumber>
+                        </ng-container>
+
+                        <ng-template #priceInput>
+                            <p-inputNumber size="small" inputId="price"
+                                [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="text-right" [(ngModel)]="item.DON_GIA"
+                                (ngModelChange)="onChangePriceQD($event,item)"
+                                [inputStyle]="{ 'text-align': 'right', 'width': '138px' }"></p-inputNumber>
+                        </ng-template>
+                    </div>
+
+                    <div class="flex justify-between"
+                        *ngIf="keyGaim.dvtQd?.DVT_QD!='1' || (item?.DVT_QUYDOI==false|| item?.DVT_QUYDOI=='False') || item?.DVT_QUYDOI == null">
+                        <span class="text-[13px] font-bold">Đơn giá</span>
+
+                        <ng-container
+                            *ngIf="item?.tinhChat == 4 || item?.tinhChat==2 || item?.tinhChat==3; else priceInput">
+                            <p-inputNumber size="small" inputId="price" [min]="0" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="text-right" [disabled]="true" [(ngModel)]="zero"
+                                (ngModelChange)="onChangePrice($event,item)"
+                                [inputStyle]="{ 'text-align': 'right' ,'width': '138px'}"></p-inputNumber>
+                        </ng-container>
+
+                        <ng-template #priceInput>
+                            <p-inputNumber size="small" inputId="price"
+                                [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="text-right" [(ngModel)]="item.DON_GIA"
+                                (ngModelChange)="onChangePrice($event,item)"
+                                [inputStyle]="{ 'text-align': 'right', 'width': '138px' }"></p-inputNumber>
+                        </ng-template>
+                    </div>
+
+                    <div class="flex justify-between"
+                        *ngIf="(!isHideSalePrice && (keyGaim?.tt == '133' || keyGaim?.tt == '200') && item?.tinhChat == 1);">
+                        <span class="text-[13px] font-bold">Giảm giá
+
+                            <p-inputNumber inputId="salePrice" size="small"
+                                class="text-right w-[52px]  text-[11px] input-salePrice" [locale]="'vi-VN'"
+                                [(ngModel)]="saleRate" (ngModelChange)="handleSalePrice($event, item, 'percent')"
+                                [inputStyle]="{ 'text-align': 'right' , 'width': '20px'}" />%
+                        </span>
+                        <span>
+                            <div class="flex justify-start gap-1 items-center">
+                                <p-inputNumber inputId="salePrice" size="small" class="text-right " [locale]="'vi-VN'"
+                                    [(ngModel)]="salePrice" (ngModelChange)="handleSalePrice($event, item, 'amount')"
+                                    [inputStyle]="{ 'text-align': 'right', 'width': '138px'  }" />
+
+                            </div>
+                            <div *ngIf="errorMessage" class="text-red-500 text-[12px]">{{ errorMessage }}</div>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between"
+                        *ngIf="keyGaim.dvtQd?.DVT_QD=='1'&& (item?.DVT_QUYDOI==true|| item?.DVT_QUYDOI=='True')">
+                        <span class="text-[13px] font-bold basis-[30%]">Thành tiền</span>
+
+                        <ng-container
+                            *ngIf="item?.tinhChat == 4 || item?.tinhChat == 6 || item?.tinhChat==2; else tinhChat3">
+                            <p-inputNumber size="small" inputId="totalPrice"
+                                [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [disabled]="true" [(ngModel)]="zero"
+                                [minFractionDigits]="0" [maxFractionDigits]="0" class=" text-right"
+                                [inputStyle]="{ 'text-align': 'right','width': '138px' }"></p-inputNumber>
+                        </ng-container>
+
+                        <ng-template #tinhChat3>
+                            <ng-container *ngIf="item.tinhChat == 3; else tinhChat1">
+                                <p-inputNumber size="small" inputId="totalPrice"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1"
+                                    [mode]="'decimal'" [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0"
+                                    [maxFractionDigits]="0" class="small-input-number text-right"
+                                    [ngModel]="getTotalPriceQD(item)" (ngModelChange)="onChangeTotal($event,item)"
+                                    [inputStyle]="{ 'text-align': 'right','width': '138px'  }"></p-inputNumber>
+                            </ng-container>
+                        </ng-template>
+
+                        <ng-template #tinhChat1>
+                            <p-inputNumber size="small" inputId="totalPrice"
+                                [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="small-input-number text-right" [ngModel]="getTotalPriceQD(item)"
+                                (ngModelChange)="onChangeTotalQD($event,item)"
+                                [inputStyle]="{ 'text-align': 'right','width': '138px'  }"></p-inputNumber>
+                        </ng-template>
+
+
+                    </div>
+
+                    <div class="flex justify-between"
+                        *ngIf="keyGaim.dvtQd?.DVT_QD!='1' || (item?.DVT_QUYDOI==false|| item?.DVT_QUYDOI=='False') || item?.DVT_QUYDOI == null">
+                        <span class="text-[13px] font-bold basis-[30%]">Thành tiền</span>
+
+                        <ng-container
+                            *ngIf="item?.tinhChat == 4 || item?.tinhChat == 6 || item?.tinhChat==2; else tinhChat3">
+                            <p-inputNumber size="small" inputId="totalPrice"
+                                [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [disabled]="true" [(ngModel)]="zero"
+                                [minFractionDigits]="0" [maxFractionDigits]="0" class=" text-right"
+                                [inputStyle]="{ 'text-align': 'right','width': '138px' }"></p-inputNumber>
+                        </ng-container>
+
+                        <ng-template #tinhChat3>
+                            <ng-container *ngIf="item.tinhChat == 3; else tinhChat1">
+                                <p-inputNumber size="small" inputId="totalPrice"
+                                    [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1"
+                                    [mode]="'decimal'" [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0"
+                                    [maxFractionDigits]="0" class="small-input-number text-right"
+                                    [ngModel]="getTotalPrice(item)" (ngModelChange)="onChangeTotal($event,item)"
+                                    [inputStyle]="{ 'text-align': 'right','width': '138px'  }"></p-inputNumber>
+                            </ng-container>
+                        </ng-template>
+
+                        <ng-template #tinhChat1>
+                            <p-inputNumber size="small" inputId="totalPrice"
+                                [min]="createOrder.getCurrentCart.invoiceType=='DC'?-9999999999:1" [mode]="'decimal'"
+                                [useGrouping]="true" [locale]="'vi-VN'" [minFractionDigits]="0" [maxFractionDigits]="0"
+                                class="small-input-number text-right" [ngModel]="getTotalPrice(item)"
+                                (ngModelChange)="onChangeTotalPrice($event,item)"
+                                [inputStyle]="{ 'text-align': 'right','width': '138px'  }"></p-inputNumber>
+                        </ng-template>
+
+
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span class="text-[13px] font-bold">Tính chất</span>
+                        <span>
+
+                            <app-am-select [options]="featureList" (onChange)="onChangeTinhChat($event, item)"
+                                classNames="select-feature bg-transparent w-[138px] text-[12px]! p-0" appendTo="body"
+                                optionLabel="name" [modelValue]="selectedDropDown">
+
+                            </app-am-select>
+                        </span>
+                    </div>
+                    <ng-container *ngIf="(keyGaim?.tt =='133' || keyGaim?.tt =='200') && keyGaim?.tsHd?.TSHD == '1'">
+                        <div class="flex justify-between">
+                            <span class="text-[13px] font-bold">Thuế suất</span>
+                            <span>
+
+
+                                <div class="max-w-[138px] w-[138px]">
+                                    <div class="text-left flex items-center gap-2 text-[12px]!">
+                                        <app-am-select [options]="thueSuatDn"
+                                            (onChange)="onChangeThueSuat($event, item)" optionValue="value"
+                                            appendTo="body"
+                                            classNames="select-thuesuat bg-transparent w-full text-[12px]! p-0 max-w-[138px] min-w-[138px] w-[138px]"
+                                            optionLabel="name" [modelValue]="getValue(item)" />
+                                    </div>
+                                </div>
+                            </span>
+                        </div>
+                    </ng-container>
+
+                    <div class="flex flex-col">
+                        <span class="text-[13px] font-bold">Ghi chú</span>
+                        <span>
+                            <app-am-textarea [cols]="30" [rows]="2" classNames="w-full mt-1"
+                                [value]="item?.note?item.note:''" placeHolder="Ghi chú đơn hàng"
+                                (modelChange)="changeNoteInput($event, item)">
+
+                            </app-am-textarea>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="min-h-[76px] fixed bottom-0 flex-shrink-0 bg-white w-full px-3 py-3 rounded-tl-lg rounded-tr-lg shadow-md z-0">
+                <button (click)="handleBack()"
+                    class="w-full bg-blue-500 text-white py-3 rounded-lg font-bold text-lg hover:bg-blue-600 transition-colors">
+                    Xong
+                </button>
+
+            </div>
+        </ng-container>
+    </ng-container>
+</ng-container>

@@ -1,0 +1,32 @@
+<ng-container *ngIf="layoutVm$| async as layoutVm">
+  <!-- border-r border-[var(--border-color)] -->
+  <div
+    class="layout-sidebar fixed z-[999] h-full w-[var(--acm-sidenav-width)] top-[env(safe-area-inset-top)] left-0 flex flex-col bg-[var(--acm-sidenav-background)]  backdrop-blur-[6px] "
+    (click)="doMenuClick($event)" (mouseenter)="hover(true)" (mouseleave)="hover(false)">
+    <div class="sidebar-header flex items-start justify-between px-[15px] my-[13px] h-[var(--acm-topbar-height)]"
+      [ngClass]="{
+        'h-[70px]!': !layoutVm.isInactiveMenuDesktop || layoutVm.isHoverSidebar,
+        'px-[7px]!': layoutVm.isInactiveMenuDesktop && !layoutVm.isHoverSidebar
+        }">
+      <a class="pt-1 pb-1 flex justify-start">
+        <ng-container *ngIf="!layoutVm.isInactiveMenuDesktop || layoutVm.isHoverSidebar; else compactLogo">
+          <img src="../../../../../assets/images/logo-no-bg1.png" class="w-[85%]" />
+        </ng-container>
+        <ng-template #compactLogo>
+          <img src="../../../../../assets/images/logo64.ico" class="w-[47px]" />
+        </ng-template>
+      </a>
+      <div *ngIf="!layoutVm.isInactiveMenuDesktop || layoutVm.isHoverSidebar" class="cursor-pointer  p-[3px] rounded-full w-[20px] h-[20px] flex items-center justify-center 
+         group transition-all duration-300" (click)="collapseSidebar($event)">
+        <i [ngClass]="{
+      'pi-angle-left': !layoutVm.isInactiveMenuDesktop,
+      'pi-angle-right': layoutVm.isInactiveMenuDesktop
+    }" class="pi pi-angle-left !text-xl text-[var(--acm-sidenav-item-icon-close)] group-hover:text-white transition-all duration-300"></i>
+      </div>
+    </div>
+    <div class="sidenav-divider border-b border-[var(--acm-sidenav-section-divider-color)] w-[249px] m-auto"></div>
+    <div style="max-height: 100%;" class="sidebar-menu-container flex-1 overflow-y-auto">
+      <app-nav-bar [data]="items"></app-nav-bar>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,139 @@
+<div class="wrap overflow-hidden min-h-[477px]">
+    <div class="wrap-padding flex flex-col relative h-full w-full">
+        <div class="mb-2 flex justify-between">
+            <div class="form-wrap flex items-center gap-3 flex-col ">
+                <div class="flex flex-col md:flex-row gap-1">
+                    <div class="form-group">
+                        <label for="" class="font-bold pl-2">Tên mẫu in</label>
+                        <div class="inline-block ml-2">
+                            <input type="text" pInputText pSize="small" [(ngModel)]="tenMau" />
+                        </div>
+                    </div>
+                    <div class="form-group flex flex-col md:flex-row">
+                        <label for="" class="font-bold pl-2">Mẫu gợi ý</label>
+                        <div class="inline-block ml-2">
+                            <span class="text-sm text-blue-500">
+
+                                <p-select [options]="templates" [(ngModel)]="selectedTemplate" optionLabel="Name" 
+                                    placeholder="Mẫu gợi ý" (onChange)="handleChangeTemplate($event)" size="small" />
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pl-2 md:pl-0 form-group flex justify-start w-full">
+                    <div>
+                        <span (click)="uploadLogo()"
+                            class="bg-white inline-block px-2 py-1 rounded-[5px] text-[11px] font-semibold border border-1 border-gray-300 hover:bg-gray-100 cursor-pointer">Upload
+                            logo
+                        </span>
+
+                        <div class="inline-block ml-2">
+                            <input type="file" id="logo_upload" class="hidden" #fileInput hidden
+                                (change)="onLogoSelected($event)" />
+                        </div>
+                    </div>
+                    <div>
+                        <span (click)="uploadLogoQr()"
+                            class="bg-white inline-block px-2 py-1 rounded-[5px] text-[11px] font-semibold border border-1 border-gray-300 hover:bg-gray-100 cursor-pointer">Upload
+                            logoQR
+                        </span>
+                        <div class="inline-block ml-2">
+                            <input type="file" id="logoqr_upload" class="hidden" #fileInputQr hidden
+                                (change)="onLogoQrSelected($event)" />
+                        </div>
+                    </div>
+                </div>
+
+                <section class="md:hidden form-group flex gap-2 justify-end w-full">
+                    <ng-container *ngIf="!isEditMode&&fns['isCreate']">
+                        <app-am-button label="Lưu" icon="pi pi-save" (click)="onShowModal()" />
+
+                    </ng-container>
+                    <ng-container *ngIf="isEditMode&&fns['isUpdate']">
+                        <app-am-button label="Lưu" icon="pi pi-save" (click)="onShowModal()" />
+
+                    </ng-container>
+
+                    <!-- <app-am-button *ngIf="isEditMode" label="Xóa" serverity="danger" classNames=""
+                    icon="pi pi-trash" (click)="confirmDelete()" /> -->
+                    <!-- 
+                    <app-am-button label="Quay lại" serverity="secondary" classNames="" icon="pi pi-times"
+                        (click)="closeModal()" /> -->
+                    <app-am-button label="Đóng" icon="pi pi-times" class="my-button" (click)="closeModal()"
+                        type="button" classNames="w-full" [outline]="true" />
+                </section>
+                <!-- <div class="form-group relative group ">
+                    <label for="" class="font-bold">QR thanh toán</label>
+                    <div class="inline-block ml-2">
+                        <span class="text-sm text-blue-500">
+                            <app-am-checkbox [inputValue]="isUseQrCode" (modelChange)="handleChange($event)" >
+                            </app-am-checkbox>
+
+                        </span>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-[5px] absolute z-100 px-2 pt-2 py-2 right-0 w-[400px] opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto ">
+                        <div>
+                            <label for="">Tên ngân hàng <span class="text-red-500 text-sm">(*)</span></label>
+                            <div>
+                                <p-select [options]="bankData" optionLabel="name"  class="w-full"
+                                    placeholder="Chọn ngân hàng" [(ngModel)]="selectedBank" (onChange)="handleSelectBank($event)" size="small" />
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <label>Số tài khoản <span class="text-red-500 text-sm">(*)</span></label>
+                            <div>
+                                <input type="text" pInputText pSize="small" class="w-full" [(ngModel)]="stkUser" />
+                            </div>
+                        </div>
+
+                      
+                    </div>
+
+                </div> -->
+            </div>
+            <section class="hidden md:flex form-group  gap-2">
+                <!-- save -->
+                <ng-container *ngIf="!isEditMode&&fns['isCreate']">
+                    <app-am-button label="Lưu" icon="pi pi-save" (click)="onShowModal()" />
+
+                </ng-container>
+                <ng-container *ngIf="isEditMode&&fns['isUpdate']">
+                    <app-am-button label="Lưu" icon="pi pi-save" (click)="onShowModal()" />
+
+                </ng-container>
+                <!-- <app-am-button *ngIf="isEditMode" label="Xóa" serverity="danger" classNames=""
+                    icon="pi pi-trash" (click)="confirmDelete()" /> -->
+
+                <!-- <app-am-button label="Quay lại" serverity="secondary" classNames="" icon="pi pi-times"
+                    (click)="closeModal()" /> -->
+                <app-am-button label="Đóng" icon="pi pi-times" class="my-button" (click)="closeModal()" type="button"
+                    classNames="w-full" [outline]="true" />
+            </section>
+        </div>
+        <div class="flex flex-col lg:flex-row">
+            <section class="flex-1">
+                <form name="mainMatForm" [formGroup]="mainMatForm" class="printCk"
+                    (ngSubmit)="onMainMatFormNgSubmit($event)">
+                    <ckeditor name="ckeditor_text" formControlName="ckeditor_text"
+                        editorUrl="https://cdn.ckeditor.com/4.14.0/full/ckeditor.js" [config]="ckEditorConfig"
+                        (ready)="onCkEditorReady($event)" (change)="onEditorChange($event)"></ckeditor>
+                </form>
+
+            </section>
+            <section class="flex-1 relative content-right min-w-0">
+                <span class="span-title absolute top-[10px] right-[10px] text-[#736969]">Xem trước mẫu in</span>
+                <article class="article-table printPreview pt-[50px] w-full h-full block bg-[#effeff]">
+                    <iframe id="previewFrame" class="h-[100%] min-h-[477px] w-full" frameborder="0"
+                        scrolling="yes"></iframe>
+                </article>
+            </section>
+        </div>
+
+    </div>
+</div>
+
+<p-toast></p-toast>
+
+<app-confirm-modal #confirmModal [headerTitle]="popupTitle" position="center" (onSubmit)="onSubmit()"
+    [content]="content" />

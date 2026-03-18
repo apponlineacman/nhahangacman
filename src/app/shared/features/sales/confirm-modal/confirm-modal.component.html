@@ -1,0 +1,20 @@
+<ng-container *ngIf="dataVm$| async as searchOrder">
+<app-am-dialog [headerTitle]="headerTitle" [isDraggble]="false" [dialogStyle]="dialogStyle" [position]="position" (onShow)="onShow()"
+    [visible]="isVisible" (visibleChange)="closeModal($event)">
+
+    <div *ngIf="isHtml(content); else textView" [innerHTML]="content"></div>
+    <ng-template #textView><span class="">{{content}}</span></ng-template>
+
+    <ng-content>
+        
+    </ng-content>
+
+    <div class="flex justify-end gap-2 mt-6">
+        <app-am-button icon="pi pi-check"  [disabled]="searchOrder?.loadingBtn" [label]="'Chấp nhận'"  type="submit" (click)="submit()" serverity="primary" />
+  <app-am-button label="Đóng" icon="pi pi-times" class="my-button"
+                                        (onClick)="closeModal()" type="button" classNames="w-full"
+                                        [outline]="true" />
+        <!-- <app-am-button icon="pi pi-times"  label="Đóng" (click)="closeModal()" serverity="danger" /> -->
+    </div>
+</app-am-dialog>
+</ng-container>
